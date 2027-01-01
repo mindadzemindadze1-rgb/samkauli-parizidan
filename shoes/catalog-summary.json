@@ -1,0 +1,3092 @@
+{
+ "totalProducts": 3681,
+ "totalStores": 149,
+ "checkedStores": 54,
+ "withImages": 3473,
+ "imageless": 208,
+ "unnormalizedImages": 3334,
+ "heelKnown": 56,
+ "categoryCounts": {
+  "ballet": 692,
+  "boots": 907,
+  "heels": 692,
+  "low": 193,
+  "open": 511,
+  "other": 44,
+  "sport": 642
+ },
+ "brands": [
+  {
+   "count": 439,
+   "name": "Geox"
+  },
+  {
+   "count": 221,
+   "name": "Cosmoparis"
+  },
+  {
+   "count": 216,
+   "name": "Carel"
+  },
+  {
+   "count": 181,
+   "name": "DKNY"
+  },
+  {
+   "count": 138,
+   "name": "Bobbies"
+  },
+  {
+   "count": 129,
+   "name": "GARRICE LAB"
+  },
+  {
+   "count": 120,
+   "name": "Ganni"
+  },
+  {
+   "count": 112,
+   "name": "Finsbury"
+  },
+  {
+   "count": 104,
+   "name": "Guess"
+  },
+  {
+   "count": 101,
+   "name": "Chatelles"
+  },
+  {
+   "count": 99,
+   "name": "Havaianas"
+  },
+  {
+   "count": 97,
+   "name": "Calvin Klein"
+  },
+  {
+   "count": 88,
+   "name": "Clarks"
+  },
+  {
+   "count": 83,
+   "name": "Eram"
+  },
+  {
+   "count": 79,
+   "name": "Coach"
+  },
+  {
+   "count": 64,
+   "name": "JOIA by A"
+  },
+  {
+   "count": 58,
+   "name": "San Marina"
+  },
+  {
+   "count": 55,
+   "name": "Sinéquanone"
+  },
+  {
+   "count": 48,
+   "name": "Merry Scott"
+  },
+  {
+   "count": 44,
+   "name": "Chaussea"
+  },
+  {
+   "count": 43,
+   "name": "STEPHAN PARIS by A"
+  },
+  {
+   "count": 40,
+   "name": "Aeyde"
+  },
+  {
+   "count": 40,
+   "name": "Alohas"
+  },
+  {
+   "count": 40,
+   "name": "SOLAIA by A"
+  },
+  {
+   "count": 34,
+   "name": "Annabel Winship"
+  },
+  {
+   "count": 32,
+   "name": "Buffalo"
+  },
+  {
+   "count": 30,
+   "name": "essentiels by A"
+  },
+  {
+   "count": 26,
+   "name": "Chie Mihara"
+  },
+  {
+   "count": 24,
+   "name": "LAEDO by A"
+  },
+  {
+   "count": 24,
+   "name": "LOVE IT by A"
+  },
+  {
+   "count": 24,
+   "name": "Premiata"
+  },
+  {
+   "count": 23,
+   "name": "POTI PATI by A"
+  },
+  {
+   "count": 21,
+   "name": "Pataugas"
+  },
+  {
+   "count": 18,
+   "name": "Arche"
+  },
+  {
+   "count": 18,
+   "name": "Claudie Pierlot"
+  },
+  {
+   "count": 16,
+   "name": "ASOS DESIGN"
+  },
+  {
+   "count": 16,
+   "name": "Texto"
+  },
+  {
+   "count": 15,
+   "name": "Philov"
+  },
+  {
+   "count": 13,
+   "name": "adidas"
+  },
+  {
+   "count": 13,
+   "name": "New Balance"
+  },
+  {
+   "count": 13,
+   "name": "Tamaris"
+  },
+  {
+   "count": 11,
+   "name": "Caprice"
+  },
+  {
+   "count": 11,
+   "name": "Lofina"
+  },
+  {
+   "count": 11,
+   "name": "Pretty Stories"
+  },
+  {
+   "count": 10,
+   "name": "ERYNN by A"
+  },
+  {
+   "count": 10,
+   "name": "Jonak"
+  },
+  {
+   "count": 10,
+   "name": "Skechers"
+  },
+  {
+   "count": 9,
+   "name": "Bocage"
+  },
+  {
+   "count": 9,
+   "name": "Evita"
+  },
+  {
+   "count": 9,
+   "name": "NEXT"
+  },
+  {
+   "count": 9,
+   "name": "Smart Standard"
+  },
+  {
+   "count": 8,
+   "name": "FINDLAY by A"
+  },
+  {
+   "count": 8,
+   "name": "Free Monday"
+  },
+  {
+   "count": 8,
+   "name": "Les Fées de Bengale"
+  },
+  {
+   "count": 8,
+   "name": "Marco Tozzi"
+  },
+  {
+   "count": 8,
+   "name": "Nike"
+  },
+  {
+   "count": 8,
+   "name": "Paloma Totem"
+  },
+  {
+   "count": 8,
+   "name": "TEXTO"
+  },
+  {
+   "count": 8,
+   "name": "Vic Matie"
+  },
+  {
+   "count": 7,
+   "name": "Birkenstock"
+  },
+  {
+   "count": 7,
+   "name": "British Shoes"
+  },
+  {
+   "count": 7,
+   "name": "CAPRICE"
+  },
+  {
+   "count": 7,
+   "name": "Fashion Victim"
+  },
+  {
+   "count": 7,
+   "name": "JONAK"
+  },
+  {
+   "count": 7,
+   "name": "TBS"
+  },
+  {
+   "count": 7,
+   "name": "Women Office"
+  },
+  {
+   "count": 7,
+   "name": "Xti"
+  },
+  {
+   "count": 6,
+   "name": "Divina"
+  },
+  {
+   "count": 6,
+   "name": "Jimmy Choo"
+  },
+  {
+   "count": 6,
+   "name": "Laura Vita"
+  },
+  {
+   "count": 6,
+   "name": "Lauren Ralph Lauren"
+  },
+  {
+   "count": 6,
+   "name": "Lee"
+  },
+  {
+   "count": 6,
+   "name": "Miss Boho"
+  },
+  {
+   "count": 6,
+   "name": "Simplement B"
+  },
+  {
+   "count": 6,
+   "name": "Tango And Friends"
+  },
+  {
+   "count": 6,
+   "name": "TO&CO"
+  },
+  {
+   "count": 5,
+   "name": "Buffalo London"
+  },
+  {
+   "count": 5,
+   "name": "DREAM PAIRS"
+  },
+  {
+   "count": 5,
+   "name": "Halmanera"
+  },
+  {
+   "count": 5,
+   "name": "Miista"
+  },
+  {
+   "count": 5,
+   "name": "MONOPRIX"
+  },
+  {
+   "count": 5,
+   "name": "Repetto"
+  },
+  {
+   "count": 5,
+   "name": "Rotta"
+  },
+  {
+   "count": 4,
+   "name": "Adidas"
+  },
+  {
+   "count": 4,
+   "name": "Alberto Fasciani"
+  },
+  {
+   "count": 4,
+   "name": "Anna Field by Zalando"
+  },
+  {
+   "count": 4,
+   "name": "Converse"
+  },
+  {
+   "count": 4,
+   "name": "COVANA by A"
+  },
+  {
+   "count": 4,
+   "name": "LA BOTTINE SOURIANTE by A"
+  },
+  {
+   "count": 4,
+   "name": "Michael Kors"
+  },
+  {
+   "count": 4,
+   "name": "MUSTANG"
+  },
+  {
+   "count": 4,
+   "name": "NEW BALANCE"
+  },
+  {
+   "count": 4,
+   "name": "Nike Sportswear"
+  },
+  {
+   "count": 4,
+   "name": "Puma"
+  },
+  {
+   "count": 4,
+   "name": "Saison 1865"
+  },
+  {
+   "count": 4,
+   "name": "STUDIO H by A"
+  },
+  {
+   "count": 4,
+   "name": "VALENTINO GARAVANI"
+  },
+  {
+   "count": 3,
+   "name": "ADIDAS"
+  },
+  {
+   "count": 3,
+   "name": "Anthology Paris"
+  },
+  {
+   "count": 3,
+   "name": "Asics"
+  },
+  {
+   "count": 3,
+   "name": "Buggy"
+  },
+  {
+   "count": 3,
+   "name": "Calvin Klein Jeans"
+  },
+  {
+   "count": 3,
+   "name": "Cimarron"
+  },
+  {
+   "count": 3,
+   "name": "CLAUDIA GHIZZANI"
+  },
+  {
+   "count": 3,
+   "name": "Désir de Fuite"
+  },
+  {
+   "count": 3,
+   "name": "Dr. Martens"
+  },
+  {
+   "count": 3,
+   "name": "Even&Odd by Zalando"
+  },
+  {
+   "count": 3,
+   "name": "Golden Goose"
+  },
+  {
+   "count": 3,
+   "name": "Isotoner"
+  },
+  {
+   "count": 3,
+   "name": "Kaporal"
+  },
+  {
+   "count": 3,
+   "name": "La Bottega di Lisa"
+  },
+  {
+   "count": 3,
+   "name": "MAISON MARGIELA"
+  },
+  {
+   "count": 3,
+   "name": "Malloni"
+  },
+  {
+   "count": 3,
+   "name": "MOON BOOT"
+  },
+  {
+   "count": 3,
+   "name": "MyB"
+  },
+  {
+   "count": 3,
+   "name": "PELLICO"
+  },
+  {
+   "count": 3,
+   "name": "PUMA"
+  },
+  {
+   "count": 3,
+   "name": "Refresh"
+  },
+  {
+   "count": 3,
+   "name": "SAISON 1865"
+  },
+  {
+   "count": 3,
+   "name": "Salomon"
+  },
+  {
+   "count": 3,
+   "name": "Tango and Friends"
+  },
+  {
+   "count": 3,
+   "name": "UGG"
+  },
+  {
+   "count": 3,
+   "name": "Vans"
+  },
+  {
+   "count": 3,
+   "name": "Veja"
+  },
+  {
+   "count": 3,
+   "name": "VERSACE"
+  },
+  {
+   "count": 3,
+   "name": "YELLOW"
+  },
+  {
+   "count": 2,
+   "name": "adidas Performance"
+  },
+  {
+   "count": 2,
+   "name": "ADIDAS SPORTSWEAR"
+  },
+  {
+   "count": 2,
+   "name": "Airness"
+  },
+  {
+   "count": 2,
+   "name": "Alter Native"
+  },
+  {
+   "count": 2,
+   "name": "Anna Field Tall by Zalando"
+  },
+  {
+   "count": 2,
+   "name": "Armando"
+  },
+  {
+   "count": 2,
+   "name": "AVRIL GAU"
+  },
+  {
+   "count": 2,
+   "name": "BALENCIAGA"
+  },
+  {
+   "count": 2,
+   "name": "BELLICY by A"
+  },
+  {
+   "count": 2,
+   "name": "Carla Di Fiore"
+  },
+  {
+   "count": 2,
+   "name": "Dee Zee"
+  },
+  {
+   "count": 2,
+   "name": "DR. MARTENS"
+  },
+  {
+   "count": 2,
+   "name": "ERAM FLEX"
+  },
+  {
+   "count": 2,
+   "name": "Friboo by Zalando"
+  },
+  {
+   "count": 2,
+   "name": "GH Bass"
+  },
+  {
+   "count": 2,
+   "name": "GIANVITO ROSSI"
+  },
+  {
+   "count": 2,
+   "name": "JIL SANDER"
+  },
+  {
+   "count": 2,
+   "name": "Kickers"
+  },
+  {
+   "count": 2,
+   "name": "LA REDOUTE COLLECTIONS"
+  },
+  {
+   "count": 2,
+   "name": "Les Petites Bombes"
+  },
+  {
+   "count": 2,
+   "name": "MARCO TOZZI"
+  },
+  {
+   "count": 2,
+   "name": "Mustang"
+  },
+  {
+   "count": 2,
+   "name": "Newrun"
+  },
+  {
+   "count": 2,
+   "name": "Next"
+  },
+  {
+   "count": 2,
+   "name": "Nouma"
+  },
+  {
+   "count": 2,
+   "name": "OA NON FASHION"
+  },
+  {
+   "count": 2,
+   "name": "Pikolinos"
+  },
+  {
+   "count": 2,
+   "name": "Prada"
+  },
+  {
+   "count": 2,
+   "name": "Pull&Bear"
+  },
+  {
+   "count": 2,
+   "name": "Rieker"
+  },
+  {
+   "count": 2,
+   "name": "SANDRO"
+  },
+  {
+   "count": 2,
+   "name": "South Beach"
+  },
+  {
+   "count": 2,
+   "name": "STEPHAN by A"
+  },
+  {
+   "count": 2,
+   "name": "Tom Tailor"
+  },
+  {
+   "count": 2,
+   "name": "Valentino Garavani"
+  },
+  {
+   "count": 2,
+   "name": "Vizzano"
+  },
+  {
+   "count": 2,
+   "name": "Wonders"
+  },
+  {
+   "count": 2,
+   "name": "Zign by Zalando"
+  },
+  {
+   "count": 1,
+   "name": "24HRS"
+  },
+  {
+   "count": 1,
+   "name": "3JUIN"
+  },
+  {
+   "count": 1,
+   "name": "Active Fashion"
+  },
+  {
+   "count": 1,
+   "name": "adidas Sportswear"
+  },
+  {
+   "count": 1,
+   "name": "AGL"
+  },
+  {
+   "count": 1,
+   "name": "Alma en Pena"
+  },
+  {
+   "count": 1,
+   "name": "ALPE"
+  },
+  {
+   "count": 1,
+   "name": "Amare Global"
+  },
+  {
+   "count": 1,
+   "name": "Amazon Essentials"
+  },
+  {
+   "count": 1,
+   "name": "Andrea Conti"
+  },
+  {
+   "count": 1,
+   "name": "Andrés Machado"
+  },
+  {
+   "count": 1,
+   "name": "ara"
+  },
+  {
+   "count": 1,
+   "name": "Atelier 1927"
+  },
+  {
+   "count": 1,
+   "name": "Autry"
+  },
+  {
+   "count": 1,
+   "name": "AUTRY"
+  },
+  {
+   "count": 1,
+   "name": "Beck"
+  },
+  {
+   "count": 1,
+   "name": "Bershka"
+  },
+  {
+   "count": 1,
+   "name": "Besson Chaussures"
+  },
+  {
+   "count": 1,
+   "name": "Bio Divina"
+  },
+  {
+   "count": 1,
+   "name": "BLUNDSTONE"
+  },
+  {
+   "count": 1,
+   "name": "Cacatoès"
+  },
+  {
+   "count": 1,
+   "name": "CALVIN KLEIN"
+  },
+  {
+   "count": 1,
+   "name": "Camper"
+  },
+  {
+   "count": 1,
+   "name": "CARLA TORTOSA"
+  },
+  {
+   "count": 1,
+   "name": "Cerno"
+  },
+  {
+   "count": 1,
+   "name": "Chattawak"
+  },
+  {
+   "count": 1,
+   "name": "Chloé"
+  },
+  {
+   "count": 1,
+   "name": "CHLOÉ"
+  },
+  {
+   "count": 1,
+   "name": "Cie Canadienne"
+  },
+  {
+   "count": 1,
+   "name": "Colors of California"
+  },
+  {
+   "count": 1,
+   "name": "Corelia Confort"
+  },
+  {
+   "count": 1,
+   "name": "Crime London"
+  },
+  {
+   "count": 1,
+   "name": "Crocs"
+  },
+  {
+   "count": 1,
+   "name": "Cult"
+  },
+  {
+   "count": 1,
+   "name": "Dala"
+  },
+  {
+   "count": 1,
+   "name": "Diesel"
+  },
+  {
+   "count": 1,
+   "name": "DIM"
+  },
+  {
+   "count": 1,
+   "name": "Donna"
+  },
+  {
+   "count": 1,
+   "name": "E8 by Miista"
+  },
+  {
+   "count": 1,
+   "name": "EMU Australia"
+  },
+  {
+   "count": 1,
+   "name": "ERAM"
+  },
+  {
+   "count": 1,
+   "name": "Fila"
+  },
+  {
+   "count": 1,
+   "name": "FINSBURY"
+  },
+  {
+   "count": 1,
+   "name": "Flabelus"
+  },
+  {
+   "count": 1,
+   "name": "France Arno"
+  },
+  {
+   "count": 1,
+   "name": "Friboo"
+  },
+  {
+   "count": 1,
+   "name": "Gabor"
+  },
+  {
+   "count": 1,
+   "name": "Garrice"
+  },
+  {
+   "count": 1,
+   "name": "GEOX"
+  },
+  {
+   "count": 1,
+   "name": "Go Soft"
+  },
+  {
+   "count": 1,
+   "name": "Greatonu"
+  },
+  {
+   "count": 1,
+   "name": "HANATHALIE by A"
+  },
+  {
+   "count": 1,
+   "name": "Hispanitas"
+  },
+  {
+   "count": 1,
+   "name": "Hudson"
+  },
+  {
+   "count": 1,
+   "name": "Humat"
+  },
+  {
+   "count": 1,
+   "name": "Igi&Co"
+  },
+  {
+   "count": 1,
+   "name": "İlay"
+  },
+  {
+   "count": 1,
+   "name": "Inblu"
+  },
+  {
+   "count": 1,
+   "name": "Inter Bios"
+  },
+  {
+   "count": 1,
+   "name": "Inuikii"
+  },
+  {
+   "count": 1,
+   "name": "Isabel Marant"
+  },
+  {
+   "count": 1,
+   "name": "Jacquemus"
+  },
+  {
+   "count": 1,
+   "name": "Jana"
+  },
+  {
+   "count": 1,
+   "name": "Joni"
+  },
+  {
+   "count": 1,
+   "name": "Josef Seibel"
+  },
+  {
+   "count": 1,
+   "name": "Kappa"
+  },
+  {
+   "count": 1,
+   "name": "Kiarflex"
+  },
+  {
+   "count": 1,
+   "name": "Komi"
+  },
+  {
+   "count": 1,
+   "name": "Kotris Sandals"
+  },
+  {
+   "count": 1,
+   "name": "KuaiLu"
+  },
+  {
+   "count": 1,
+   "name": "La Strada"
+  },
+  {
+   "count": 1,
+   "name": "LAZI"
+  },
+  {
+   "count": 1,
+   "name": "Lemaire"
+  },
+  {
+   "count": 1,
+   "name": "LUCIANO PADOVAN"
+  },
+  {
+   "count": 1,
+   "name": "Lune Et L'autre"
+  },
+  {
+   "count": 1,
+   "name": "Maison Toufet"
+  },
+  {
+   "count": 1,
+   "name": "Mamalola"
+  },
+  {
+   "count": 1,
+   "name": "Mara Bini"
+  },
+  {
+   "count": 1,
+   "name": "Marni"
+  },
+  {
+   "count": 1,
+   "name": "MCQUEEN"
+  },
+  {
+   "count": 1,
+   "name": "Mexx"
+  },
+  {
+   "count": 1,
+   "name": "MICHAEL KORS"
+  },
+  {
+   "count": 1,
+   "name": "Michael Kors Chaussures"
+  },
+  {
+   "count": 1,
+   "name": "MJUS"
+  },
+  {
+   "count": 1,
+   "name": "Moma"
+  },
+  {
+   "count": 1,
+   "name": "MOMA"
+  },
+  {
+   "count": 1,
+   "name": "Montevita"
+  },
+  {
+   "count": 1,
+   "name": "Moon Boot"
+  },
+  {
+   "count": 1,
+   "name": "Mordi La Vita"
+  },
+  {
+   "count": 1,
+   "name": "MOU"
+  },
+  {
+   "count": 1,
+   "name": "MTNG"
+  },
+  {
+   "count": 1,
+   "name": "MUGLER"
+  },
+  {
+   "count": 1,
+   "name": "Nacree"
+  },
+  {
+   "count": 1,
+   "name": "Nan Ku"
+  },
+  {
+   "count": 1,
+   "name": "Nike Training"
+  },
+  {
+   "count": 1,
+   "name": "Noa Harmon"
+  },
+  {
+   "count": 1,
+   "name": "O'Neill"
+  },
+  {
+   "count": 1,
+   "name": "OFF-WHITE™"
+  },
+  {
+   "count": 1,
+   "name": "Officine Creative"
+  },
+  {
+   "count": 1,
+   "name": "On Running"
+  },
+  {
+   "count": 1,
+   "name": "Otess / Zoï"
+  },
+  {
+   "count": 1,
+   "name": "Oysho"
+  },
+  {
+   "count": 1,
+   "name": "OYSHO"
+  },
+  {
+   "count": 1,
+   "name": "Pablo"
+  },
+  {
+   "count": 1,
+   "name": "Pajar"
+  },
+  {
+   "count": 1,
+   "name": "PALLADIUM"
+  },
+  {
+   "count": 1,
+   "name": "Paraboot"
+  },
+  {
+   "count": 1,
+   "name": "PHILIPPE MODEL"
+  },
+  {
+   "count": 1,
+   "name": "Pierre Cardin"
+  },
+  {
+   "count": 1,
+   "name": "Pitillos"
+  },
+  {
+   "count": 1,
+   "name": "PURAAI"
+  },
+  {
+   "count": 1,
+   "name": "REIKE NEN"
+  },
+  {
+   "count": 1,
+   "name": "Relife"
+  },
+  {
+   "count": 1,
+   "name": "RELIFE"
+  },
+  {
+   "count": 1,
+   "name": "Remonte"
+  },
+  {
+   "count": 1,
+   "name": "Replay"
+  },
+  {
+   "count": 1,
+   "name": "Rivecour"
+  },
+  {
+   "count": 1,
+   "name": "Roberto Verino"
+  },
+  {
+   "count": 1,
+   "name": "Rock Away"
+  },
+  {
+   "count": 1,
+   "name": "ROGER VIVIER"
+  },
+  {
+   "count": 1,
+   "name": "SAINT LAURENT"
+  },
+  {
+   "count": 1,
+   "name": "Salai"
+  },
+  {
+   "count": 1,
+   "name": "SAM EDELMAN"
+  },
+  {
+   "count": 1,
+   "name": "SEBAGO"
+  },
+  {
+   "count": 1,
+   "name": "SJ"
+  },
+  {
+   "count": 1,
+   "name": "So Send"
+  },
+  {
+   "count": 1,
+   "name": "Solovair"
+  },
+  {
+   "count": 1,
+   "name": "Sorel"
+  },
+  {
+   "count": 1,
+   "name": "SPIRIT"
+  },
+  {
+   "count": 1,
+   "name": "Sprandi"
+  },
+  {
+   "count": 1,
+   "name": "STAUD"
+  },
+  {
+   "count": 1,
+   "name": "STQ"
+  },
+  {
+   "count": 1,
+   "name": "Stradivarius"
+  },
+  {
+   "count": 1,
+   "name": "Strategia"
+  },
+  {
+   "count": 1,
+   "name": "STUART WEITZMAN"
+  },
+  {
+   "count": 1,
+   "name": "Súper Mode"
+  },
+  {
+   "count": 1,
+   "name": "TAMARIS"
+  },
+  {
+   "count": 1,
+   "name": "Tara Jarmon"
+  },
+  {
+   "count": 1,
+   "name": "THE ATTICO"
+  },
+  {
+   "count": 1,
+   "name": "The Drop"
+  },
+  {
+   "count": 1,
+   "name": "Thea Mika"
+  },
+  {
+   "count": 1,
+   "name": "Timberland"
+  },
+  {
+   "count": 1,
+   "name": "Tod's"
+  },
+  {
+   "count": 1,
+   "name": "TOD'S"
+  },
+  {
+   "count": 1,
+   "name": "Tommy Hilfiger"
+  },
+  {
+   "count": 1,
+   "name": "Unisa"
+  },
+  {
+   "count": 1,
+   "name": "Ushuaïa"
+  },
+  {
+   "count": 1,
+   "name": "Vanessa Wu"
+  },
+  {
+   "count": 1,
+   "name": "viking"
+  },
+  {
+   "count": 1,
+   "name": "WEEJUNS® by G.H. BASS & CO"
+  },
+  {
+   "count": 1,
+   "name": "XTI by A"
+  },
+  {
+   "count": 1,
+   "name": "Yokono"
+  },
+  {
+   "count": 1,
+   "name": "Yoshi"
+  },
+  {
+   "count": 1,
+   "name": "Zig-Zag"
+  },
+  {
+   "count": 1,
+   "name": "ZOEREA"
+  }
+ ],
+ "stores": [
+  {
+   "address": "Online France",
+   "brands": "Multi-brand",
+   "checkNote": "26 მოდელი შეინახა ფოტოს URL-ებით; სერვერმა ნაწილი ფოტოები ჩამოტვირთა (პარტიებში withImages 1+4+2, დანარჩენი URL-ით რჩება)",
+   "checkedAt": "2027-01-01T15:52:47.718Z",
+   "name": "ASOS France",
+   "notes": "Sale section",
+   "productCount": 26,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.asos.com/fr/"
+  },
+  {
+   "address": "6 Rue du Cherche-Midi, Paris",
+   "brands": "Carel",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Accessoire Diffusion (Carel outlet)",
+   "notes": "Outlet",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": ""
+  },
+  {
+   "address": "Paris flagships",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Adidas",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Paris department stores",
+   "brands": "Aeyde",
+   "checkNote": "40 women's models saved, all 40 with images (ballet 13, heels 12, boots 11, open 4; no discounted/sport models found in official catalog results)",
+   "checkedAt": "2027-01-01T16:32:34.699Z",
+   "name": "Aeyde",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 40,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.aeyde.com"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Alaïa",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Alaïa",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Paris department stores",
+   "brands": "Alohas",
+   "checkNote": "40 women's models saved, all 40 with images, 15 discounted (ballet 11, boots 11, sport 10, open 8; no heels category models found in official catalog results)",
+   "checkedAt": "2027-01-01T16:34:03.187Z",
+   "name": "Alohas",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 40,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://alohas.com"
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand",
+   "checkNote": "30 მოდელი შეინახა; ფოტოს პირდაპირი URL გვერდებზე არ გამოჩნდა (withImages 0)",
+   "checkedAt": "2027-01-01T15:52:47.736Z",
+   "name": "Amazon Mode France",
+   "notes": "Flash/private selections sometimes",
+   "productCount": 30,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.amazon.fr/"
+  },
+  {
+   "address": "6 Avenue Montaigne, 75008 Paris",
+   "brands": "Amina Muaddi",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Amina Muaddi",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Forum des Halles, 75001; 282 Rue de Vaugirard, 75015",
+   "brands": "André",
+   "checkNote": "შენახულია 287 მოდელი ფოტოთი (withImages 287, imageless 0). სიის სათაურში 288 მოდელი ეწერა; ოფიციალური კატალოგიდან 250+37=287 მოვიდა, შემდეგი გვერდი ცარიელი იყო. Outlet სრულად ამოწურულია; სხვა კატეგორიები არ დამუშავებულა.",
+   "checkedAt": "2027-01-01T16:38:44.346Z",
+   "name": "André",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 287,
+   "siteTotal": 288,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.andre.fr"
+  },
+  {
+   "address": "29 Rue du Dragon, 75006",
+   "brands": "Annabel Winship",
+   "checkNote": "30 models saved, withImages 30, imageless 0; heels 14, open 6, boots 5, ballet 4, low 1, sport none found; some listings skipped due to browser 429 rate-limit",
+   "checkedAt": "2027-01-01T17:00:25.542Z",
+   "name": "Annabel Winship",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 34,
+   "siteTotal": 140,
+   "type": "brand store / French shoe chain",
+   "website": "https://annabelwinship-shop.com/"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Aquazzura",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Aquazzura",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "11 Bd de la Madeleine, Paris",
+   "brands": "Arche",
+   "checkNote": "18 მოდელი შეინახა, 18 ფოტოთი, 3 ფასდაკლებული; ballet/boots/sport/open. fr ჯამი ვერ დადასტურდა: mocassins 23, babies სია ნახულია; US ინდექსში Summer 203, derbies 11. SALE ცალკე ვერ დადასტურდა. გაჩერდა: fr კატეგორიები ლინკებს/ფოტოებს არ იძლევა, EUR ინდექსი მწირია, გვერდები 403/429. ნაწილი world_en EUR, 2 us_en URL EUR ფასით fr სიიდან.",
+   "checkedAt": "2027-01-01T16:38:25.995Z",
+   "name": "Arche",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 18,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.arche.com"
+  },
+  {
+   "address": "Paris department stores",
+   "brands": "Autry",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Autry",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Paris department stores",
+   "brands": "Axel Arigato",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Axel Arigato",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "52 Rue de Rivoli, 75004 Paris",
+   "brands": "Major brands + small Paris designers",
+   "checkNote": "0 მოდელი: bhv.fr ონლაინ მაღაზია დახურულია/მიუწვდომელია (redressement judiciaire, მაღაზია ლიკვიდაციის წინ), მოდელები ვერ შეგროვდა.",
+   "checkedAt": "2027-01-01T15:34:25.425Z",
+   "name": "BHV Marais",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.bhv.fr"
+  },
+  {
+   "address": "Rue Saint-Honoré area, Paris",
+   "brands": "Balenciaga",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Balenciaga",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Premium multi-brand",
+   "checkNote": "3 მოდელი შეინახა ფოტოთი (withImages 3); შემდეგი გვერდები 429-ით დაიბლოკა",
+   "checkedAt": "2027-01-01T15:36:12.574Z",
+   "name": "BazarChic",
+   "notes": "Private sales up to -70%, outlet space",
+   "productCount": 3,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://fr.bazarchic.com/"
+  },
+  {
+   "address": "12 Rue Linois, 75015 Paris",
+   "brands": "Jonak, Minelli, Foot Locker etc",
+   "checkNote": "0 მოდელი: სავაჭრო ცენტრის საიტია, მხოლოდ ბუტიკების სიაა (Jonak, Foot Locker, Galeries Lafayette და სხვ.), ონლაინ კატალოგი/ფასები არ აქვს.",
+   "checkedAt": "2027-01-01T15:34:25.470Z",
+   "name": "Beaugrenelle",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://beaugrenelle-paris.com/fr"
+  },
+  {
+   "address": "26 Rue Marbeuf, Paris",
+   "brands": "Berluti",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Berluti",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "France / online",
+   "brands": "Besson Chaussures",
+   "checkNote": "123 მოდელი შენახულია (heels 43, ballet 41, open 25, low 14), 119 სურათით, 4 სურათის გარეშე. FR ლისტინგები ტექსტში მხოლოდ SEO-ს აბრუნებდა; მოდელები Meta Catalog-იდან (besson-shoes.com, EUR) + 3 ესპანური გვერდიდან. boots/sport ვერ მოიპოვა ტექსტური მეთოდით — ცოცხალი ბრაუზერი სჭირდება. საიტის ჯამი არ ჩანდა.",
+   "checkedAt": "2027-01-01T16:44:21.932Z",
+   "name": "Besson Chaussures",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 158,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.besson-shoes.com/fr/"
+  },
+  {
+   "address": "101 Rue Berger, Forum des Halles",
+   "brands": "Bexley",
+   "checkNote": "0 მოდელი: ოფიციალური საიტი მხოლოდ მამაკაცის ფეხსაცმელი/ტანსაცმელია (Chaussures homme), ქალის კოლექცია არ მოიძებნა.",
+   "checkedAt": "2027-01-01T16:30:44.474Z",
+   "name": "Bexley",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.bexley.fr"
+  },
+  {
+   "address": "Paris / Printemps",
+   "brands": "Birkenstock",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Birkenstock",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "123 Rue Vieille du Temple, 75003; 37 Rue de Passy, 75016; 3 Rue du Cherche-Midi, 75006",
+   "brands": "Bobbies",
+   "checkNote": "Total saved ~112 (60 previous mocassins/derbies+ballerines + 52 new top-up, all 52 with images). New: sport/baskets 27, open sandales plates/mules 4, heels escarpins/sandales a talons 19, boots 2. Method: Meta Catalog filtered bobbies.com EUR/FR (JS listings show no cards via text fetch). More boots/ballerines remain in catalog results for next run.",
+   "checkedAt": "2027-01-01T16:59:39.103Z",
+   "name": "Bobbies",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 137,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.bobbies.com/fr/"
+  },
+  {
+   "address": "98 Rue de Rivoli, 75001; 110 Rue de Rennes, 75006",
+   "brands": "Bocage",
+   "checkNote": "9 მოდელი შეინახა ფოტოთი (slingback/escarpins + Alanna mocassins). კატეგორიის გვერდები ტექსტში პროდუქტებს/ფასებს არ აჩვენებს (JS grid), რამდენიმე პროდუქტის გვერდზე ფასი 0 EUR იყო და გამოტოვდა; სრული კატალოგი ვერ შეგროვდა ამ გაშვებაში.",
+   "checkedAt": "2027-01-01T16:32:23.854Z",
+   "name": "Bocage",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 9,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.bocage.fr/"
+  },
+  {
+   "address": "12 Avenue Montaigne, 75008 Paris",
+   "brands": "Bottega Veneta",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Bottega Veneta",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand",
+   "checkNote": "0 მოდელი: .fr გადამისამართდა UK საიტზე ფუნტებში (GBP), ევროში ფასები არ არის",
+   "checkedAt": "2027-01-01T15:36:12.515Z",
+   "name": "BrandAlley",
+   "notes": "Private sales",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.brandalley.fr"
+  },
+  {
+   "address": "8 Rue de Prague, Paris",
+   "brands": "British Shoes",
+   "checkNote": "12 მოდელი შეინახა ფოტოთი ქალის კოლექციიდან (სულ 47 მითითებული; პირველი გვერდი 12). პაგინაციის ბმულები ტექსტში არ გამოჩნდა, ამიტომ დანარჩენი ვერ შეგროვდა.",
+   "checkedAt": "2027-01-01T16:32:23.947Z",
+   "name": "British Shoes",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 12,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.britishshoes.fr/"
+  },
+  {
+   "address": "14/16 Avenue Montaigne, 75008 Paris",
+   "brands": "Brunello Cucinelli",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Brunello Cucinelli",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Calvin Klein",
+   "checkNote": "Saved 100 women's shoe models from official calvinklein.fr /chaussures-femme (363 articles total). Covered page1 idx0-7,20-47; page2 idx0-7,12-47; page3 idx0-15,20-23. Skipped some indices after browser 429 rate limits. Prices EUR, winter sale -40% code promo noted, no old price shown. Only 4 with imageUrl in fetched text; 96 imageless for later automation. Continue page3 idx24+ / pages4-8 next run.",
+   "checkedAt": "2027-01-01T16:44:45.983Z",
+   "name": "Calvin Klein",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 100,
+   "siteTotal": 363,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.calvinklein.fr"
+  },
+  {
+   "address": "2 Rue Tronchet, Paris / 12 Rue du Four, 75006",
+   "brands": "Carel",
+   "checkNote": "შეინახა 216/216 ქალის ფეხსაცმლის მოდელი ფოტოთი (49 ფასდაკლებული); საიტზე სულ 279 პროდუქტი, აქედან 216 ფეხსაცმელი, დანარჩენი ჩანთები/აქსესუარები. სრული კატალოგი გადაფურცლულია ბოლომდე (products.json გვერდები 1-2).",
+   "checkedAt": "2027-01-01T16:36:25.599Z",
+   "name": "Carel",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 216,
+   "siteTotal": 216,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.carel-paris.com"
+  },
+  {
+   "address": "42 Avenue Montaigne, 75008 Paris",
+   "brands": "Chanel",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Chanel",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "94 Rue du Bac, Paris",
+   "brands": "Chatelles",
+   "checkNote": "შეინახა 101/101 ქალის ფეხსაცმლის მოდელი ფოტოთი; საიტზე სულ 208 პროდუქტი, აქედან 101 ქალის ფეხსაცმელი, დანარჩენი აქსესუარები (ბიჟუ/პომპონები), მამაკაცის და საბავშვო მოდელები. სრული კატალოგი გადაფურცლულია ბოლომდე.",
+   "checkedAt": "2027-01-01T16:36:25.629Z",
+   "name": "Chatelles",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 101,
+   "siteTotal": 101,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.mychatelles.com"
+  },
+  {
+   "address": "2 Rue Custine, 75018 Paris",
+   "brands": "Chaussea",
+   "checkNote": "შეინახა 301 ქალის მოდელი, 301 ფოტოთი. საიტის სიები Cloudflare 403-ით იბლოკება (კატეგორიები/ventes privées), ამიტომ მოდელები შეგროვდა chaussea.com-ის კატალოგის ჩანაწერებიდან (13 საძიებო ნაკრები, დუბლიკატები/მამაკაცის/საბავშვო ამოღებულია), ფასი ერთი მოდელზე ოფიციალურ გვერდზე გადამოწმდა. საიტზე სრული რაოდენობა ვერ დადგინდა; სოლდები 6 იანვრიდან იწყება, ძველი ფასები არ იყო. შემდეგ გაშვებაში სიების პირდაპირი ფურცვლა სცადეთ ბრაუზერით.",
+   "checkedAt": "2027-01-01T16:49:08.504Z",
+   "name": "Chaussea",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 301,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.chaussea.com"
+  },
+  {
+   "address": "Online France",
+   "brands": "Family shoes",
+   "checkNote": "23 მოდელი შეინახა, 14-ს ფოტოს URL აქვს მაგრამ სერვერმა ვერ ჩამოტვირთა (withImages 0)",
+   "checkedAt": "2027-01-01T15:52:47.787Z",
+   "name": "ChaussureOnline / ShoeOnline",
+   "notes": "Promotions",
+   "productCount": 23,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.chaussuresonline.com"
+  },
+  {
+   "address": "50 Avenue Montaigne, 75008 Paris",
+   "brands": "Chloé",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Chloé",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "400 Rue Saint-Honoré, 75001 Paris",
+   "brands": "Christian Louboutin",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Christian Louboutin",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "229 Rue Saint-Honoré, Paris",
+   "brands": "Church's",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Church's",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "56 Rue du Caumartin, 75009; 65 Av. des Champs-Élysées; 33 Rue de Quincampoix, 75004",
+   "brands": "Urban/streetwear, international + French designer shoes, sneakers",
+   "checkNote": "36 მოდელი შეინახა (Nike/Adidas/New Balance/Puma/Converse/Vans/Veja/Dr. Martens/Birkenstock/Salomon/Asics, ზომებით), ძველი ფასი საიტზე არ ჩანდა; ფოტო URL-ები მითითებულია, მაგრამ media-cdn.citadium.com-იდან ჩამოტვირთვა ვერ მოხერხდა (withImages 0).",
+   "checkedAt": "2027-01-01T15:42:36.080Z",
+   "name": "Citadium",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 41,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.citadium.com/"
+  },
+  {
+   "address": "One Nation outlet",
+   "brands": "Clarks",
+   "checkNote": "86 modèles femme fr-fr sauvegardés (prix EUR vus sur clarks.com/fr-fr); total site inconnu: pages listing femme extraites sans cartes/liens ni total, pagination inaccessible, plusieurs 429. Collecte par recherches officielles ciblées par catégories/familles/couleurs/prix jusqu'à ne retrouver que des doublons, hommes, bouteilles ou autres pays (prix différents, non sauvegardés). Images: 0/86, snippets/pages ouvertes sans photo principale (seulement icônes), aucune URL image inventée.",
+   "checkedAt": "2027-01-01T16:41:23.683Z",
+   "name": "Clarks",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 86,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.clarks.com/fr-fr"
+  },
+  {
+   "address": "Paris",
+   "brands": "Claudie Pierlot",
+   "checkNote": "Saved 18/20 shoe models from official new-collection (364) + sale (302, 10 sale shoes); all 18 withImages. fr/int EUR fetch geo-blocked, no cards; models/URLs/discounts from official global AU listing, EUR bases verified int/fr (Swing 225/235/255, boots 395/445/465, loafers 295), sale EUR=base minus official %. Missing 2 (429 on product open): High waxed boots 465 -20%, Metallic heeled sandals 295 -29%. Sneakers cat. 11 Swing, 6 saved. Next: retry 2 + ballerinas.",
+   "checkedAt": "2027-01-01T16:37:59.983Z",
+   "name": "Claudie Pierlot",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 18,
+   "siteTotal": 20,
+   "type": "brand store / French shoe chain",
+   "website": "https://fr.claudiepierlot.com"
+  },
+  {
+   "address": "Paris / France online",
+   "brands": "Coach",
+   "checkNote": "Saved ~79 unique women's shoe models (main list 62 Produits + outlet femme/chaussures ~43 across 5 pages, overlap). Checked main p1,p3,p4,p6 (p7 empty), sandales p1-2, bottes, chaussures-plates, outlet p1,p2,p4,p5. ~36 with images; rest imageless in crawl (no image footnote), left for image automation. Some pages 429 rate-limited (main p2/p5, outlet p3, baskets/mocassins) - continue there next run. EUR only fr.coach.com.",
+   "checkedAt": "2027-01-01T16:41:39.964Z",
+   "name": "Coach",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 79,
+   "siteTotal": 62,
+   "type": "brand store / French shoe chain",
+   "website": "https://fr.coach.com"
+  },
+  {
+   "address": "169 Rue du Faubourg Saint-Antoine, 75011",
+   "brands": "Comme des Chaussures",
+   "checkNote": "0 მოდელი შენახული: ოფიციალური ონლაინ მაღაზია/საიტი ვერ მოიძებნა ძიებაში; 169 Rue du Faubourg Saint-Antoine მისამართზე სხვა ბუტიკები ჩანს. მარკეტპლეისი არ გამომიყენებია.",
+   "checkedAt": "2027-01-01T16:37:17.190Z",
+   "name": "Comme des Chaussures",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Common Projects",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Common Projects",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "One Nation outlet / Paris",
+   "brands": "Cosmoparis",
+   "checkNote": "221 ხელმისაწვდომი ქალის ფეხსაცმელი შენახული ფოტოთი (221/221) outlet+ventes-privees+voir-toutes-les-chaussures (251 ჩანაწერი ჩანთებიანად)+ყველა კატეგორია ბოლომდე; soldes სია ცარიელია (0), outlet/ventes privees-ში ფასდაკლებულებია.",
+   "checkedAt": "2027-01-01T16:39:15.039Z",
+   "name": "Cosmoparis",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 221,
+   "siteTotal": 251,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.cosmoparis.com/"
+  },
+  {
+   "address": "51 Rue de Rivoli; 101 Porte Berger, Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Courir",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Paris",
+   "brands": "DKNY",
+   "checkNote": "181 მოდელი შენახული ფოტოთი (181/181), sale-shoes + womens-shoes + shoes სიები ბოლომდე; EUR market ფასები (currency=EUR, საფრანგეთში აგზავნის), USD sale ფასი EUR-ში არ აისახება ამიტომ oldPrice null.",
+   "checkedAt": "2027-01-01T16:38:36.923Z",
+   "name": "DKNY",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 181,
+   "siteTotal": 186,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.dkny.com/"
+  },
+  {
+   "address": "30 Avenue Montaigne, 75008 Paris",
+   "brands": "Dior",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Dior",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "54 Avenue Montaigne, 75008 Paris",
+   "brands": "Dolce & Gabbana",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Dolce & Gabbana",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "11 Bd de Sébastopol, 75001; Forum des Halles; 174 Rue du Temple",
+   "brands": "Eram",
+   "checkNote": "138 models saved, all with images. Site women's total unknown (main listings extract 0 cards; subcategories show partial totals e.g. ballerines plates 24, baskets blanches 30, noires 22, mocassins marron 16). Covered: boots 54, sport 34, ballet/mocassins+babies, heels, open sandals/espadrilles, low. No official sale/outlet listing found. Blockers: blank cards, frequent 429s. Stopped after subcategory sweep; not exhausted (blanches p.2, leopard, more subcats remain).",
+   "checkedAt": "2027-01-01T16:59:34.436Z",
+   "name": "Eram",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 138,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.eram.fr"
+  },
+  {
+   "address": "51 Avenue Montaigne, 75008 Paris",
+   "brands": "Fendi",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Fendi",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "45 Avenue Montaigne, 75008 Paris",
+   "brands": "Ferragamo",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Ferragamo",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "101 Rue Berger, Forum des Halles, Paris",
+   "brands": "Finsbury",
+   "checkNote": "Saved 112/112 women's models, all withImages, imageless 0. Source: christmas-days-femme collection (112: Escarpins30 Mocassins21 Bottines14 Sandales14 Bottes11 Sneakers/Baskets10 Derbies4 Mules3 Boots2 Boucles2 Cuissardes1), plus bottes-femme/boots-bottines-femme cross-check. Prices 189-345 EUR, no old prices (compare_at=price). Exhausted.",
+   "checkedAt": "2027-01-01T16:50:57.067Z",
+   "name": "Finsbury",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 112,
+   "siteTotal": 112,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.finsbury-shoes.com/"
+  },
+  {
+   "address": "45 Rue de Rivoli; 4-6 Rue Pierre Lescot; 36 Av. des Champs-Élysées",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Foot Locker",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": "https://stores.footlocker.fr/en/fr-75/paris/"
+  },
+  {
+   "address": "45 Rue du Temple, 75004",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Footpatrol",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": "https://www.footpatrol.com/?utm_campaign=FP00fp2&utm_source=google+listings&utm_medium=organic"
+  },
+  {
+   "address": "162 Rue du Faubourg Saint-Honoré, Paris",
+   "brands": "Fredetti",
+   "checkNote": "Saved 0. No official e-commerce/women's catalog found: searches only physical store listing at 162 Rue du Faubourg Saint-Honoré (website field https://fredetti.com/fredetti-chaussures/index.php, open failed 429, site:fredetti.com no results), LinkedIn, INSEE Sirene FREDETTI shoe retail, wedding blog groom's shoes. Likely physical/men's shop; no marketplace models saved.",
+   "checkedAt": "2027-01-01T16:33:54.932Z",
+   "name": "Fredetti",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": 0,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "60 Av. des Champs-Élysées, 75008",
+   "brands": "Multi-brand incl Jonak corner",
+   "checkNote": "22 მოდელი შეინახა იმავე galerieslafayette.com ონლაინ მაღაზიიდან, Haussmann-ისგან განსხვავებული მოდელები (ძირითადად Jonak), 15-ს ფოტო ჩამოიტვირთა.",
+   "checkedAt": "2027-01-01T16:00:39.552Z",
+   "name": "Galeries Lafayette Champs-Élysées",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 22,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.galerieslafayette.com/"
+  },
+  {
+   "address": "40 Bd Haussmann, 75009 Paris",
+   "brands": "~200 shoe brands: Carel, Repetto, Adidas, New Balance, Ganni, Miista, Margiela, Marni, Jil Sander",
+   "checkNote": "26 მოდელი შეინახა galerieslafayette.com-იდან (heels/boots/ballet/sport/open, avant-premières ფასდაკლებებით), 24-ს ფოტო ჩამოიტვირთა. Carel/Adidas ფილტრები ცარიელი იყო, საიტი ნელია/ხშირად იბლოკება.",
+   "checkedAt": "2027-01-01T16:00:39.524Z",
+   "name": "Galeries Lafayette Haussmann",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 26,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://haussmann.galerieslafayette.com/en/coupole-store-fourth-floor/"
+  },
+  {
+   "address": "One Nation Paris",
+   "brands": "Multi-brand",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Galeries Lafayette L'Outlet",
+   "notes": "Outlet store inside One Nation",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": ""
+  },
+  {
+   "address": "Paris department stores",
+   "brands": "Ganni",
+   "checkNote": "შეინახა 118/118 მოდელი, ყველას ფოტოთი (withImages 118, imageless 0). Soldes chaussures სია: 80 მოდელი; სრული ქალის ფეხსაცმელი /fr-fr/chaussures/ ?start=0&sz=200 — ყველა გვერდი ერთიანად, 118 პროდუქტი. კატეგორიები: boots 46, ballet 36, open 16, heels 13, sport 6, low 1. ფასდაკლებული 79 ძველი ფასით.",
+   "checkedAt": "2027-01-01T16:36:11.159Z",
+   "name": "Ganni",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 118,
+   "siteTotal": 118,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.ganni.com/fr-fr/home"
+  },
+  {
+   "address": "15 Rue de Lourmel, Paris",
+   "brands": "Garrice / Stock Garrice",
+   "checkNote": "266 saved total (140 previous + 126 this run in 4 batches 40/40/40/6) / 266 candidate URLs found / full coverage of candidate list indices 0-265; this run all 126 with images, imageless 0",
+   "checkedAt": "2027-01-01T16:45:01.905Z",
+   "name": "Garrice / Stock Garrice",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 266,
+   "siteTotal": 266,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.garrice.com"
+  },
+  {
+   "address": "27 Rue de la Chaussée d'Antin, 75009; Forum des Halles",
+   "brands": "Geox",
+   "checkNote": "436 saved, all with images, 0 imageless. Outlet femme first: site total 115, 104 women's shoes after excluding clothing/accessories/men's, pages 1-5. Then femme/chaussures: site total 334, 332 women's shoes (2 men's excluded), pages 1-14, no overlap with outlet. Soldes/promotions femme listings returned no product tiles (likely empty/private-gated). Main listing prices saved as shown; OFFRE PRIVÉE % badges had no EUR discount price, none invented.",
+   "checkedAt": "2027-01-01T16:43:03.971Z",
+   "name": "Geox",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 436,
+   "siteTotal": 436,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.geox.com/fr-FR/"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Gianvito Rossi",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Gianvito Rossi",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "18 Avenue Montaigne, 75008 Paris",
+   "brands": "Giorgio Armani",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Giorgio Armani",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Givenchy",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Givenchy",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Paris / Printemps / Bon Marché",
+   "brands": "Golden Goose",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Golden Goose",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "France online / Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Graduate Store",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": "https://graduatestore.fr/fr/709-asics-vente-priv%C3%A9e"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Gucci",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Gucci",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Guess",
+   "checkNote": "104 მოდელი შეინახა, ყველა ფოტოთი. საიტზე ქალის ფეხსაცმელი 267, dernière chance 68 (გვერდი 5-მდე სრულად). დანარჩენი all-shoes კატეგორიები შემდეგ გაშვებაზე გასაგრძელებელია 267-მდე.",
+   "checkedAt": "2027-01-01T16:43:27.694Z",
+   "name": "Guess",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 104,
+   "siteTotal": 267,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.guess.com/fr-fr/"
+  },
+  {
+   "address": "36 Rue des Rosiers, 75004",
+   "brands": "Havaianas",
+   "checkNote": "99 მოდელი შეინახა ფოტოთი (76+23). საიტზე tongs 171 + sandales 35 (შესაძლო გადაფარვით). გაჩერდა tongs start=144-მდე მისვლამდე და sandales-ის დასაწყისში; code-only/OOS რიგები გამოტოვებულია. შემდეგ გაშვებაზე start=144-დან და sandales გაგრძელდეს.",
+   "checkedAt": "2027-01-01T16:44:08.439Z",
+   "name": "Havaianas",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 99,
+   "siteTotal": 206,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.havaianas-store.com/fr/fr/home"
+  },
+  {
+   "address": "Rue Saint-Honoré area, Paris",
+   "brands": "Hermès",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Hermès",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "32 Bd des Italiens, 75009; 90 Rue de Rivoli",
+   "brands": "Heyraud",
+   "checkNote": "0 მოდელი შეგროვდა. ოფიციალური heyraud.fr არ იხსნება: ტექსტური და ცოცხალი ბრაუზერითაც connection timeout (www და www-ს გარეშე), redirect/მაღაზია არ ჩანს. ძიებაში მხოლოდ გადამყიდველებია, ოფიციალური კატალოგი ინდექსირებული არ არის. შემდეგ გაშვებაზე ხელახლა შემოწმდეს.",
+   "checkedAt": "2027-01-01T16:35:51.484Z",
+   "name": "Heyraud",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.heyraud.fr"
+  },
+  {
+   "address": "52 Rue du Faubourg Saint-Honoré, Paris",
+   "brands": "Hogan",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Hogan",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Men's shoes/clothing",
+   "checkNote": "0 მოდელი: მხოლოდ მამაკაცის კერძო გაყიდვებია (100% masculin), ქალის ფეხსაცმელი არ არის",
+   "checkedAt": "2027-01-01T15:52:47.754Z",
+   "name": "Homme Privé",
+   "notes": "Private sales men",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.hommeprive.com/"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Isabel Marant",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Isabel Marant",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "55 Av. des Champs-Élysées, Paris",
+   "brands": "J.M. Weston",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "J.M. Weston",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "118-120 Rue de Rivoli; 118 Av. des Champs-Élysées",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "JD Sports",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "58 Avenue Montaigne, 75008 Paris",
+   "brands": "Jacquemus",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Jacquemus",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "2 Avenue Montaigne, 75008 Paris",
+   "brands": "Jil Sander",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Jil Sander",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "41 Avenue Montaigne, 75008 Paris",
+   "brands": "Jimmy Choo",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Jimmy Choo",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "70 Rue de Rennes, 75006; 31 Av. de l'Opéra, 75002; 44 Bd de Sébastopol destockage",
+   "brands": "Jonak",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Jonak",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://www.jonak.fr/nos-boutiques.php"
+  },
+  {
+   "address": "44 Bd de Sébastopol, 75003 Paris",
+   "brands": "Jonak",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Jonak Destockage JNK",
+   "notes": "Destockage / end of series",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": "https://www.jonak.fr/nos-boutiques.php"
+  },
+  {
+   "address": "Paris",
+   "brands": "Karl Lagerfeld",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Karl Lagerfeld",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris region (verify)",
+   "brands": "Brand outlets",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "L'Usine Mode & Maison",
+   "notes": "Outlet centre mentioned by Paris Je T'aime",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand / own",
+   "checkNote": "31 მოდელი შეინახა, 31/31 ფოტოთი (withImages 31, imageless 0); boots 10, sport 8, ballet 6, low 3, heels 2, open 2. escarpins/sandales კატეგორიის გვერდები პროდუქტებს არ აჩვენებდა ტექსტურ წაკითხვაში, რამდენიმე ERAM/Mustang გვერდს Images არ ჰქონდა და გამოტოვდა, browser.open-მა რამდენჯერმე 429 დააბრუნა",
+   "checkedAt": "2027-01-01T16:15:03.810Z",
+   "name": "La Redoute",
+   "notes": "Soldes",
+   "productCount": 31,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.laredoute.fr"
+  },
+  {
+   "address": "9 Rue de la Monnaie, 75001 Paris",
+   "brands": "Alaïa, Aquazzura, Chanel, Dior, Gucci, Jimmy Choo, Louboutin, Prada, Roger Vivier, Tod's, UGG, Veja etc",
+   "checkNote": "0 მოდელი: საიტი ვიტრინაა — მხოლოდ ბრენდების სიაა ფეხსაცმლის განყოფილებაში, პროდუქტები/ფასები ონლაინ არ იყიდება.",
+   "checkedAt": "2027-01-01T15:34:25.485Z",
+   "name": "La Samaritaine",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.samaritaine.com/en/univers/shoes/"
+  },
+  {
+   "address": "3 Cours de la Garonne, 77700 Serris",
+   "brands": "Gucci, Prada, Balenciaga, Burberry, Fendi, Saint Laurent, Dolce & Gabbana, Ferragamo, Armani, Tory Burch, Guess, Marc Jacobs, Maje",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "La Vallée Village",
+   "notes": "Outlet -30 to -70% typical; extra soldes events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Lacoste",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Lacoste",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris 7e (verify address)",
+   "brands": "Aeyde, Roger Vivier, Repetto, Gianvito Rossi, Ferragamo, Pierre Hardy, Golden Goose, Chloé, A.P.C.",
+   "checkNote": "0 მოდელი: საიტი ვიტრინაა — ქალის ფეხსაცმლის სივრცის აღწერაა (24 rue de Sèvres, 75007), ონლაინ კატალოგი ფასებით არ აქვს.",
+   "checkedAt": "2027-01-01T15:34:25.452Z",
+   "name": "Le Bon Marché Rive Gauche",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.lebonmarche.com/fr/magasin/univers/sacs-souliers-femme/femme-chaussures"
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Levi's",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Levi's",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "46-48 Avenue Montaigne, 75008 Paris",
+   "brands": "Loewe",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Loewe",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "38 Avenue Montaigne, 75008 Paris",
+   "brands": "Loro Piana",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Loro Piana",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "22 Avenue Montaigne, 75008 Paris",
+   "brands": "Louis Vuitton",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Louis Vuitton",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "33 Avenue Montaigne, 75008 Paris",
+   "brands": "Maison Margiela",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Maison Margiela",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Maje",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Maje",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Manolo Blahnik",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Manolo Blahnik",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "57 Avenue Montaigne, 75008 Paris",
+   "brands": "Marni",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Marni",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris",
+   "brands": "Mellow Yellow",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Mellow Yellow",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / France online",
+   "brands": "Michael Kors",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Michael Kors",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "83 Rue de Turenne, Paris",
+   "brands": "Miista",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Miista",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris multiple (Rivoli, Haussmann, Beaugrenelle)",
+   "brands": "Minelli",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Minelli",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "New Balance",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Paris flagships",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Nike",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Le Marais, Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "NikeLab P75",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "1 Rue du Président J.F. Kennedy, 78340 Les Clayes-sous-Bois",
+   "brands": "Sandro, Maje, Kooples, Zadig, Guess, Levi's, Lacoste, New Balance, Vans, Clarks, Timberland, Calvin Klein, Cosmoparis, Heschung",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "One Nation Paris Outlet",
+   "notes": "-30% to -70% all year per site",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": "https://www.onenation.fr/en/outlet-brands-paris/"
+  },
+  {
+   "address": "22 Rue des Halles, 75001",
+   "brands": "Onitsuka Tiger",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Onitsuka Tiger",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Rue de Grenelle area, Paris",
+   "brands": "Paraboot",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Paraboot",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "5 Rue Commines, 75003; 53 Rue du Four, 75006; 9 Rue des Abbesses, 75018",
+   "brands": "Pied de Biche",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Pied de Biche",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": "https://pieddebiche-paris.com/pages/boutiques/pied-de-biche-marais"
+  },
+  {
+   "address": "Paris (verify boutique)",
+   "brands": "Pierre Hardy",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Pierre Hardy",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "10-12 Avenue Montaigne, 75008 Paris",
+   "brands": "Prada",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Prada",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Bd Haussmann, 75009 Paris",
+   "brands": "Bocage, UGG, Jonak, Birkenstock, Sam Edelman, Finsbury, Golden Goose, Autry",
+   "checkNote": "24 მოდელი შეინახა (heels/boots/ballet/sport/open, ფასდაკლებულების ჩათვლით), ფოტო URL-ები ყველა მითითებულია, მაგრამ media-cdn.printemps.com-იდან ჩამოტვირთვა ვერ მოხერხდა (withImages 0, ხელახლა ცდაც წარუმატებელი).",
+   "checkedAt": "2027-01-01T15:42:03.589Z",
+   "name": "Printemps Haussmann",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 42,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.printemps.com/fr/fr/toutes-les-chaussures-femme"
+  },
+  {
+   "address": "Online France",
+   "brands": "Sport/outdoor brands",
+   "checkNote": "0 მოდელი შენახული: მიმდინარე private-sale კატალოგი წევრის ანგარიშს/შესვლას ითხოვს, ანგარიში არ შექმნილა. საჯაროდ მხოლოდ ძველი ინდექსირებული პროდუქტის გვერდები ჩანს (crawl 76-290 დღის წინ, მიწოდების თარიღები 2026 წლის ოქტომბერი/მარტი — გაყიდვები დასრულებულია) და browser.open ფოტოს URL-ებს არ აბრუნებს, ამიტომ მოძველებული/უფოტო მოდელები არ შენახულა.",
+   "checkedAt": "2027-01-01T16:10:23.556Z",
+   "name": "Private Sport Shop",
+   "notes": "Private sport sales",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.privatesportshop.fr/"
+  },
+  {
+   "address": "Online France",
+   "brands": "Tamaris, Gabor, Anna Field, Melvin & Hamilton + international",
+   "checkNote": "0 მოდელი შენახული: ოფიციალური საიტი zalando-prive.fr, მაგრამ private-sale კატალოგი მხოლოდ რეგისტრირებული წევრებისთვისაა ხელმისაწვდომი (შესვლის კედელი), საჯარო პროდუქტის გვერდები ფასით/ფოტოთი არ იძებნება. ანგარიში არ შექმნილა, შესვლა არ მცდელა.",
+   "checkedAt": "2027-01-01T16:10:23.534Z",
+   "name": "Privé by Zalando / Zalando Privé",
+   "notes": "Private sales -40 to -75%, sneakers strong",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.zalando-prive.fr/"
+  },
+  {
+   "address": "52 Avenue Montaigne, 75008 Paris",
+   "brands": "Ralph Lauren",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Ralph Lauren",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "René Caovilla",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "René Caovilla",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "22 Rue de la Paix / 51 Rue du Four, 75006",
+   "brands": "Repetto",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Repetto",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "29 Rue du Faubourg Saint-Honoré, 75008 Paris",
+   "brands": "Roger Vivier",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Roger Vivier",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "37 Avenue Montaigne, 75008 Paris",
+   "brands": "Saint Laurent",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Saint Laurent",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "France (verify Paris stores)",
+   "brands": "San Marina",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "San Marina",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Sandro",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Sandro",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand shoes",
+   "checkNote": "32 მოდელი შეინახა, 32/32 ფოტოთი (withImages 32, imageless 0), ყველა Buffalo; sport 25, boots 3, low 3, open 1. Clarks/Tommy Hilfiger გვერდები 429-ით ვერ გაიხსნა, heels/ballet გვერდები მხოლოდ SEO ტექსტს აჩვენებდა პროდუქტების გარეშე",
+   "checkedAt": "2027-01-01T16:20:11.450Z",
+   "name": "Sarenza",
+   "notes": "Black Friday / soldes up to -50/-70%",
+   "productCount": 32,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.sarenza.com"
+  },
+  {
+   "address": "Saint-Germain, Paris",
+   "brands": "Septième Largeur",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Septième Largeur",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "39 / 23 Rue Étienne Marcel, 75001",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Shinzo",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "7 Rue Française, Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Shinzo Basketball",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand fashion",
+   "checkNote": "0 მოდელი: private-sale პლატფორმა, გაყიდვები მხოლოდ რეგისტრირებული წევრებისთვისაა. საჯარო გვერდები (chaussures-femme, guide-dachat chaussures) მხოლოდ SEO ტექსტია, ფასი/ფოტო/პროდუქტის ლინკი არ ჩანს. ანგარიში არ შექმნილა.",
+   "checkedAt": "2027-01-01T16:10:24.618Z",
+   "name": "Showroomprivé",
+   "notes": "Private sales up to -70%",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.showroomprive.com"
+  },
+  {
+   "address": "Paris (verify)",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Sneakersnstuff Paris",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "31 Place du Marché Saint-Honoré, 75001",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Solebox Paris",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand shoes",
+   "checkNote": "32 მოდელი შეინახა, 32-ს აქვს ფოტო (saveProductImage-ით ატვირთული). კატეგორიები: heels 7, boots 7, open 7, ballet 6, sport 4, low 1; 31 ფასდაკლებული ძველი ფასით. spartoo.com პირდაპირი გახსნა security/robot check-ით ბლოკავდა, ამიტომ მოდელები Meta Catalog-ით (domain spartoo.com, EUR/FR) + browser.search ინდექსით შეგროვდა.",
+   "checkedAt": "2027-01-01T16:14:57.423Z",
+   "name": "Spartoo",
+   "notes": "Soldes online",
+   "productCount": 32,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.spartoo.com/"
+  },
+  {
+   "address": "62-64 Rue Saint-Honoré, 75001",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Starcow",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Rue Saint-Honoré area, Paris",
+   "brands": "Stella Luna",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Stella Luna",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "15 Rue de Lourmel, Paris",
+   "brands": "Garrice",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Stock Garrice",
+   "notes": "Stock/destockage",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "outlet",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Stuart Weitzman",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Stuart Weitzman",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Le Marais, Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Supreme Paris",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "77 Rue Rambuteau, 75001",
+   "brands": "Texto",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Texto",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Premium/trendy brands",
+   "checkNote": "0 მოდელი: მთავარი გვერდი გაიხსნა, მაგრამ ბრენდები დამალულია როგორც 'Marque amie', პროდუქტების ბმულები/ფასები საჯაროდ არ ჩანს, საიტი აპისკენ/ანგარიშისკენ მიუთითებს; ფეხსაცმლის კოლექცია ძიებითაც ვერ მოიძებნა.",
+   "checkedAt": "2027-01-01T16:13:59.243Z",
+   "name": "The Bradery",
+   "notes": "Private sales up to -70%",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://thebradery.com"
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "The Kooples",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "The Kooples",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "One Nation outlet",
+   "brands": "Timberland",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Timberland",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Tod's",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Tod's",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "Paris",
+   "brands": "Tommy Hilfiger",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Tommy Hilfiger",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "35 Avenue Montaigne, 75008 Paris",
+   "brands": "Valentino",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Valentino",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "Paris",
+   "brands": "Vanessa Bruno",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Vanessa Bruno",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Vans",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand fashion/shoes",
+   "checkNote": "0 მოდელი: private-sale პლატფორმა, მოდელები მხოლოდ წევრებისთვის ჩანს. საჯარო გვერდები (mode-femme, nos-marques, Camper Helena პროდუქტის გვერდი) ფასს/ფოტოს არ აჩვენებს — 'aucun produit visible, articles réservés à nos membres'. ანგარიში არ შექმნილა.",
+   "checkedAt": "2027-01-01T16:10:24.600Z",
+   "name": "Veepee",
+   "notes": "Private sales daily, up to -70%",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.veepee.fr"
+  },
+  {
+   "address": "Paris / Samaritaine",
+   "brands": "Veja",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Veja",
+   "notes": "Check department-store corner vs standalone; soldes vary",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury/designer)",
+   "website": ""
+  },
+  {
+   "address": "45 Avenue Montaigne, 75008 Paris",
+   "brands": "Versace",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Versace",
+   "notes": "Luxury; rarely discounts new collection; outlet/private sale route better",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store (luxury)",
+   "website": ""
+  },
+  {
+   "address": "101 Porte Berger, 75001 Paris",
+   "brands": "André, Eram, Geox, Jonak, Minelli, New Balance, Nike, Lacoste, Levi's",
+   "checkNote": "0 მოდელი: სავაჭრო ცენტრის საიტია, ონლაინ კატალოგი/ფასები არ აქვს, მხოლოდ ბუტიკები და სერვისებია.",
+   "checkedAt": "2027-01-01T15:34:25.507Z",
+   "name": "Westfield Forum des Halles",
+   "notes": "Soldes + private sales; check -30/-50% events",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "department store / multi-brand",
+   "website": "https://www.westfield.com/fr/france/forumdeshalles"
+  },
+  {
+   "address": "Online France",
+   "brands": "Designer outlet online",
+   "checkNote": "30 ქალის მოდელი შენახულია EUR ფასებით (boots/heels/sport/ballet); ფოტოები 0 — browser.open ტექსტური ვერსია YOOX პროდუქტის/სიის გვერდებზე image URL-ებს არ აბრუნებს (Images სექცია არ არის), ზუსტი მოდელის ფოტო სხვა წყაროდან ვერ დადასტურდა, ამიტომ არასწორი ფოტო არ ჩაიდო. ბმულები /nl/ ვერსიიდანაა, ფასები EUR-ში ვერიფიცირებულია პროდუქტის გვერდებზე.",
+   "checkedAt": "2027-01-01T16:13:57.077Z",
+   "name": "YOOX",
+   "notes": "Designer discount",
+   "productCount": 30,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.yoox.com/nl/women/shoponline/hoka one one_d/footwear_mc"
+  },
+  {
+   "address": "Paris / One Nation outlet",
+   "brands": "Zadig & Voltaire",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "Zadig & Voltaire",
+   "notes": "Soldes: winter Jan-Feb / summer Jun-Jul in France; verify live",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "brand store / French shoe chain",
+   "website": ""
+  },
+  {
+   "address": "Online France",
+   "brands": "Multi-brand incl Coach, DKNY, Kate Spade etc",
+   "checkNote": "32 მოდელი შეინახა, 32-ს აქვს ფოტო (1 imageUrl-ით, 31 saveProductImage-ით). კატეგორიები: heels 7, boots 7, sport 6, open 6, ballet 6. კატეგორიის გვერდები ტექსტში პროდუქტებს არ აჩვენებდა; მოდელები Meta Catalog-ით (domain zalando.fr, EUR/FR), ერთი პროდუქტის გვერდი browser.open-ით გადამოწმდა ფასით/ფოტოთი.",
+   "checkedAt": "2027-01-01T16:15:00.874Z",
+   "name": "Zalando France",
+   "notes": "Soldes; check outlet section",
+   "productCount": 32,
+   "siteTotal": null,
+   "type": "online discount / private sale",
+   "website": "https://www.zalando.fr/"
+  },
+  {
+   "address": "16-18 Rue Berger, Paris",
+   "brands": "Nike, Adidas, New Balance, Jordan, Asics etc (varies)",
+   "checkNote": "",
+   "checkedAt": null,
+   "name": "size?",
+   "notes": "Soldes / outlet drops; limited models rarely discounted",
+   "productCount": 0,
+   "siteTotal": null,
+   "type": "multi-brand sneaker retailer",
+   "website": ""
+  }
+ ],
+ "lastSaveAt": "2027-01-01T17:00:42.012Z",
+ "lastPhotoBackfillAt": "2027-01-01T16:42:31.335Z",
+ "snapshotDate": "2027-01-01",
+ "brand": "Paris Style",
+ "slogan": "ის, რასაც საქართველოში ვერ ნახავ",
+ "note": "Internal shoe catalog snapshot. Product photos are in Muse Space blobs (image field, ./blobs/... relative to internal site) and on store product pages (url field); binary photos cannot be pushed via GitHub connector snapshot (UTF-8 only), so photo references/URLs are included for every model."
+}
