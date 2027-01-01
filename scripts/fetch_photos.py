@@ -47,10 +47,10 @@ def weserv(url, w=480):
             urllib.parse.quote(re.sub(r"^https?://", "", url), safe="") +
             f"&w={w}&q=75&output=jpg")
 
-def fetch_bytes(url, timeout=25):
+def fetch_bytes(url, timeout=12):
     req = urllib.request.Request(url, headers=BROWSER_UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(600_000)
+        return r.read(1_500_000)
 
 def save_svg(no, jpg):
     if len(jpg) < 800:
@@ -75,8 +75,15 @@ def save_svg(no, jpg):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if os.path.exists(p):
         return False
-    with open(p, "w") as f:
+    tmp = f"{p}.tmp{os.getpid()}-{threading.get_ident()}"
+    with open(tmp, "w") as f:
         f.write(svg)
+    try:
+        os.link(tmp, p)  # atomic, fails if a concurrent run won
+    except FileExistsError:
+        os.unlink(tmp)
+        return False
+    os.unlink(tmp)
     return True
 
 def download_known(row):
@@ -155,35 +162,50 @@ def scrape_one(row, gate):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scrape", type=int, default=0, help="also scrape og:image for N newest blob-only models")
-    ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--scrape", type=int, default=0, help="also scrape og:image for up to N models without imageUrl")
+    ap.add_argument("--workers", type=int, default=48)
     ap.add_argument("--offset", type=int, default=0)
-    ap.add_argument("--known-limit", type=int, default=900, help="max known-imageUrl attempts per run")
-    ap.add_argument("--max-new", type=int, default=450,
-                    help="max new photo files per run: one GitHub push is capped at "
-                         "2000 files / 16 MiB and the changed catalog JSON alone is ~6.5 MB, "
-                         "so photos join each sync in bounded batches, newest first")
+    ap.add_argument("--known-limit", type=int, default=30000, help="max known-imageUrl attempts per run")
+    ap.add_argument("--max-new", type=int, default=6000,
+                    help="max new photo files per run (git deploy-key push has no "
+                         "connector 2000-file/16MiB cap)")
     args = ap.parse_args()
     rows = load_rows()
     new = []
-    known = [r for r in rows if r.get("imageUrl") and not os.path.exists(photo_path(r["modelNo"]))][:min(args.known_limit, args.max_new)]
+    attempted = 0
+    # Chunked attempts: failures among the newest models must not block
+    # older ones (previously only the first max_new newest were tried,
+    # so blocked hosts at the top stalled the whole backlog).
+    known = [r for r in rows if r.get("imageUrl") and not os.path.exists(photo_path(r["modelNo"]))][:args.known_limit]
     with ThreadPoolExecutor(args.workers) as ex:
-        for rel in ex.map(download_known, known):
-            if rel:
-                new.append(rel)
+        for i in range(0, len(known), 600):
+            if len(new) >= args.max_new:
+                break
+            chunk = known[i:i+600]
+            attempted += len(chunk)
+            for rel in ex.map(download_known, chunk):
+                if rel:
+                    new.append(rel)
     scraped = 0
+    scrape_attempted = 0
     if args.scrape and len(new) < args.max_new:
         gate = HostGate()
-        todo = [r for r in rows if not r.get("imageUrl") and r.get("imageBlob")
-                and not os.path.exists(photo_path(r["modelNo"]))][args.offset:args.offset+min(args.scrape, args.max_new-len(new))]
+        todo = [r for r in rows if not r.get("imageUrl")
+                and not os.path.exists(photo_path(r["modelNo"]))][args.offset:args.offset+args.scrape]
         with ThreadPoolExecutor(args.workers) as ex:
-            for rel in ex.map(lambda r: scrape_one(r, gate), todo):
-                if rel:
-                    new.append(rel); scraped += 1
+            for i in range(0, len(todo), 300):
+                if len(new) >= args.max_new:
+                    break
+                chunk = todo[i:i+300]
+                scrape_attempted += len(chunk)
+                for rel in ex.map(lambda r: scrape_one(r, gate), chunk):
+                    if rel:
+                        new.append(rel); scraped += 1
         print(f"stopped hosts (403/429): {sorted(gate.stopped)}", file=sys.stderr)
     have = len(glob.glob(os.path.join(ROOT, "photos", "*", "*.svg")))
     missing = sum(1 for r in rows if not os.path.exists(photo_path(r["modelNo"])))
-    print(json.dumps({"new": sorted(new[:args.max_new]), "newCount": min(len(new), args.max_new),
+    print(json.dumps({"new": sorted(new), "newCount": len(new),
+                      "attempted": attempted, "scrapeAttempted": scrape_attempted,
                       "scrapedNew": scraped, "totalLocalPhotos": have,
                       "missingPhotos": missing,
                       "catalog": len(rows)}, ensure_ascii=False))

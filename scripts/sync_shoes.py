@@ -166,17 +166,16 @@ def main():
     idx = re.sub(r'app\.js\?v=[^"]*', f'app.js?v={version}', idx)
     write_if_changed(idx_path, idx, changed)
     # Photos live in the repo (photos/<shard>/<modelNo>.svg) so Pages does
-    # not depend on blob links. Every sync automatically downloads a
-    # bounded batch of missing photos (newest first; known imageUrl
-    # exported by the artifact first, then og:image scrape for the
-    # rest) and the new files join `changed`, so they are pushed to
-    # GitHub with the data — no manual photo upload. Batch is capped
-    # (450/run) to stay inside the push file/size limits; the backlog
-    # drains over successive 30-min syncs.
+    # not depend on blob links. Every sync automatically downloads
+    # missing photos (newest first, chunked so blocked hosts cannot
+    # stall older models; known imageUrl first, then og:image scrape)
+    # and the new files join `changed`, pushed via git deploy key
+    # (no connector file/size cap, so up to 6000 new photos per sync).
     try:
         import subprocess
         out = subprocess.run([sys.executable, os.path.join(ROOT,'scripts','fetch_photos.py'),
-                              '--scrape','300','--known-limit','900','--max-new','450'], capture_output=True, text=True, timeout=900)
+                              '--scrape','1500','--known-limit','30000','--max-new','6000',
+                              '--workers','48'], capture_output=True, text=True, timeout=1700)
         photos = json.loads(out.stdout.strip().splitlines()[-1])
         changed += [p for p in photos.get('new',[]) if p not in changed]
     except Exception as e:
