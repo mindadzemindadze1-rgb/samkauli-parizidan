@@ -56,7 +56,7 @@ def write_if_changed(path, text, changed):
 def thumb(u): return 'https://images.weserv.nl/?url=' + quote(re.sub(r'^https?://','',u), safe='') + '&w=320&q=70&output=jpg'
 def esc(s): return html.escape(str(s if s is not None else ''), quote=True)
 def card(p, i):
-    srcs = []
+    srcs = [f"photos/{p['modelNo']//1000}/{p['modelNo']}.svg"]
     if p.get('imageUrl'): srcs += [thumb(p['imageUrl']), p['imageUrl']]
     if p.get('imageBlob'):
         b = p['imageBlob'] if p['imageBlob'].startswith('http') else BLOB_BASE + p['imageBlob']
@@ -165,6 +165,18 @@ def main():
                  lambda m: f'window.__FIRST48={first};window.__COUNTS={counts};', idx, flags=re.S)
     idx = re.sub(r'app\.js\?v=[^"]*', f'app.js?v={version}', idx)
     write_if_changed(idx_path, idx, changed)
+    # Photos live in the repo (photos/<shard>/<modelNo>.svg) so Pages does
+    # not depend on blob links. Fetch a bounded batch each sync (known
+    # imageUrl first, then og:image scrape); new photos join `changed`
+    # and are pushed with the rest, only-changed, no duplication.
+    try:
+        import subprocess
+        out = subprocess.run([sys.executable, os.path.join(ROOT,'scripts','fetch_photos.py'),
+                              '--scrape','300'], capture_output=True, text=True, timeout=900)
+        photos = json.loads(out.stdout.strip().splitlines()[-1])
+        changed += [p for p in photos.get('new',[]) if p not in changed]
+    except Exception as e:
+        print(f'photo fetch skipped: {e}', file=sys.stderr)
     print(json.dumps({'total':total,'maxModelNo':max_no,'withImages':with_img,'parts':len(parts),
                       'version':version,'changed':changed}, ensure_ascii=False))
 
