@@ -4,7 +4,7 @@
  "checkedStores": 54,
  "withImages": 3473,
  "imageless": 208,
- "unnormalizedImages": 3334,
+ "unnormalizedImages": 2153,
  "heelKnown": 56,
  "categoryCounts": {
   "ballet": 692,
@@ -3088,5 +3088,89 @@
  "snapshotDate": "2027-01-01",
  "brand": "Paris Style",
  "slogan": "ის, რასაც საქართველოში ვერ ნახავ",
- "note": "Internal shoe catalog snapshot. Product photos are in Muse Space blobs (image field, ./blobs/... relative to internal site) and on store product pages (url field); binary photos cannot be pushed via GitHub connector snapshot (UTF-8 only), so photo references/URLs are included for every model."
+ "note": "Internal shoe catalog snapshot. Product photos are in Muse Space blobs (image field, ./blobs/... relative to internal site) and on store product pages (url field); binary photos cannot be pushed via GitHub connector snapshot (UTF-8 only), so photo references/URLs are included for every model.",
+ "colors": [
+  {
+   "count": 1244,
+   "key": "black",
+   "label": "შავი"
+  },
+  {
+   "count": 192,
+   "key": "white",
+   "label": "თეთრი"
+  },
+  {
+   "count": 407,
+   "key": "beige",
+   "label": "ბეჟი / ნიუდი"
+  },
+  {
+   "count": 525,
+   "key": "brown",
+   "label": "ყავისფერი"
+  },
+  {
+   "count": 40,
+   "key": "grey",
+   "label": "ნაცრისფერი"
+  },
+  {
+   "count": 163,
+   "key": "red",
+   "label": "წითელი"
+  },
+  {
+   "count": 91,
+   "key": "pink",
+   "label": "ვარდისფერი"
+  },
+  {
+   "count": 14,
+   "key": "orange",
+   "label": "ნარინჯისფერი"
+  },
+  {
+   "count": 16,
+   "key": "yellow",
+   "label": "ყვითელი"
+  },
+  {
+   "count": 93,
+   "key": "green",
+   "label": "მწვანე"
+  },
+  {
+   "count": 139,
+   "key": "blue",
+   "label": "ლურჯი"
+  },
+  {
+   "count": 31,
+   "key": "purple",
+   "label": "იისფერი"
+  },
+  {
+   "count": 208,
+   "key": "metallic",
+   "label": "მეტალიკი"
+  },
+  {
+   "count": 220,
+   "key": "multicolor",
+   "label": "მრავალფერიანი"
+  },
+  {
+   "count": 298,
+   "key": "unknown",
+   "label": "ფერი არ წერია"
+  }
+ ],
+ "colorsChecked": 0,
+ "colorsRemaining": 3418,
+ "verifiedCount": 0,
+ "goneCount": 0,
+ "modelNumbering": "თითოეულ მოდელს აქვს მუდმივი ნომერი modelNo (#1–#3681); ახალი მოდელები ავტომატურად იღებენ შემდეგ ნომერს, ნომერი არ მეორდება.",
+ "colorNote": "colorGroup/colorLabel მაღაზიის მითითებული ფერიდანაა; ფოტოს პიქსელებით ფერის ანალიზი (თეთრი ფონის იგნორირებით) ჩართულია, მაგრამ ამ სნეპშოტში colorsChecked=0, colorsRemaining=3418.",
+ "monitoringNote": "მონიტორინგი (verifyproducts / shoe-monitor-mcp) ყოველ ~2 დღეში ამოწმებს ფასს/ფასდაკლებას/ხელმისაწვდომობას; ამ სნეპშოტში verifiedCount=0, goneCount=0."
 }
