@@ -4,11 +4,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS={all:'ყველა',heels:'მაღალქუსლიანი',boots:'ჩექმა და ბოტილიონი',low:'დაბალი',sport:'სპორტული',open:'ღია',ballet:'ბალეტკა და მოკასინი',other:'სხვა'};
 const COLOURS=[['all','ყველა ფერი','#fff'],['black','შავი','#111'],['white','თეთრი','#fff'],['beige','ბეჟი / ნიუდი','#d9c3a5'],['brown','ყავისფერი','#7b4a2b'],['grey','ნაცრისფერი','#888'],['red','წითელი','#c00'],['pink','ვარდისფერი','#f2a7bb'],['orange','ნარინჯისფერი','#e67e22'],['yellow','ყვითელი','#f1c40f'],['green','მწვანე','#2e7d32'],['blue','ლურჯი','#2456a6'],['purple','იისფერი','#7d3c98'],['metallic','მეტალიკი','#c0c0c0'],['multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'],['unknown','ფერი არ წერია','#ddd']];
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=3681,V='?v=3';
-let all=[],cat='all',colour='all',shown=PAGE,loadedParts=0,failedParts=0;
+const PAGE=48,STEP=96,TOTAL=3681,V='?v=4';
+let all=window.__FIRST48||[],cat='all',colour='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
-const thumb=u=>'https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w=480&q=75&output=jpg';
+const thumb=u=>'https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w=320&q=70&output=jpg';
 function imgSrcs(p){
  const blob=p.imageBlob?(p.imageBlob.startsWith('http')?p.imageBlob:BLOB_BASE+p.imageBlob):'';
  const list=[];
@@ -51,15 +51,15 @@ function render(){
 }
 function chips(el,items,cur,set){
  el.innerHTML=items.map(([k,label,dot,count])=>`<button data-k="${k}" class="${k===cur?'active':''}">${dot?`<span class="dot" style="background:${dot}"></span>`:''}${label}${count!=null?' ('+count+')':''}</button>`).join('');
- el.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.k);shown=PAGE;buildChips();render();window.scrollTo({top:0,behavior:'smooth'});});
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{dirty=true;set(b.dataset.k);shown=PAGE;buildChips();render();window.scrollTo({top:0,behavior:'smooth'});});
 }
 function buildChips(){
- chips($('cats'),Object.entries(CATS).map(([k,v])=>[k,v,null,k==='all'?all.length:all.filter(p=>p.category===k).length]),cat,v=>cat=v);
- chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?all.length:all.filter(p=>p.colorGroup===k).length]),colour,v=>colour=v);
+ const C=window.__COUNTS;chips($('cats'),Object.entries(CATS).map(([k,v])=>[k,v,null,k==='all'?TOTAL:(C?C.cat[k]||0:all.filter(p=>p.category===k).length)]),cat,v=>cat=v);
+ chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?TOTAL:(C?C.col[k]||0:all.filter(p=>p.colorGroup===k).length)]),colour,v=>colour=v);
 }
 function stats(){
  const done=loadedParts+failedParts>=4;
- $('stats').textContent=all.length+' / '+TOTAL+' მოდელი · '+all.filter(p=>p.imageUrl||p.imageBlob).length+' ფოტოთი'+(done?' · ნომრები #1–#'+TOTAL:' · იტვირთება…');
+ if(done)$('stats').textContent=all.length+' / '+TOTAL+' მოდელი · '+all.filter(p=>p.imageUrl||p.imageBlob).length+' ფოტოთი · ნომრები #1–#'+TOTAL;
  if(done&&failedParts){$('status').textContent='ნაწილი ვერ ჩაიტვირთა — განაახლე გვერდი.';$('retry').hidden=false;}
 }
 async function fetchPart(i,tries=3){
@@ -75,21 +75,22 @@ async function fetchPart(i,tries=3){
  }
 }
 async function load(){
- /* Newest models are in part 1: show them as soon as it lands,
-    the rest streams in behind without blocking the first screen. */
- for(const i of [1,2,3,4]){
-  try{const rows=await fetchPart(i);all=all.concat(rows);loadedParts++;}
+ const seen=new Set(all.map(p=>p.modelNo));
+ await Promise.all([1,2,3,4].map(async i=>{
+  try{const rows=await fetchPart(i);for(const r of rows)if(!seen.has(r.modelNo)){seen.add(r.modelNo);all.push(r);}loadedParts++;}
   catch(e){failedParts++;}
-  stats();buildChips();render();
-  if(i===1&&all.length)$('status').textContent=filtered().length+' მოდელი · დანარჩენი იტვირთება…';
- }
- stats();buildChips();render();
+ }));
+ stats();buildChips();if(dirty)render();
 }
-$('q').oninput=()=>{shown=PAGE;render();};
-$('sort').onchange=()=>{shown=PAGE;render();};
-$('more').onclick=()=>{shown+=STEP;render();};
+buildChips();
+/* First 48 are already painted from inline HTML; fetch the rest only
+   after first paint / idle so it never blocks the first screen. */
+if('requestIdleCallback' in window)requestIdleCallback(()=>load(),{timeout:2000});
+else setTimeout(load,800);
+$('q').oninput=()=>{dirty=true;shown=PAGE;render();};
+$('sort').onchange=()=>{dirty=true;shown=PAGE;render();};
+$('more').onclick=()=>{dirty=true;shown+=STEP;render();};
 $('retry').onclick=()=>location.reload();
 if('IntersectionObserver' in window){
  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$('more').hidden){shown+=STEP;render();}},{rootMargin:'600px'}).observe($('more'));
 }
-load();
