@@ -9,7 +9,10 @@ so cards no longer depend on Muse blob links (which 404 on the stale
 public copy) or on store CDNs.
 
 Sources, in order:
-1. imageUrl already known in shoes/shoes-part*.json (direct store CDN).
+1. imageUrl in shoes/shoes-part*.json — exported by the artifact
+   getCatalog action from the stored store-CDN photo URL (this was
+   missing before, so only ~1.2k preserved URLs were known and the
+   rest depended on slow og:image scraping).
 2. --scrape N: og:image / JSON-LD image from the product page for
    blob-only models, newest first. Per-host: max 1 req/s, and a host
    that answers 403/429 is stopped for the rest of the run (no bypass).
@@ -59,7 +62,9 @@ def save_svg(no, jpg):
         buf = io.BytesIO(); im.save(buf, "JPEG", quality=75)
         jpg = buf.getvalue(); w, h = im.size
     except Exception:
-        if jpg[:3] != b"\xff\xd8\xff":
+        # No PIL re-encode: only keep an already-small JPEG, never a
+        # raw original (one 781 KB outlier slipped in this way).
+        if jpg[:3] != b"\xff\xd8\xff" or len(jpg) > 150_000:
             return False
         w, h = 480, 480
     b64 = base64.b64encode(jpg).decode()
@@ -152,27 +157,35 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scrape", type=int, default=0, help="also scrape og:image for N newest blob-only models")
     ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--offset", type=int, default=0)
+    ap.add_argument("--known-limit", type=int, default=900, help="max known-imageUrl attempts per run")
+    ap.add_argument("--max-new", type=int, default=450,
+                    help="max new photo files per run: one GitHub push is capped at "
+                         "2000 files / 16 MiB and the changed catalog JSON alone is ~6.5 MB, "
+                         "so photos join each sync in bounded batches, newest first")
     args = ap.parse_args()
     rows = load_rows()
     new = []
-    known = [r for r in rows if r.get("imageUrl") and not os.path.exists(photo_path(r["modelNo"]))]
+    known = [r for r in rows if r.get("imageUrl") and not os.path.exists(photo_path(r["modelNo"]))][:min(args.known_limit, args.max_new)]
     with ThreadPoolExecutor(args.workers) as ex:
         for rel in ex.map(download_known, known):
             if rel:
                 new.append(rel)
     scraped = 0
-    if args.scrape:
+    if args.scrape and len(new) < args.max_new:
         gate = HostGate()
         todo = [r for r in rows if not r.get("imageUrl") and r.get("imageBlob")
-                and not os.path.exists(photo_path(r["modelNo"]))][:args.scrape]
+                and not os.path.exists(photo_path(r["modelNo"]))][args.offset:args.offset+min(args.scrape, args.max_new-len(new))]
         with ThreadPoolExecutor(args.workers) as ex:
             for rel in ex.map(lambda r: scrape_one(r, gate), todo):
                 if rel:
                     new.append(rel); scraped += 1
         print(f"stopped hosts (403/429): {sorted(gate.stopped)}", file=sys.stderr)
     have = len(glob.glob(os.path.join(ROOT, "photos", "*", "*.svg")))
-    print(json.dumps({"new": sorted(new), "newCount": len(new),
+    missing = sum(1 for r in rows if not os.path.exists(photo_path(r["modelNo"])))
+    print(json.dumps({"new": sorted(new[:args.max_new]), "newCount": min(len(new), args.max_new),
                       "scrapedNew": scraped, "totalLocalPhotos": have,
+                      "missingPhotos": missing,
                       "catalog": len(rows)}, ensure_ascii=False))
 
 if __name__ == "__main__":
