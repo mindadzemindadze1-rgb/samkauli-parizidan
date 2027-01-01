@@ -47,7 +47,7 @@ def weserv(url, w=480):
             urllib.parse.quote(re.sub(r"^https?://", "", url), safe="") +
             f"&w={w}&q=75&output=jpg")
 
-def fetch_bytes(url, timeout=12):
+def fetch_bytes(url, timeout=8):
     req = urllib.request.Request(url, headers=BROWSER_UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(1_500_000)
@@ -86,6 +86,41 @@ def save_svg(no, jpg):
     os.unlink(tmp)
     return True
 
+FAIL_FILE = os.path.join(ROOT, "scripts", ".photo-failures.json")
+_fail_lock = threading.Lock()
+_failures = {}
+def load_failures():
+    global _failures
+    try:
+        _failures = {int(k): v for k, v in json.load(open(FAIL_FILE)).items()}
+    except Exception:
+        _failures = {}
+    return _failures
+def save_failures():
+    try:
+        tmp = FAIL_FILE + f".tmp{os.getpid()}"
+        json.dump(_failures, open(tmp, "w"))
+        os.replace(tmp, FAIL_FILE)
+    except Exception:
+        pass
+def record_failure(no):
+    with _fail_lock:
+        _failures[no] = int(time.time())
+def recently_failed(no, hours=12):
+    return time.time() - _failures.get(no, 0) < hours * 3600
+def interleave_by_host(rows, key):
+    from collections import OrderedDict, deque
+    groups = OrderedDict()
+    for r in rows:
+        groups.setdefault(urllib.parse.urlparse(key(r)).netloc, deque()).append(r)
+    out = []
+    while groups:
+        for host in list(groups):
+            out.append(groups[host].popleft())
+            if not groups[host]:
+                del groups[host]
+    return out
+
 def download_known(row):
     no = row["modelNo"]
     if os.path.exists(photo_path(no)) or not row.get("imageUrl"):
@@ -96,6 +131,7 @@ def download_known(row):
                 return photo_rel(no)
         except Exception:
             continue
+    record_failure(no)
     return None
 
 OG_RES = [
@@ -133,7 +169,7 @@ def scrape_one(row, gate):
         return None
     try:
         req = urllib.request.Request(row["url"], headers=UA)
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=12) as r:
             txt = r.read(800_000).decode("utf-8", "ignore")
     except urllib.error.HTTPError as e:
         if e.code in (403, 429):
@@ -171,12 +207,14 @@ def main():
                          "connector 2000-file/16MiB cap)")
     args = ap.parse_args()
     rows = load_rows()
+    load_failures()
     new = []
     attempted = 0
     # Chunked attempts: failures among the newest models must not block
     # older ones (previously only the first max_new newest were tried,
     # so blocked hosts at the top stalled the whole backlog).
-    known = [r for r in rows if r.get("imageUrl") and not os.path.exists(photo_path(r["modelNo"]))][:args.known_limit]
+    known = interleave_by_host([r for r in rows if r.get("imageUrl") and not recently_failed(r["modelNo"])
+                                and not os.path.exists(photo_path(r["modelNo"]))], lambda r: r["imageUrl"])[:args.known_limit]
     with ThreadPoolExecutor(args.workers) as ex:
         for i in range(0, len(known), 600):
             if len(new) >= args.max_new:
@@ -186,21 +224,27 @@ def main():
             for rel in ex.map(download_known, chunk):
                 if rel:
                     new.append(rel)
+            save_failures()
+            print(f"known chunk attempted={attempted} new={len(new)}", file=sys.stderr, flush=True)
     scraped = 0
     scrape_attempted = 0
     if args.scrape and len(new) < args.max_new:
         gate = HostGate()
-        todo = [r for r in rows if not r.get("imageUrl")
-                and not os.path.exists(photo_path(r["modelNo"]))][args.offset:args.offset+args.scrape]
+        todo = interleave_by_host([r for r in rows if not r.get("imageUrl") and not recently_failed(r["modelNo"])
+                                   and not os.path.exists(photo_path(r["modelNo"]))], lambda r: r.get("url") or "")[args.offset:args.offset+args.scrape]
         with ThreadPoolExecutor(args.workers) as ex:
             for i in range(0, len(todo), 300):
                 if len(new) >= args.max_new:
                     break
                 chunk = todo[i:i+300]
                 scrape_attempted += len(chunk)
-                for rel in ex.map(lambda r: scrape_one(r, gate), chunk):
+                for r, rel in zip(chunk, ex.map(lambda r: scrape_one(r, gate), chunk)):
                     if rel:
                         new.append(rel); scraped += 1
+                    else:
+                        record_failure(r["modelNo"])
+                save_failures()
+                print(f"scrape chunk attempted={scrape_attempted} scraped={scraped}", file=sys.stderr, flush=True)
         print(f"stopped hosts (403/429): {sorted(gate.stopped)}", file=sys.stderr)
     have = len(glob.glob(os.path.join(ROOT, "photos", "*", "*.svg")))
     missing = sum(1 for r in rows if not os.path.exists(photo_path(r["modelNo"])))
