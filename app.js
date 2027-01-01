@@ -3,9 +3,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS={all:'ყველა',heels:'მაღალქუსლიანი',boots:'ჩექმა და ბოტილიონი',low:'დაბალი',sport:'სპორტული',open:'ღია',ballet:'ბალეტკა და მოკასინი',other:'სხვა'};
 const COLOURS=[['all','ყველა ფერი','#fff'],['black','შავი','#111'],['white','თეთრი','#fff'],['beige','ბეჟი / ნიუდი','#d9c3a5'],['brown','ყავისფერი','#7b4a2b'],['grey','ნაცრისფერი','#888'],['red','წითელი','#c00'],['pink','ვარდისფერი','#f2a7bb'],['orange','ნარინჯისფერი','#e67e22'],['yellow','ყვითელი','#f1c40f'],['green','მწვანე','#2e7d32'],['blue','ლურჯი','#2456a6'],['purple','იისფერი','#7d3c98'],['metallic','მეტალიკი','#c0c0c0'],['multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'],['unknown','ფერი არ წერია','#ddd']];
+const GENDERS=[['all','ყველა'],['women','ქალი'],['men','კაცი'],['girl','გოგო'],['boy','ბიჭი']];
+function genderOf(p){
+ if(p.gender)return p.gender;
+ const t=((p.name||'')+' '+(p.url||'')+' '+(p.store||'')).toLowerCase();
+ if(/garçon|garcon|\bboys?\b|junge|bambino|niño/.test(t))return 'boy';
+ if(/\bfille\b|\bgirls?\b|mädchen|bambina|niña/.test(t))return 'girl';
+ if(/\bhommes?\b|\bmens?\b|\bman\b|herren|uomo|hombre/.test(t))return 'men';
+ if(/enfant|junior|\bkids?\b|bébé|bebe|baby/.test(t))return 'girl';
+ return 'women';
+}
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=5017,PARTS=6,V='?v=946cd954';
-let all=window.__FIRST48||[],cat='all',colour='all',brand='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
+const PAGE=48,STEP=96,TOTAL=5017,PARTS=6,V='?v=c0c7b485';
+let all=window.__FIRST48||[],cat='all',colour='all',brand='all',gender='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
 const thumb=u=>'https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w=320&q=70&output=jpg';
@@ -23,13 +33,13 @@ window.__imgErr=function(img){
 };
 function filtered(){
  const q=$('q').value.trim().toLowerCase().replace(/^#/,'');
- const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(brand==='all'||p.brand===brand)&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
+ const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(brand==='all'||p.brand===brand)&&(gender==='all'||genderOf(p)===gender)&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
  const s=$('sort').value,heel=p=>p.heelCm==null?999:p.heelCm;
  const by={'new':(a,b)=>b.modelNo-a.modelNo,'no':(a,b)=>a.modelNo-b.modelNo,
  'heel-asc':(a,b)=>heel(a)-heel(b)||a.modelNo-b.modelNo,'heel-desc':(a,b)=>(b.heelCm??-1)-(a.heelCm??-1),
  'colour':(a,b)=>COLOURS.findIndex(c=>c[0]===a.colorGroup)-COLOURS.findIndex(c=>c[0]===b.colorGroup)||a.modelNo-b.modelNo,
  'price-asc':(a,b)=>(a.priceEur??1e9)-(b.priceEur??1e9),'price-desc':(a,b)=>(b.priceEur??-1)-(a.priceEur??-1),
- 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0),'brand':(a,b)=>(a.brand||'').localeCompare(b.brand||'')||b.modelNo-a.modelNo}[s]||((a,b)=>b.modelNo-a.modelNo);
+ 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0),'brand':(a,b)=>(a.brand||'').localeCompare(b.brand||'')||b.modelNo-a.modelNo,'gender':(a,b)=>GENDERS.findIndex(g=>g[0]===genderOf(a))-GENDERS.findIndex(g=>g[0]===genderOf(b))||b.modelNo-a.modelNo}[s]||((a,b)=>b.modelNo-a.modelNo);
  return list.sort(by);
 }
 function card(p,i){
@@ -72,6 +82,7 @@ function buildBrands(){
 function buildChips(){
  const C=window.__COUNTS;chips($('cats'),Object.entries(CATS).map(([k,v])=>[k,v,null,k==='all'?TOTAL:(C?C.cat[k]||0:all.filter(p=>p.category===k).length)]),cat,v=>cat=v);
  chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?TOTAL:(C?C.col[k]||0:all.filter(p=>p.colorGroup===k).length)]),colour,v=>colour=v);
+ const gc=(C&&C.gender)||{};chips($('genders'),GENDERS.map(([k,v])=>[k,v,null,k==='all'?TOTAL:(gc[k]!=null?gc[k]:all.filter(p=>genderOf(p)===k).length)]),gender,v=>gender=v);
  buildBrands();
 }
 function stats(){

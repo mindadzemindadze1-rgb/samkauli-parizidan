@@ -2,9 +2,9 @@
  "totalProducts": 5017,
  "maxModelNo": 5017,
  "totalStores": 149,
- "checkedStores": 64,
- "withImages": 4768,
- "imageless": 249,
+ "checkedStores": null,
+ "withImages": 4827,
+ "imageless": 190,
  "categoryCounts": {
   "boots": 1201,
   "sport": 1277,
@@ -30,6 +30,10 @@
   "yellow": 51,
   "orange": 20,
   "multicolor": 258
+ },
+ "genderCounts": {
+  "women": 5015,
+  "girl": 2
  },
  "brands": [
   {

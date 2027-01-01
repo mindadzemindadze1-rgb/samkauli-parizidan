@@ -15,7 +15,17 @@ EXPORT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/workspace/g
 BLOB_BASE = 'https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/'
 CATS = [('all','ყველა'),('heels','მაღალქუსლიანი'),('boots','ჩექმა და ბოტილიონი'),('low','დაბალი'),('sport','სპორტული'),('open','ღია'),('ballet','ბალეტკა და მოკასინი'),('other','სხვა')]
 COLOURS = [('all','ყველა ფერი','#fff'),('black','შავი','#111'),('white','თეთრი','#fff'),('beige','ბეჟი / ნიუდი','#d9c3a5'),('brown','ყავისფერი','#7b4a2b'),('grey','ნაცრისფერი','#888'),('red','წითელი','#c00'),('pink','ვარდისფერი','#f2a7bb'),('orange','ნარინჯისფერი','#e67e22'),('yellow','ყვითელი','#f1c40f'),('green','მწვანე','#2e7d32'),('blue','ლურჯი','#2456a6'),('purple','იისფერი','#7d3c98'),('metallic','მეტალიკი','#c0c0c0'),('multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'),('unknown','ფერი არ წერია','#ddd')]
-FIELDS = ['modelNo','brand','name','category','color','colorGroup','colorLabel','sizes','priceEur','oldPriceEur','discountPct','heelCm','store','url','imageUrl','imageBlob']
+FIELDS = ['modelNo','brand','name','category','color','colorGroup','colorLabel','sizes','priceEur','oldPriceEur','discountPct','heelCm','store','url','imageUrl','imageBlob','gender']
+
+GENDERS = [('all','ყველა'),('women','ქალი'),('men','კაცი'),('girl','გოგო'),('boy','ბიჭი')]
+def classify_gender(p):
+    if p.get('gender') in ('women','men','girl','boy'): return p['gender']
+    t = ((p.get('name') or '')+' '+(p.get('url') or '')+' '+(p.get('store') or '')).lower()
+    if re.search(r'garçon|garcon|\bboys?\b|junge|bambino|niño', t): return 'boy'
+    if re.search(r'\bfille\b|\bgirls?\b|mädchen|bambina|niña', t): return 'girl'
+    if re.search(r'\bhommes?\b|\bmens?\b|\bman\b|herren|uomo|hombre', t): return 'men'
+    if re.search(r'enfant|junior|\bkids?\b|bébé|bebe|baby', t): return 'girl'
+    return 'women'
 
 def load_old():
     by_url, by_no = {}, {}
@@ -35,7 +45,7 @@ def norm(p, by_url, by_no):
             v = by_url.get(p.get('url')) or by_no.get(p.get('modelNo'))
         if v not in (None, '', []):
             q[k] = v
-    q.setdefault('colorGroup','unknown'); q.setdefault('colorLabel','ფერი არ წერია')
+    q.setdefault('colorGroup','unknown'); q.setdefault('colorLabel','ფერი არ წერია'); q['gender']=classify_gender(p)
     return q
 
 def write_if_changed(path, text, changed):
@@ -78,6 +88,7 @@ def main():
     with_img = sum(1 for p in rows if p.get('imageUrl') or p.get('imageBlob'))
     cat_c, col_c = Counter(p['category'] for p in rows), Counter(p['colorGroup'] for p in rows)
     brand_c = Counter(p.get('brand') for p in rows if p.get('brand'))
+    gender_c = Counter(p.get('gender') or classify_gender(p) for p in rows)
     brands = [{'name':k,'count':v} for k,v in brand_c.most_common()]
     summary_in = {}
     sp = os.path.join(EXPORT,'summary.json')
@@ -90,7 +101,7 @@ def main():
     summary = {'totalProducts': total, 'maxModelNo': max_no, 'totalStores': 149,
                'checkedStores': summary_in.get('checkedStores'), 'withImages': with_img,
                'imageless': total-with_img, 'categoryCounts': dict(cat_c),
-               'colorCounts': dict(col_c),
+               'colorCounts': dict(col_c), 'genderCounts': dict(gender_c),
                'brands': brands,
                'parts': len(parts), 'note': 'Auto-synced from Muse shoe artifact every 30 min; only changed files are pushed.'}
     write_if_changed(os.path.join(ROOT,'shoes','catalog-summary.json'),
@@ -113,6 +124,15 @@ def main():
     idx = re.sub(r'<nav id="cats"[^>]*>.*?</nav>', f'<nav id="cats" class="chips" aria-label="კატეგორიები">{cats}</nav>', idx, flags=re.S)
     cols = ''.join(f'<button data-k="{k}" class="{"active" if k=="all" else ""}"><span class="dot" style="background:{d}"></span>{label} ({total if k=="all" else col_c.get(k,0)})</button>' for k,label,d in COLOURS)
     idx = re.sub(r'<nav id="colours"[^>]*>.*?</nav>', f'<nav id="colours" class="chips" aria-label="ფერები">{cols}</nav>', idx, flags=re.S)
+    # gender chips (women/men/girl/boy) with counts; insert if missing
+    gchips = ''.join(f'<button data-k="{k}" class="{"active" if k=="all" else ""}">{label} ({total if k=="all" else gender_c.get(k,0)})</button>' for k,label in GENDERS)
+    gnav = f'<div class="brandlabel">სქესი</div><nav id="genders" class="chips" aria-label="სქესი">{gchips}</nav>\n'
+    if 'id="genders"' in idx:
+        idx = re.sub(r'<div class="brandlabel">სქესი</div><nav id="genders"[^>]*>.*?</nav>\n?', lambda m: gnav, idx, flags=re.S)
+    else:
+        idx = idx.replace('<div class="brandlabel">ბრენდი</div>', gnav + '<div class="brandlabel">ბრენდი</div>', 1)
+    if 'value="gender"' not in idx:
+        idx = idx.replace('<option value="discount">', '<option value="gender">სქესით: ქალი, კაცი, გოგო, ბიჭი</option><option value="discount">', 1)
     # brand dropdown (A-Z, with counts) + top-brand chips; insert if missing
     opts = f'<option value="all">ბრენდი: ყველა ({total})</option>' + ''.join(
         f'<option value="{esc(b["name"])}">{esc(b["name"])} ({b["count"]})</option>'
@@ -135,7 +155,7 @@ def main():
     grid = ''.join(card(p,i) for i,p in enumerate(rows[:48]))
     idx = re.sub(r'(<section id="grid" class="grid">).*?(</section>)', lambda m: m.group(1)+grid+m.group(2), idx, flags=re.S)
     first = json.dumps(rows[:48], ensure_ascii=False, separators=(',',':'))
-    counts = json.dumps({'cat':dict(cat_c),'col':dict(col_c),'brands':brands}, ensure_ascii=False, separators=(',',':'))
+    counts = json.dumps({'cat':dict(cat_c),'col':dict(col_c),'brands':brands,'gender':dict(gender_c)}, ensure_ascii=False, separators=(',',':'))
     idx = re.sub(r'window\.__FIRST48=.*?;window\.__COUNTS=\{.*?\};',
                  lambda m: f'window.__FIRST48={first};window.__COUNTS={counts};', idx, flags=re.S)
     idx = re.sub(r'app\.js\?v=[^"]*', f'app.js?v={version}', idx)
