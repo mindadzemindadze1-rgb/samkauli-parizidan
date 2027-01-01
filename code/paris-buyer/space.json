@@ -1,0 +1,8 @@
+{
+  "description": "A Georgian-language online shop for ordering French and European brand goods from Paris with prepayment: customers browse categories and brands, see how ordering and delivery to Georgia works, and submit an order request that the owner can view and manage.",
+  "entry": "client/dist/index.html",
+  "name": "Paris Buyer",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "paris-buyer"
+}

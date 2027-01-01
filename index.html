@@ -1,58 +1,27 @@
 <!DOCTYPE html>
-<html lang="ka">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paris Style — ის, რასაც საქართველოში ვერ ნახავ</title>
-<meta name="description" content="Paris Style — ის, რასაც საქართველოში ვერ ნახავ. მოდა პირდაპირ პარიზიდან. მოგვწერეთ პირადში.">
-<link rel="stylesheet" href="styles.css">
-</head>
+<html lang="ka"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ფეხსაცმელების შიდა საიტი პარიზიდან — Paris Style</title>
+<link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="cover">
-  <div class="cover-inner">
-    <p class="cover-kicker">პირდაპირ პარიზიდან</p>
-    <h1>Paris Style</h1>
-    <p class="slogan">ის, რასაც საქართველოში ვერ ნახავ</p>
-    <p class="cover-sub">მოდა პირდაპირ პარიზიდან — სამკაული, ფეხსაცმელი, ჩანთა, ტანსაცმელი. მოგვწერეთ პირადში.</p>
-    <a class="cover-btn" href="#collection">კოლექციის ნახვა ↓</a>
-  </div>
-</header>
-
-<main id="collection">
-  <h2>კოლექცია</h2>
-  <nav id="filters" class="filters" aria-label="კატეგორიები"></nav>
-  <p id="status" class="status">იტვირთება…</p>
-  <section id="grid" class="grid"></section>
-</main>
-
-<footer>
-  <p><strong>Paris Style</strong> — ის, რასაც საქართველოში ვერ ნახავ</p>
-  <p>შეკვეთა წინასწარი შეკვეთით ხდება: ჯერ გვწერთ, ნათია ადასტურებს ხელმისაწვდომობასა და საბოლოო პირობებს, შემდეგ იხდით.</p>
-</footer>
-
-<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card">
-    <button class="modal-close" data-close aria-label="დახურვა">×</button>
-    <img id="modal-img" alt="">
-    <div class="modal-body">
-      <p id="modal-cat" class="cat"></p>
-      <h3 id="modal-title"></h3>
-      <p id="modal-price" class="price"></p>
-      <p id="modal-desc"></p>
-      <dl id="modal-details"></dl>
-      <form id="order-form">
-        <h4>შეკვეთის მოთხოვნა</h4>
-        <label>სახელი <input name="name" required autocomplete="name"></label>
-        <label>ტელეფონი <input name="phone" required autocomplete="tel" inputmode="tel"></label>
-        <button type="submit">მოთხოვნის გაგზავნა</button>
-        <p class="note">შეკვეთას ნათია დაადასტურებს პირადად. ეს სტატიკური გვერდია — მოთხოვნა ამ მოწყობილობაზე ინახება და ავტომატურად არ იგზავნება.</p>
-        <p id="order-msg" class="order-msg" role="status"></p>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script src="app.js"></script>
-</body>
-</html>
+<header><div class="wrap">
+<h1>ფეხსაცმელი პარიზიდან</h1>
+<p id="stats" class="stats">იტვირთება…</p>
+<div class="toolbar">
+<input id="q" type="search" placeholder="ძებნა: ნომერი, ბრენდი, მოდელი, მაღაზია…">
+<select id="sort" aria-label="სორტირება">
+<option value="new">სორტირება: ახალი ჯერ</option>
+<option value="no">ნომრით: 1-დან</option>
+<option value="heel-asc">ქუსლის სიგრძით: დაბლიდან მაღლა</option>
+<option value="heel-desc">ქუსლის სიგრძით: მაღლიდან დაბლა</option>
+<option value="colour">ფერით: მსგავსი ფერები ერთად</option>
+<option value="price-asc">ფასით: იაფიდან</option>
+<option value="price-desc">ფასით: ძვირიდან</option>
+<option value="discount">ფასდაკლებით: დიდიდან</option>
+</select></div>
+<nav id="cats" class="chips" aria-label="კატეგორიები"></nav>
+<nav id="colours" class="chips" aria-label="ფერები"></nav>
+</div></header>
+<main class="wrap"><p id="status"></p><section id="grid" class="grid"></section>
+<button id="more" hidden>მეტის ჩვენება</button></main>
+<footer class="wrap"><p>შიდა კატალოგი · მოდელის ნომერი მუდმივია · ფასი ევროში მაღაზიის საიტიდან</p></footer>
+<script src="app.js"></script></body></html>

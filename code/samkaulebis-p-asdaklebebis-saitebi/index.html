@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>სამკაულების ფასდაკლებების საიტები — საფრანგეთი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf9fc; --surface:#ffffff; --surface2:#f1eef7;
+    --ink:#211a2e; --muted:#6b6378; --line:#e3ddef;
+    --plum:#4a1d5c; --plum2:#6d2b84; --gold:#b8860b; --gold-soft:#f7ecd2;
+    --good:#177245; --good-soft:#e2f2e8;
+    --warn:#9a5b00; --warn-soft:#fdf0d7;
+    --bad:#b3261e; --bad-soft:#fbe7e5;
+    --chip:#efe9f7;
+    --shadow:0 2px 14px rgba(74,29,92,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16121e; --surface:#211a2e; --surface2:#2a2139;
+      --ink:#f2edf9; --muted:#b3a8c4; --line:#3a2f4e;
+      --plum:#c99ae0; --plum2:#e0bdf2; --gold:#e3b959; --gold-soft:#3a2f14;
+      --good:#5fd598; --good-soft:#173528;
+      --warn:#f0bc66; --warn-soft:#3d2f12;
+      --bad:#ff9d97; --bad-soft:#40201e;
+      --chip:#2e2442;
+      --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans Georgian",system-ui,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{min-height:2.25rem;font:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    background:linear-gradient(150deg,#2c1038 0%,#4a1d5c 55%,#6d2b84 100%);
+    color:#fff; padding:44px 0 34px; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:"✦ ✧ ✦"; position:absolute; right:14px; top:16px;
+    color:rgba(227,185,89,.55); font-size:22px; letter-spacing:14px;
+  }
+  .hero .kicker{color:#e3b959;font-weight:700;font-size:13px;letter-spacing:.04em;margin:0 0 8px}
+  .hero h1{
+    font-family:"Noto Serif Georgian",serif; font-size:clamp(27px,5.4vw,44px);
+    line-height:1.2; margin:0 0 12px; max-width:760px;
+  }
+  .hero p.lead{margin:0;max-width:720px;color:#e9ddf5;font-size:16px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hstat{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+    border-radius:14px; padding:10px 16px; min-width:130px;
+  }
+  .hstat b{display:block;font-size:20px;color:#f3d488;line-height:1.25}
+  .hstat span{font-size:12.5px;color:#e9ddf5}
+
+  /* ---------- soldes banner ---------- */
+  .soldes{
+    margin-top:22px; background:var(--gold-soft); border:1px solid var(--gold);
+    border-radius:16px; padding:16px 20px; display:flex; gap:16px; align-items:flex-start;
+  }
+  .soldes .ico{font-size:26px;line-height:1.2}
+  .soldes h2{margin:0 0 4px;font-size:17px}
+  .soldes p{margin:0;font-size:14.5px;color:var(--ink)}
+  .soldes a{color:var(--plum2);font-weight:600}
+
+  /* ---------- best now ---------- */
+  section{margin-top:36px}
+  h2.sec{font-family:"Noto Serif Georgian",serif;font-size:24px;margin:0 0 6px}
+  p.sec-sub{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:760px}
+  .best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+  .best{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:16px;box-shadow:var(--shadow);
+  }
+  .best .disc{font-size:26px;font-weight:800;color:var(--plum2);line-height:1.1}
+  .best .name{font-weight:700;font-size:16px;margin:4px 0 2px}
+  .best .desc{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .best a{color:var(--plum2);font-weight:700;text-decoration:none;font-size:14px;display:inline-block;padding:6px 0}
+  .best a:hover{text-decoration:underline}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky; top:0; z-index:20; background:var(--bg);
+    padding:14px 0 10px; margin-top:30px; border-bottom:1px solid var(--line);
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 16px; cursor:pointer; font-weight:600; font-size:14px;
+    min-height:40px;
+  }
+  .tab[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+  @media (prefers-color-scheme: dark){ .tab[aria-pressed="true"]{background:#6d2b84;border-color:#6d2b84} }
+  .control-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+  .search{
+    flex:1 1 220px; border:1px solid var(--line); border-radius:12px;
+    padding:10px 14px; background:var(--surface); color:var(--ink); font-size:15px;
+  }
+  .toggle{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:8px 14px;font-size:14px;font-weight:600;min-height:44px;
+  }
+  .toggle input{width:20px;height:20px;accent-color:var(--plum2);margin:0}
+  .count{color:var(--muted);font-size:13.5px;margin:10px 2px 0}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-top:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    min-width:0;overflow-wrap:break-word;
+  }
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card h3{margin:0;font-size:17.5px;line-height:1.3}
+  .cat{font-size:12px;color:var(--muted);font-weight:600}
+  .badge{
+    flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--plum2);
+    border-radius:10px;padding:4px 10px;text-align:center;max-width:46%;
+  }
+  @media (prefers-color-scheme: dark){ .badge{background:#6d2b84} }
+  .badge.none{background:var(--bad)}
+  .badge.soft{background:var(--chip);color:var(--plum2)}
+  .price{font-size:14.5px;margin:0}
+  .price b{color:var(--good)}
+  .note{font-size:13.5px;color:var(--muted);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .tag.live{background:var(--good-soft);color:var(--good)}
+  .tag.index{background:var(--chip);color:var(--plum2)}
+  .tag.unver{background:var(--warn-soft);color:var(--warn)}
+  .tag.fit{background:var(--gold-soft);color:var(--gold)}
+  .card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .visit{
+    display:inline-flex;align-items:center;gap:6px;background:var(--plum);color:#fff;
+    text-decoration:none;font-weight:700;font-size:14px;border-radius:12px;padding:10px 16px;min-height:44px;
+  }
+  @media (prefers-color-scheme: dark){ .visit{background:#6d2b84} }
+  .visit:hover{filter:brightness(1.12)}
+  .domain{font-size:12.5px;color:var(--muted);word-break:break-all}
+  .empty{
+    grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 16px;
+    border:1px dashed var(--line);border-radius:16px;font-size:15px;
+  }
+
+  /* ---------- info blocks ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 10px;font-size:17px}
+  .panel ul{margin:0;padding-left:20px;font-size:14.5px}
+  .panel li{margin-bottom:8px}
+  .panel li:last-child{margin-bottom:0}
+  .panel.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .panel.warn h3{color:var(--warn)}
+  .panel a{color:var(--plum2);font-weight:600}
+  footer{margin:44px 0 30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  footer a{color:var(--plum2)}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">საფრანგეთი · კვლევა 2026 წლის 26 დეკემბრის მდგომარეობით</p>
+    <h1>სად არის ფასდაკლებები სამკაულებზე</h1>
+    <p class="lead">ყველა საიტი ერთ სიაში: ბრენდების ოფიციალური აუთლეტები და გაყიდვები, დახურული გაყიდვები (ventes privées), პარიზის მახლობლად აუთლეტ-ცენტრები, მარკეტფლეისები და მეორადი პლატფორმები. ფოკუსი — ნივთები 90&nbsp;€-მდე.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>50+</b><span>საიტი და პლატფორმა</span></div>
+      <div class="hstat"><b>−70%-მდე</b><span>Agatha-ს აუთლეტში ახლა</span></div>
+      <div class="hstat"><b>6 იანვარი</b><span>ზამთრის გაყიდვების სტარტი</span></div>
+      <div class="hstat"><b>20–50 €</b><span>ტიპური ფასი საუკეთესო აუთლეტებში</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="soldes">
+    <div class="ico" aria-hidden="true">🗓️</div>
+    <div>
+      <h2>ზამთრის ოფიციალური გაყიდვები (soldes): 6 იანვარი – 9 თებერვალი 2027</h2>
+      <p>იწყება ოთხშაბათს, 6 იანვარს 08:00-ზე და გრძელდება 5 კვირა — მთელ საფრანგეთში და ონლაინ. ბევრი ბრენდის გვერდზე ჯერ კიდევ 2 თებერვალი წერია (გახანგრძლივებამდე), ოფიციალური თარიღი 9 თებერვალია. წყაროები: <a href="https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/les-soldes" target="_blank" rel="noopener">entreprises.gouv.fr</a> და <a href="https://www.service-public.gouv.fr/particuliers/actualites/A17952?lang=en" target="_blank" rel="noopener">service-public.gouv.fr</a> (განახლებულია 23 დეკემბერს).</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="best-h">
+    <h2 class="sec" id="best-h">საუკეთესო ვარიანტები ახლა, გაყიდვებამდე</h2>
+    <p class="sec-sub">დეკემბრის ბოლოს, soldes-ის დაწყებამდე, 90 €-მდე სამკაულისთვის ესენი ყველაზე მომგებიანია:</p>
+    <div class="best-grid">
+      <div class="best">
+        <div class="disc">−70%-მდე</div>
+        <div class="name">Agatha Paris — Outlet</div>
+        <p class="desc">შემოწმებულია ცოცხლად 26 დეკემბერს. ბევრი ნივთი 25–50 €.</p>
+        <a href="https://www.agatha.fr/fr_FR/c/outlet/" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+      <div class="best">
+        <div class="disc">−70%-მდე</div>
+        <div class="name">Bazarchic — Nilaï Paris</div>
+        <p class="desc">დახურული გაყიდვა მხოლოდ 27 დეკემბრის 22:59-მდე! რეგისტრაცია უფასოა.</p>
+        <a href="https://bazarchic.com" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+      <div class="best">
+        <div class="disc">−50%</div>
+        <div class="name">Satellite Paris — Outlet</div>
+        <p class="desc">მაგ.: 65 € → 32,50 €, 150 € → 75 €. ბევრი ნივთი 90 €-მდე.</p>
+        <a href="https://www.satelliteparis-boutique.com/collections/outlet/products/collier-fujita-1" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+      <div class="best">
+        <div class="disc">−40%</div>
+        <div class="name">Zag Bijoux — Archives</div>
+        <p class="desc">ტიპური ფასი 15–75 €. ფრანგული ბრენდი, მთელი წელი ხელმისაწვდომი.</p>
+        <a href="https://zagbijoux.fr/collections/archives" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+      <div class="best">
+        <div class="disc">44–92 €</div>
+        <div class="name">Swarovski — Outlet</div>
+        <p class="desc">საყურეები, ბეჭდები, გულსაკიდები 90 €-მდე; კომპლექტები ძვირია.</p>
+        <a href="https://www.swarovski.com/fr-FR/c-swa-root/Categories/f/fg-shopby/fl-outlet/fg-shopby/fl-sale" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+      <div class="best">
+        <div class="disc">−20%</div>
+        <div class="name">Maty — დახურული შეთავაზება</div>
+        <p class="desc">ყველაზე ძვირ MATY სამკაულზე, 14–31 დეკემბერი. საჭიროა ანგარიში.</p>
+        <a href="https://www.maty.com/boutique-soldes-bijoux-montres.html" target="_blank" rel="noopener">გახსნა →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls" id="list">
+    <div class="tabs" role="group" aria-label="კატეგორიები">
+      <button class="tab" data-cat="all" aria-pressed="true">ყველა</button>
+      <button class="tab" data-cat="brand" aria-pressed="false">ბრენდები</button>
+      <button class="tab" data-cat="private" aria-pressed="false">დახურული გაყიდვები</button>
+      <button class="tab" data-cat="outlet" aria-pressed="false">აუთლეტები პარიზთან</button>
+      <button class="tab" data-cat="market" aria-pressed="false">მარკეტფლეისები</button>
+      <button class="tab" data-cat="second" aria-pressed="false">მეორადი</button>
+    </div>
+    <div class="control-row">
+      <input class="search" id="search" type="search" placeholder="ძებნა: მაგ. Swarovski, Pandora, Agatha…" aria-label="საიტის ძებნა">
+      <label class="toggle"><input type="checkbox" id="fitOnly"> მხოლოდ კარგი 90 €-მდე</label>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section aria-labelledby="when-h">
+    <h2 class="sec" id="when-h">როდის აკლებენ ფასებს სამკაულების ბრენდები</h2>
+    <p class="sec-sub">ოთხი ტალღა წელიწადში — ამის ცოდნა დაგეხმარება, როდის იყიდო და როდის დაელოდო.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>წლის კალენდარი</h3>
+        <ul>
+          <li><b>Black Friday (ნოემბრის ბოლო):</b> ჩვეულებრივ −30% (Pandora, Swarovski), −50%-მდე (Agatha, Nilaï, Histoire d'Or).</li>
+          <li><b>დახურული შეთავაზებები დეკემბრის ბოლოს:</b> ლოიალობისა და ნიუსლეთერის წევრებისთვის გაყიდვებამდე — Histoire d'Or, Cleor, Maty (−20%, 14–31 დეკემბერი).</li>
+          <li><b>Soldes 6 იანვრიდან:</b> თავიდან −30/−40/−50%, მერე დარჩენილ მარაგზე −60/−70%-მდე ღრმავდება.</li>
+          <li><b>მუდმივი აუთლეტი / Archives მთელი წელი:</b> Agatha, Swarovski, Satellite, Zag, Pandora Archives, Thomas Sabo, Coach, Fossil.</li>
+        </ul>
+      </div>
+      <div class="panel warn">
+        <h3>⚠ გაფრთხილებები</h3>
+        <ul>
+          <li><b>ყალბი საიტები:</b> Agatha-სა და Pandora-ს „−70/−90% déstockage“ საიტები თაღლითურია. ოფიციალურია მხოლოდ <b>agatha.fr</b> და <b>fr.pandora.net</b>. Les Néréides-ის მსგავსი thelesnereides.shop-იც საეჭვოა.</li>
+          <li><b>APM Monaco გამონაკლისია:</b> საკუთარ საიტზე სეზონური ფასდაკლებები საერთოდ არ აქვს — მხოლოდ დახურულ გაყიდვებზე ან მეორადზე ეძებე.</li>
+          <li><b>დაბრუნება:</b> აუთლეტისა და soldes-ის ნივთები ხშირად არ ბრუნდება ან მხოლოდ 14 დღე — გადაყიდვისთვის მასობრივად ყიდვამდე შეამოწმე.</li>
+          <li><b>მეორადი:</b> Vinted-ზე ფასი ყველაზე დაბალია, მაგრამ Pandora/Swarovski-ს გაყალბების რისკი მაღალია და აუთენტიფიკაცია არ არის.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="unver-h">
+    <h2 class="sec" id="unver-h">რა ვერ დავადასტურეთ</h2>
+    <div class="panel">
+      <ul>
+        <li>დახურული გაყიდვების საიტებზე (Veepee, Showroomprivé, BrandAlley, The Bradery) 26 დეკემბრის ზუსტი სამკაულების სია შესვლის გარეშე არ ჩანს — უფასოდ დარეგისტრირდი და ყოველდღე შეამოწმე, გაყიდვები რამდენიმე დღე გრძელდება.</li>
+        <li>ზუსტი გაყიდვების ბმულები ვერ დადასტურდა: Michael Kors, ASOS, La Redoute, Spartoo, Galeries Lafayette, Printemps, Cleor, LÕU.YETU, Manège à Bijoux (ონლაინ).</li>
+        <li>გადაუმოწმებელია: სჭირდება თუ არა Pandora Archives-სა და Nilaï-ს დახურულ ფასებს შესვლა; APM Monaco-ს დახურული გაყიდვების თარიღები; One Nation-ში Fossil/Swarovski-ს ამჟამინდელი არსებობა.</li>
+        <li>მიწოდების ზღვრები ზოგან „გამოცხადებულია“ და არა ცოცხლად შემოწმებული — შეკვეთამდე გადაამოწმე. დახურული გაყიდვებიდან მიწოდება ხშირად ნელია (ზოგჯერ 2–4 კვირა).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>ფასები და ფასდაკლებები 2026 წლის 26 დეკემბერს დაფიქსირებული მაგალითებია და არა სრული კატალოგი — აქციები სწრაფად იცვლება, განსაკუთრებით 6 იანვრის soldes-დან. ნიშნები: <b>„შემოწმებულია ცოცხლად“</b> — გვერდი კვლევის დროს გაიხსნა; <b>„საძიებო ინდექსი“</b> — მონაცემი საძიებო სისტემის ჩანაწერიდანაა; <b>„გადაუმოწმებელი“</b> — ყიდვამდე თავად გადაამოწმე. ყველა ონლაინ მაღაზია აწვდის საფრანგეთის ტერიტორიაზე, თუ სხვა რამ არ წერია; აუთლეტ-ცენტრები ადგილზე მისვლას მოითხოვს.</p>
+  </footer>
+</main>
+
+<script>
+var CATS = {
+  brand: "ბრენდის ოფიციალური მაღაზია",
+  private: "დახურული გაყიდვა",
+  outlet: "აუთლეტ-ცენტრი პარიზთან",
+  market: "მარკეტფლეისი / მაღაზია",
+  second: "მეორადი პლატფორმა"
+};
+/* s: live | index | unver ; fit: კარგია 90€-მდე */
+var SITES = [
+/* ---- ბრენდები ---- */
+{n:"Agatha Paris — Outlet",c:"brand",d:"−70%-მდე",fit:1,s:"live",u:"https://www.agatha.fr/fr_FR/c/outlet/",dom:"agatha.fr",
+ p:"ნივთები <b>20–110 €</b>, ბევრი 25–50 € — საუკეთესო ვარიანტი.",
+ note:"აუთლეტი ახლა მუშაობს, იმ შაბათ-კვირას უფასო მიწოდება იყო. Soldes 6 იანვრიდან −50%-მდე. ნიუსლეთერი −10% (გარდა ფასდაკლებულისა)."},
+{n:"Swarovski — Outlet / Dernière chance",c:"brand",d:"აუთლეტი",fit:1,s:"index",u:"https://www.swarovski.com/fr-FR/c-swa-root/Categories/f/fg-shopby/fl-outlet/fg-shopby/fl-sale",dom:"swarovski.com",
+ p:"საყურეები, ბეჭდები, გულსაკიდები <b>44–92 €</b>; კომპლექტები 92–180 €.",
+ note:"სეზონური აქციები დასრულებულია, აუთლეტი გრძელდება. Black Friday-ზე −30%-მდე იყო. ზუსტი % გვერდზე არ წერია."},
+{n:"Pandora — Les Archives",c:"brand",d:"−30%-მდე",fit:1,s:"index",u:"https://fr.pandora.net/fr/les-archives/",dom:"fr.pandora.net",
+ p:"ფასები <b>~25 €-დან</b>, ტიპური აქციის ნივთი ~55 €.",
+ note:"სამაჯური + ჩარმები −20%; 3=2 აქცია 20 დეკემბერს დასრულდა. უფასო მიწოდება 75 €-დან (გამოცხადებული). შესვლა სჭირდება თუ არა ფასების სანახავად — გადაუმოწმებელი."},
+{n:"Satellite Paris — Outlet",c:"brand",d:"−50%",fit:1,s:"index",u:"https://www.satelliteparis-boutique.com/collections/outlet/products/collier-fujita-1",dom:"satelliteparis-boutique.com",
+ p:"აუთლეტი <b>17,50–125 €</b>, ბევრი 90 €-მდე. მაგ.: 65→32,50 €, 150→75 €.",
+ note:"უფასო მიწოდება პუნქტში 60 €-დან."},
+{n:"Zag Bijoux — Archives",c:"brand",d:"−40%-მდე",fit:1,s:"index",u:"https://zagbijoux.fr/collections/archives",dom:"zagbijoux.fr",
+ p:"ტიპური ფასი <b>15–75 €</b> (კატალოგი 25–120 €) — შესანიშნავია.",
+ note:"უფასო მიწოდება პუნქტში 60 €-დან, სახლში 100 €-დან (გამოცხადებული). Veepee-ს კოდი VEEPEE15 −15% (Archives-ის გარდა)."},
+{n:"Nilaï Paris — Archives / Soldes",c:"brand",d:"−30/−40%",fit:1,s:"index",u:"https://www.nilai.fr/collections/archives/products/bague-minims",dom:"nilai.fr",
+ p:"აქციის ნივთები <b>24–42 €</b> — შესანიშნავია.",
+ note:"მაგალითები შესაძლოა მოძველებული იყოს. წევრებისთვის დახურული გაყიდვები −50%-მდე (22 დეკემბრის წერილი), Black Friday −50%-მდე. უფასო მიწოდება 79 €-დან."},
+{n:"Thomas Sabo — Outlet",c:"brand",d:"−30/−50%",fit:1,s:"index",u:"https://www.thomassabo.com/EU/fr_FR/soldes?productlist=1",dom:"thomassabo.com",
+ p:"საშუალო ფასი <b>~47 €</b>, 13 €-დან — შესანიშნავია.",
+ note:"სათაურში −70% წერია, მაგრამ ვერ ვნახეთ. ზამთრის გაყიდვა 25 დეკემბერი–24 იანვარი შვეიცარიულ გვერდზეა; საფრანგეთის თარიღები გადაუმოწმებელი."},
+{n:"Daniel Wellington — სეზონის ბოლო",c:"brand",d:"−40%",fit:1,s:"index",u:"https://www.danielwellington.com/fr-fr/collections/offers",dom:"danielwellington.com",
+ p:"ბეჭდები და სამაჯურები <b>44,50–69 €</b>; საათები 87–167 €.",
+ note:"2+ ნივთზე დამატებით −15%."},
+{n:"Coach — Soldes + Outlet",c:"brand",d:"−55%-მდე",fit:1,s:"index",u:"https://fr.coach.com/fr_FR/shop/outlet",dom:"fr.coach.com",
+ p:"სამკაული <b>~35 €-დან</b> (გამოცხადებული); ჩანთების უმეტესობა 90 €-ზე ძვირია.",
+ note:"Soldes 2 თებერვლამდე; აუთლეტში დამატებით −20% კოდით SAVE20 (27 იანვრამდე), ერთად −71%-მდე. უფასო მიწოდება 200 €-დან."},
+{n:"Maty — დახურული შეთავაზება + Outlet",c:"brand",d:"−20% / −70%-მდე",fit:1,s:"index",u:"https://www.maty.com/boutique-soldes-bijoux-montres.html",dom:"maty.com",
+ p:"ვერცხლი/მოოქროვილი <b>25–85 €</b>; ოქრო და ბრილიანტი ბევრად ძვირია.",
+ note:"−20% ყველაზე ძვირ MATY სამკაულზე 14–31 დეკემბერს — საჭიროა ანგარიში და ნიუსლეთერი. „Bonnes affaires“ −50%, აუთლეტი −70%-მდე, soldes-ზე −58%-ის მაგალითებია."},
+{n:"Cleor — დახურული გაყიდვები",c:"brand",d:"−50%-მდე",fit:1,s:"index",u:"https://cleor.com",dom:"cleor.com",
+ p:"ვერცხლი/მოოქროვილი 90 €-მდე ბევრია; ყიდის პარტნიორ ბრენდებსაც (Michael Kors, Swarovski, Fossil, Pandora).",
+ note:"Ventes privées −50%-მდე (~10 დღეში იწურება), მეორე რგოლზე −40%. ზუსტი აქციის ბმული გადაუმოწმებელი. უფასო მიწოდება სახლში 59 €-დან (გამოცხადებული)."},
+{n:"Histoire d'Or — Soldes / Ventes privées",c:"brand",d:"−70%-მდე",fit:1,s:"index",u:"https://www.histoiredor.com/fr_FR/soldes/",dom:"histoiredor.com",
+ p:"ვერცხლი/ფოლადი 90 €-მდე ბევრია; ოქრო და ბრილიანტი ზემოთაა.",
+ note:"ახლა soldes დასრულებულია — შემდეგი 6 იანვრიდან, −30/−40/−50/−70 საფეხურებით. დახურული გაყიდვები წელიწადში ორჯერ ლოიალობის წევრებისთვის −50%-მდე; 26 დეკემბერს ღია იყო თუ არა — გადაუმოწმებელი. უფასო მიწოდება პუნქტში 49 €-დან."},
+{n:"Marc Orian — Soldes",c:"brand",d:"−70%-მდე",fit:1,s:"unver",u:"https://www.marc-orian.com/fr_FR/c/soldes/facette/bagues/?start=205&sz=41",dom:"marc-orian.com",
+ p:"აქციის მაგალითები <b>12,50–89,40 €</b> — შესანიშნავია.",
+ note:"Soldes წელიწადში ორჯერ −70%-მდე (ძველი ჩანაწერი). ამჟამინდელი ონლაინ აქცია გადაუმოწმებელი; მაღაზიაში საშობაო შეთავაზება 31 დეკემბრამდე."},
+{n:"Julien d'Orcel — Soldes",c:"brand",d:"−50/−60%-მდე",fit:1,s:"index",u:"https://www.juliendorcel.com/achat-soldes-bijoux-141",dom:"juliendorcel.com",
+ p:"საშობაო ფასები <b>~29 €-დან</b>, ვერცხლი/ფოლადი ბევრი 90 €-მდე.",
+ note:"გვერდზე −50/−60% წერია; ამჟამინდელი სიღრმე გადაუმოწმებელი. მაღაზიაში მეორე ნივთზე −30% 21 დეკემბერს დასრულდა."},
+{n:"Fossil — Sale / Outlet",c:"brand",d:"−15/−50%",fit:1,s:"index",u:"https://www.fossil.com/fr-fr/search/?cgid=promotions-timesale",dom:"fossil.com",
+ p:"აქციის მაგალითები 62–161 €, ნაწილი 90 €-მდე.",
+ note:"აგრეგატორის „აუთლეტი −70/−80%“ გადაუმოწმებელი. უფასო მიწოდება 60 €-დან."},
+{n:"Michael Kors — Outlet",c:"brand",d:"~−32%",fit:1,s:"unver",u:"https://michaelkors.fr",dom:"michaelkors.fr",
+ p:"ტიპური აქციის ფასი <b>62 €</b> (99 €-ის ნაცვლად), საუკეთესო −52%; დიაპაზონი ~44–99 €.",
+ note:"საიტის „−70%-მდე“ ცოცხლად გადაუმოწმებელი, ზუსტი აუთლეტის ბმულიც. უფასო მიწოდება 200 €-დან — მაღალი ზღვარია."},
+{n:"Les Néréides — Soldes 6 იანვრიდან",c:"brand",d:"−30/−40/−50%",fit:0,s:"index",u:"https://www.lesnereides.com/collections/la-diamantine",dom:"lesnereides.com",
+ p:"სრული ფასი უმეტესად 90–360 €; −50% ნაწილს 90 €-მდე ჩამოიყვანს.",
+ note:"ბრენდის პირობებში soldes 6 იანვარი–2 თებერვალი (ოფიციალური დასასრული 9 თებერვალი). Archives −60/−70% ტეგები ჩანდა, ხელმისაწვდომობა გადაუმოწმებელი. ნიუსლეთერი −10%. მოერიდე მსგავს thelesnereides.shop-ს."},
+{n:"LÕU.YETU",c:"brand",d:"−30% (ნოემბერი)",fit:1,s:"unver",u:"https://louyetu.fr",dom:"louyetu.fr",
+ p:"საშუალო ფასი ~60 €, ბევრი ნივთი <b>39–90 €</b>.",
+ note:"ამჟამინდელი აქცია გადაუმოწმებელი: ნოემბრის ბოლოს „Vendredi Heureux“ −30% მთელ საიტზე (ბეჭდები 60→42 €), დეკემბერში −15/−20% კოდები ცოცხლად ვერ დადასტურდა. უფასო მიწოდება 100 €-დან (გამოცხადებული), პარიზში ბუტიკი აქვს."},
+{n:"APM Monaco — ფასდაკლება არ აქვს",c:"brand",d:"არ აქვს",fit:0,s:"index",u:"https://fr.apm.mc/",dom:"fr.apm.mc",none:1,
+ p:"უმეტესობა 90 €-ზე ძვირია (ბეჭდის მაგალითი 145 €) — სრული ფასით ცუდი ვარიანტია.",
+ note:"FAQ-ის მიხედვით სეზონური ფასდაკლებები არ აქვს (შემოწმებულია 23 დეკემბერს). ძველი ნივთის ჩაბარებაზე −15% ღირებულება, უფასო მიწოდება 95 €-დან. იაფად — Zalando Privé-ზე (−75%-მდე გამოცხადებული) ან მეორადზე."},
+{n:"Emporio Armani / Diesel / Tommy Hilfiger",c:"brand",d:"−20/−40%",fit:1,s:"index",u:"https://www.edora-bijouterie.fr/promotions",dom:"edora-bijouterie.fr",
+ p:"ფოლადის სამკაული <b>28–90 €</b> Edora-ს მაგალითებში.",
+ note:"ოფიციალური ფრანგული გაყიდვების სექცია ვერ დადასტურდა — იყიდება მულტიბრენდულ მაღაზიებში: Edora (აქციები −20/−30/−40%), Cleor, Histoire d'Or, Marc Orian."},
+{n:"Manège à Bijoux (E.Leclerc)",c:"brand",d:"ადგილობრივი აქციები",fit:1,s:"unver",u:"",dom:"მხოლოდ მაღაზიებში",
+ p:"იაფი ოქრო/ვერცხლი, ბევრი 90 €-მდე.",
+ note:"ეროვნული ონლაინ მაღაზია ვერ დადასტურდა — დახლები Leclerc-ის მაღაზიებშია. დეკემბრის ადგილობრივი აქციები (−20% არჩეულ ნივთზე, ბონუსები Leclerc-ის ბარათით) უმეტესად 20 დეკემბერს დასრულდა."},
+{n:"სხვა ფრანგული ბრენდები",c:"brand",d:"გადაუმოწმებელი",fit:0,s:"unver",u:"",dom:"Merci Maman · L'Atelier d'Amaya · Caroline Najman · Les Georgettes · Cœur de Lion · Gas Bijoux · Philippe Audibert",
+ p:"ფასები გადაუმოწმებელი.",
+ note:"კონკურენტებად/პარტნიორებად მოიხსენიებიან, გაყიდვების სექციები ვერ დადასტურდა. Caroline Najman-ს Black Friday-ზე −30% ჰქონდა საკუთარ საიტზე, La Redoute-ზე, Galeries-ში და Showroomprivé-ზე."},
+
+/* ---- დახურული გაყიდვები ---- */
+{n:"Bazarchic",c:"private",d:"−70%-მდე",fit:1,s:"index",u:"https://bazarchic.com",dom:"bazarchic.com",
+ p:"<b>Nilaï Paris −70%-მდე 27 დეკემბრის 22:59-მდე</b>; L'Artisan Joaillier 28 დეკემბრამდე.",
+ note:"რეგისტრაცია უფასოა და ფასების სანახავად საჭიროა. Les Néréides-ის გაყიდვა 20 დეკემბერს დასრულდა. ბრილიანტის ბრენდები ძვირია."},
+{n:"Veepee",c:"private",d:"−70%-მდე",fit:1,s:"index",u:"https://www.veepee.fr/gr/l/le-club",dom:"veepee.fr",
+ p:"Swarovski/Agatha/Zag-ის ტიპის გაყიდვები ჩვეულებრივ <b>20–90 €</b>.",
+ note:"ცოტა ხნის წინ Swarovski-ს გაყიდვა იყო. ოთხშაბათის flash-გაყიდვებზე −80%-მდე გამოცხადებული. 26 დეკემბრის სია შესვლის გარეშე არ ჩანს."},
+{n:"Zalando Privé (Privé by Zalando)",c:"private",d:"−75%-მდე",fit:1,s:"index",u:"https://www.zalando-prive.fr/ventes-privees/apm-monaco/",dom:"zalando-prive.fr",
+ p:"მაგ.: Lauren Ralph Lauren სამკაული <b>23,90–63,90 €</b> (−56/−61%, 6 დეკემბერი).",
+ note:"APM Monaco-ს გვერდი არსებობს — ეს ბრენდი მხოლოდ ასე იაფდება. რეგისტრაცია უფასოა."},
+{n:"Showroomprivé",c:"private",d:"−70%-მდე",fit:1,s:"unver",u:"https://showroomprive.com",dom:"showroomprive.com",
+ p:"ხშირად 30–150 € — გაფილტრე 90 €-მდე.",
+ note:"ხშირი L'Artisan Joaillier/ბრილიანტის გაყიდვები. ამჟამინდელი სამკაულები გადაუმოწმებელი."},
+{n:"BrandAlley",c:"private",d:"−70/−80%-მდე",fit:0,s:"unver",u:"https://brandalley.fr",dom:"brandalley.fr",
+ p:"შერეული ფასები — გაფილტრე.",
+ note:"ყოველდღიური გაყიდვები + მუდმივი აუთლეტის მარაგი. ამჟამინდელი სამკაულები გადაუმოწმებელი."},
+{n:"The Bradery",c:"private",d:"−70%-მდე",fit:0,s:"unver",u:"https://thebradery.com",dom:"thebradery.com",
+ p:"საშუალო/პრემიუმ სეგმენტი, ნაწილი შესაძლოა 90 €-მდე — გადაუმოწმებელი.",
+ note:"პრემიუმ დახურული გაყიდვები. სამკაულების სია გადაუმოწმებელი."},
+{n:"BestMarques / Bijoux Privés",c:"private",d:"−30/−80% (გამოცხადებული)",fit:0,s:"unver",u:"",dom:"დომენები გადაუმოწმებელი",
+ p:"ფასები გადაუმოწმებელი.",
+ note:"⚠ გადახდამდე აუცილებლად შეამოწმე საიტის სანდოობა — ესენი ვერ დადასტურდა."},
+
+/* ---- აუთლეტ-ცენტრები ---- */
+{n:"Marques Avenue — Corbeil-Essonnes",c:"outlet",d:"აუთლეტი მთელი წელი",fit:1,s:"index",u:"https://www.marquesavenue.com/page/corbeil-essonnes",dom:"marquesavenue.com",
+ p:"აუთლეტ-ცენტრებიდან <b>საუკეთესო 90 €-მდე</b>: Fossil, Watch Station (Michael Kors, Armani, Diesel), Seiko, Claire's, Moa.",
+ note:"ბრენდების სია შესაძლოა მოძველებული იყოს. ცენტრის თქმით soldes-ზე დამატებით −50%-მდე უკვე დაწეულ ფასებზე; კონკრეტული დეკემბრის შეთავაზება გადაუმოწმებელი. სხვა ცენტრები: L'Île-Saint-Denis, Aubergenville. ონლაინ e-shop-იც მოიხსენიება მიწოდებით."},
+{n:"One Nation Paris Outlet",c:"outlet",d:"−30/−70%",fit:0,s:"index",u:"https://www.onenation.fr/fr/",dom:"onenation.fr",
+ p:"90 ბუტიკი, 400 ბრენდი, −30/−70% მთელი წელი (Les Clayes-sous-Bois, ~30 წთ პარიზიდან).",
+ note:"Héritage — მეორადი ლუქსი (Cartier, Tiffany) 90 €-ზე ბევრად ძვირი. Galeries Lafayette outlet. Fossil/Swarovski-ს არსებობა ძველ გზამკვლევებშია — ამჟამად გადაუმოწმებელი."},
+{n:"La Vallée Village (Serris)",c:"outlet",d:"დამატებით −20/−30%",fit:0,s:"index",u:"https://www.thebicestercollection.com/la-vallee-village/fr/offres/",dom:"thebicestercollection.com",
+ p:"უმეტესად <b>90 €-ზე ძვირია</b> — სუსტი ვარიანტია, გარდა პატარა აქსესუარებისა. ~40 წთ პარიზიდან.",
+ note:"Swarovski/Pandora/Agatha-ს ცალკე ბუტიკი სიაში არ არის. სამკაული: Coach (−20% შერჩეულზე), Michael Kors, Tory Burch (საყურე 100 € 200-ის ნაცვლად, −30%-მდე 31 დეკემბრამდე), Vivienne Westwood (ყელსაბამი 172 € 265-ის ნაცვლად), Jacquemus −30% 7–31 დეკემბერი, Hour Passion, Tissot −25%, Baccarat."},
+{n:"McArthurGlen Paris-Giverny",c:"outlet",d:"−60%-მდე (გამოცხადებული)",fit:0,s:"index",u:"https://www.mcarthurglen.com/fr/outlets/fr/designer-outlet-paris-giverny/offres/",dom:"mcarthurglen.com",
+ p:"სამკაული/აქსესუარები: Coach, Tommy Hilfiger, Calvin Klein, Guess, Karl Lagerfeld, Vivienne Westwood, Furla, Printemps outlet.",
+ note:"ცალკე სამკაულების ბრენდი სიაში არ არის; დეკემბრის სამკაულის დამატებითი აქცია ვერ დადასტურდა. Black Friday-ს დამატებითი −70% 30 ნოემბერს დასრულდა."},
+
+/* ---- მარკეტფლეისები ---- */
+{n:"Edora — მულტიბრენდული სამკაულები",c:"market",d:"−20/−30/−40%",fit:1,s:"index",u:"https://www.edora-bijouterie.fr/promotions",dom:"edora-bijouterie.fr",
+ p:"მაგალითები <b>13–90 €</b> — შესანიშნავია.",
+ note:"აქციები Diesel, Emporio Armani, Tommy Hilfiger, Agatha, Fossil და სხვებზე."},
+{n:"Zalando FR",c:"market",d:"−50%-ის მაგალითები",fit:1,s:"index",u:"https://www.zalando.fr/montres-bijoux-femme/ralph-lauren.guess_rose.rouge/",dom:"zalando.fr",
+ p:"უდიდესი არჩევანი <b>10–90 €</b>: Guess, Lauren Ralph Lauren და სხვები. მაგ.: Guess-ის საყურე 75 € 150-ის ნაცვლად.",
+ note:"მუდმივი Promo ფილტრი. უფასო სტანდარტული მიწოდება 34 €-დან (გამოცხადებული)."},
+{n:"GioiaPura FR",c:"market",d:"−10/−20%",fit:1,s:"unver",u:"https://www.gioiapura.fr/femme-bagues-ventes_19.htm",dom:"gioiapura.fr",
+ p:"აქციის ბეჭდები: Daniel Wellington 45–50 €, Calvin Klein 62 €, Guess 36–45 €.",
+ note:"მაგალითები ძველი ჩანაწერიდანაა — ამჟამინდელი ფასები გადაამოწმე."},
+{n:"ASOS FR — Outlet",c:"market",d:"−70%-მდე (გამოცხადებული)",fit:1,s:"unver",u:"https://asos.fr",dom:"asos.fr",
+ p:"მოდის სამკაული უმეტესად 50 €-ზე იაფი.",
+ note:"აუთლეტი მთელი წელი; ზუსტი ბმული გადაუმოწმებელი."},
+{n:"La Redoute",c:"market",d:"−60%-მდე (გამოცხადებული)",fit:1,s:"unver",u:"https://laredoute.fr",dom:"laredoute.fr",
+ p:"სამკაულების ბრენდები, მათ შორის Caroline Najman.",
+ note:"დახურული გაყიდვები 29 დეკემბრამდე აგრეგატორის თქმით; ზუსტი ბმული გადაუმოწმებელი."},
+{n:"Ocarat",c:"market",d:"−60%-მდე (გამოცხადებული)",fit:0,s:"unver",u:"https://ocarat.com",dom:"ocarat.com",
+ p:"შერეული ოქრო/ბრილიანტი — გაფილტრე ფასით.",
+ note:"აუთლეტის განცხადება აგრეგატორიდანაა."},
+{n:"Galeries Lafayette",c:"market",d:"Soldes 6 იანვრიდან",fit:0,s:"unver",u:"https://galerieslafayette.com",dom:"galerieslafayette.com",
+ p:"დიზაინერული სამკაული უმეტესად 90 €-ზე ძვირი; მოდის ბრენდები soldes-ზე 90 €-მდე ჩადის.",
+ note:"შემოდგომაზე „3J“ −30%+ აქციები აქვს. ამჟამინდელი სამკაულის აქცია გადაუმოწმებელი."},
+{n:"Printemps",c:"market",d:"Soldes 6 იანვრიდან",fit:0,s:"unver",u:"https://printemps.com",dom:"printemps.com",
+ p:"უმეტესად 90 €-ზე ძვირი.",
+ note:"აუთლეტის მაღაზია McArthurGlen Giverny-ში აქვს."},
+{n:"Spartoo",c:"market",d:"გადაუმოწმებელი",fit:0,s:"unver",u:"https://spartoo.com",dom:"spartoo.com",
+ p:"ძირითადად ფეხსაცმელია.",
+ note:"სამკაულების გაყიდვების სექცია ვერ დადასტურდა."},
+{n:"About You · Sarenza · 3 Suisses",c:"market",d:"გადაუმოწმებელი",fit:1,s:"unver",u:"",dom:"დომენები ინდექსიდან",
+ p:"მოდის სამკაული სავარაუდოდ 90 €-მდე.",
+ note:"სამკაულების/აქსესუარების აქციები ვერ დადასტურდა."},
+
+/* ---- მეორადი ---- */
+{n:"Vinted FR",c:"second",d:"ყველაზე ღრმა ფასდაკლება",fit:1,s:"index",u:"https://www.vinted.fr/catalog?search_text=%23argent925",dom:"vinted.fr",
+ p:"Agatha <b>9–45 €</b>, Pandora-ს ბეჭედი 33 € (საცალო 79 €, −58%), Pandora/Swarovski 35–55 €.",
+ note:"⚠ აუთენტიფიკაცია არ არის — Pandora/Swarovski-ს გაყალბების რისკი. მყიდველის დაცვის საკომისიო + მიწოდება ემატება. საუკეთესო მარჟა, უმაღლესი რისკი."},
+{n:"Vestiaire Collective FR",c:"second",d:"მეორადი, შემოწმებული",fit:1,s:"index",u:"https://fr.vestiairecollective.com/bijoux-femme/collier/swarovski/?product_id=63793528&setLocale=1.fr.EUR",dom:"fr.vestiairecollective.com",
+ p:"Swarovski: სამაჯური 31 €, ყელსაბამი 75 €, კომპლექტები 65–179 €.",
+ note:"ექსპერტის აუთენტიფიკაცია შესაბამის ნივთებზე; საკომისიო მაღალია, მაგრამ გადაყიდვისთვის უსაფრთხოა. აპლიკაციაში −10% კოდი NEW10 გამოცხადებული."},
+{n:"Leboncoin",c:"second",d:"მეორადი",fit:1,s:"index",u:"https://leboncoin.fr",dom:"leboncoin.fr",
+ p:"Swarovski-ს ყელსაბამი 49–75 €, კომპლექტი 50–180 € (დეკემბრის განცხადებები).",
+ note:"პარიზში ადგილზე აღება შესაძლებელია. აუთენტიფიკაცია არ არის, თაღლითობის რისკი არსებობს."},
+{n:"eBay.fr · Label Emmaüs",c:"second",d:"−50%+",fit:1,s:"index",u:"",dom:"ebay.fr · label-emmaus.co",
+ p:"მაგ.: Agatha-ს ყელსაბამი 17,50 € 35-ის ნაცვლად (Emmaüs).",
+ note:"eBay-ზე აუთენტურობა განსხვავდება; Emmaüs საქველმოქმედოა, მარაგი მცირეა."},
+{n:"Zalando Pre-owned (მეორადი)",c:"second",d:"−15/−20%",fit:1,s:"index",u:"https://www.zalando.fr/promo-montres-bijoux-seconde-main-femme/_beige.blanc.vert/",dom:"zalando.fr",
+ p:"მეორადი სამკაული 33–101 €.",
+ note:"არჩევანი ძალიან მცირეა (ჩანაწერში 4 ნივთი იყო)."},
+{n:"Collector Square",c:"second",d:"~−33% ლუქსზე",fit:0,s:"index",u:"https://www.collectorsquare.com/bijoux/?%3Futm_source=meta&countryCode=franco&media_type=image&page=22",dom:"collectorsquare.com",
+ p:"ლუქსი: მედიანა ახალი ფასის 66,5%, მაგალითები 1 580 €-დან.",
+ note:"⚠ 90 €-მდე ბიუჯეტისთვის შეუსაბამოა. პარიზის შოურუმი, სერტიფიკატი, მსოფლიო მიწოდება 24 საათში."},
+{n:"Héritage (One Nation, ადგილზე)",c:"second",d:"მეორადი ლუქსი",fit:0,s:"index",u:"https://www.onenation.fr/fr/brand/heritage/",dom:"onenation.fr",
+ p:"უმეტესად 90 €-ზე ბევრად ძვირი.",
+ note:"აუთენტიფიცირებული მეორადი ლუქსი მაღაზიაში; არაევროკავშირის მყიდველისთვის 100 €-ზე ზემოთ 12% tax-free."}
+];
+
+var grid = document.getElementById('grid');
+var countEl = document.getElementById('count');
+var activeCat = 'all';
+
+function tagHtml(s){
+  if(s.s==='live') return '<span class="tag live">✓ შემოწმებულია ცოცხლად 26 დეკ.</span>';
+  if(s.s==='index') return '<span class="tag index">საძიებო ინდექსი</span>';
+  return '<span class="tag unver">გადაუმოწმებელი — გადაამოწმე</span>';
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function render(){
+  var q = document.getElementById('search').value.trim().toLowerCase();
+  var fitOnly = document.getElementById('fitOnly').checked;
+  var list = SITES.filter(function(s){
+    if(activeCat!=='all' && s.c!==activeCat) return false;
+    if(fitOnly && !s.fit) return false;
+    if(q && (s.n+' '+s.dom+' '+s.note).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  countEl.textContent = 'ნაჩვენებია ' + list.length + ' საიტი ' + SITES.length + '-დან';
+  if(!list.length){
+    grid.innerHTML = '<div class="empty">ვერაფერი მოიძებნა — სცადე სხვა საძიებო სიტყვა ან კატეგორია.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(s){
+    var badgeCls = s.none ? 'badge none' : (s.s==='unver' ? 'badge soft' : 'badge');
+    var foot = s.u
+      ? '<a class="visit" href="'+s.u+'" target="_blank" rel="noopener">გახსნა ↗</a><span class="domain">'+esc(s.dom)+'</span>'
+      : '<span class="domain">'+esc(s.dom)+'</span>';
+    return '<article class="card">'
+      + '<div class="card-top"><div><h3>'+esc(s.n)+'</h3><span class="cat">'+CATS[s.c]+'</span></div>'
+      + '<span class="'+badgeCls+'">'+esc(s.d)+'</span></div>'
+      + '<p class="price">'+s.p+'</p>'
+      + '<p class="note">'+esc(s.note)+'</p>'
+      + '<div class="tags">'+tagHtml(s)+(s.fit?'<span class="tag fit">კარგია 90 €-მდე</span>':'')+'</div>'
+      + '<div class="foot">'+foot+'</div>'
+      + '</article>';
+  }).join('');
+}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    activeCat = t.getAttribute('data-cat');
+    document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-pressed', x===t ? 'true' : 'false'); });
+    render();
+  });
+});
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('fitOnly').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "description": "Internal site aggregating branded shoe models from Paris stores for Natia, sorted by category like high heel, boots, low shoes.",
+  "entry": "client/dist/index.html",
+  "name": "ფეხსაცმელების შიდა საიტი პარიზიდან",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "p-exsac-melebis-shida-saiti-parizidan"
+}

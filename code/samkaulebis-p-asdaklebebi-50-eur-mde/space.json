@@ -1,0 +1,8 @@
+{
+  "description": "An auto-updating page of discounted jewellery under 50 EUR in French stores, with product photos, prices, discount percentages and links to where each piece is sold.",
+  "entry": "client/dist/index.html",
+  "name": "სამკაულების ფასდაკლებები 50 €-მდე",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "samkaulebis-p-asdaklebebi-50-eur-mde"
+}
