@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Regenerate GitHub Pages shoe data from artifact export chunks.
+
+Input: directory with chunk*.json (lists of getCatalog products) and optional
+summary.json. Existing shoes/*.json imageUrl values are preserved by URL/modelNo
+(artifact export carries blob photo references, not store image URLs).
+Only files whose content changes are rewritten; prints changed paths.
+"""
+import json, glob, os, re, sys, hashlib, html
+from collections import Counter
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPORT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/workspace/github-sync-export')
+BLOB_BASE = 'https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/'
+CATS = [('all','ყველა'),('heels','მაღალქუსლიანი'),('boots','ჩექმა და ბოტილიონი'),('low','დაბალი'),('sport','სპორტული'),('open','ღია'),('ballet','ბალეტკა და მოკასინი'),('other','სხვა')]
+COLOURS = [('all','ყველა ფერი','#fff'),('black','შავი','#111'),('white','თეთრი','#fff'),('beige','ბეჟი / ნიუდი','#d9c3a5'),('brown','ყავისფერი','#7b4a2b'),('grey','ნაცრისფერი','#888'),('red','წითელი','#c00'),('pink','ვარდისფერი','#f2a7bb'),('orange','ნარინჯისფერი','#e67e22'),('yellow','ყვითელი','#f1c40f'),('green','მწვანე','#2e7d32'),('blue','ლურჯი','#2456a6'),('purple','იისფერი','#7d3c98'),('metallic','მეტალიკი','#c0c0c0'),('multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'),('unknown','ფერი არ წერია','#ddd')]
+FIELDS = ['modelNo','brand','name','category','color','colorGroup','colorLabel','sizes','priceEur','oldPriceEur','discountPct','heelCm','store','url','imageUrl','imageBlob']
+
+def load_old():
+    by_url, by_no = {}, {}
+    for f in glob.glob(os.path.join(ROOT,'shoes','shoes-part*.json')):
+        for p in json.load(open(f)):
+            if p.get('imageUrl'):
+                by_url[p.get('url')] = p['imageUrl']; by_no[p.get('modelNo')] = p['imageUrl']
+    return by_url, by_no
+
+def norm(p, by_url, by_no):
+    q = {}
+    for k in FIELDS:
+        v = p.get(k)
+        if k == 'imageBlob' and not v and p.get('image'):
+            v = re.sub(r'^\./blobs/', '', p['image'])
+        if k == 'imageUrl' and not v:
+            v = by_url.get(p.get('url')) or by_no.get(p.get('modelNo'))
+        if v not in (None, '', []):
+            q[k] = v
+    q.setdefault('colorGroup','unknown'); q.setdefault('colorLabel','ფერი არ წერია')
+    return q
+
+def write_if_changed(path, text, changed):
+    old = open(path).read() if os.path.exists(path) else None
+    if old != text:
+        open(path,'w').write(text); changed.append(os.path.relpath(path, ROOT))
+
+def thumb(u): return 'https://images.weserv.nl/?url=' + quote(re.sub(r'^https?://','',u), safe='') + '&w=320&q=70&output=jpg'
+def esc(s): return html.escape(str(s if s is not None else ''), quote=True)
+def card(p, i):
+    srcs = []
+    if p.get('imageUrl'): srcs += [thumb(p['imageUrl']), p['imageUrl']]
+    if p.get('imageBlob'):
+        b = p['imageBlob'] if p['imageBlob'].startswith('http') else BLOB_BASE + p['imageBlob']
+        srcs += [thumb(b), b]
+    srcs = list(dict.fromkeys(srcs))
+    img = (f'<img src="{esc(srcs[0])}" data-srcs="{esc(chr(10).join(srcs[1:]))}" alt="{esc((p.get("brand") or "")+" "+(p.get("name") or ""))}" '
+           f'loading="{"eager" if i<6 else "lazy"}" decoding="async" referrerpolicy="no-referrer" onerror="__imgErr(this)">') if srcs else '<div class="noimg">ფოტო არ არის</div>'
+    cat = dict(CATS).get(p.get('category'), p.get('category') or '')
+    heel = f' · ქუსლი {p["heelCm"]} სმ' if p.get('heelCm') is not None else ''
+    sizes = f'<div class="meta">ზომები: {esc(p["sizes"])}</div>' if p.get('sizes') else ''
+    old = f'<span class="old">{p["oldPriceEur"]} €</span>' if p.get('oldPriceEur') else ''
+    disc = f'<span class="disc">-{p["discountPct"]}%</span>' if p.get('discountPct') else ''
+    return (f'<article class="card"><div class="ph"><span class="no">#{p["modelNo"]}</span>{disc}{img}</div>'
+            f'<div class="pad"><div class="brand">{esc(p.get("brand"))}</div><div class="name">{esc(p.get("name"))}</div>'
+            f'<div class="meta">{esc(cat)} · {esc(p.get("colorLabel") or p.get("color") or "")}{heel}</div>{sizes}'
+            f'<div class="price">{p.get("priceEur","")} €{old}</div>'
+            f'<a class="store" href="{esc(p.get("url"))}" target="_blank" rel="noopener">{esc(p.get("store"))} ↗</a></div></article>')
+
+def main():
+    by_url, by_no = load_old()
+    products = {}
+    for f in sorted(glob.glob(os.path.join(EXPORT,'chunk*.json'))):
+        for p in json.load(open(f)):
+            if p.get('modelNo') is not None and p.get('status','active') == 'active':
+                products[p['modelNo']] = norm(p, by_url, by_no)
+    rows = sorted(products.values(), key=lambda p: -p['modelNo'])
+    if len(rows) < 1000: raise SystemExit(f'refusing: only {len(rows)} products exported')
+    total = len(rows); max_no = max(p['modelNo'] for p in rows)
+    with_img = sum(1 for p in rows if p.get('imageUrl') or p.get('imageBlob'))
+    cat_c, col_c = Counter(p['category'] for p in rows), Counter(p['colorGroup'] for p in rows)
+    summary_in = {}
+    sp = os.path.join(EXPORT,'summary.json')
+    if os.path.exists(sp): summary_in = json.load(open(sp))
+    parts = [rows[i:i+1000] for i in range(0, total, 1000)]
+    changed = []
+    for i, part in enumerate(parts, 1):
+        write_if_changed(os.path.join(ROOT,'shoes',f'shoes-part{i}.json'),
+                         json.dumps(part, ensure_ascii=False, separators=(',',':')), changed)
+    summary = {'totalProducts': total, 'maxModelNo': max_no, 'totalStores': 149,
+               'checkedStores': summary_in.get('checkedStores'), 'withImages': with_img,
+               'imageless': total-with_img, 'categoryCounts': dict(cat_c),
+               'colorCounts': dict(col_c),
+               'brands': [{'name':k,'count':v} for k,v in Counter(p.get('brand') for p in rows).most_common()],
+               'parts': len(parts), 'note': 'Auto-synced from Muse shoe artifact every 30 min; only changed files are pushed.'}
+    write_if_changed(os.path.join(ROOT,'shoes','catalog-summary.json'),
+                     json.dumps(summary, ensure_ascii=False, indent=1), changed)
+    version = hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
+    # app.js: TOTAL / PARTS / cache version / part loading bounds
+    app_path = os.path.join(ROOT,'app.js'); app = open(app_path).read()
+    app = re.sub(r"const PAGE=48,STEP=96,TOTAL=\d+(?:,PARTS=\d+)?,V='\?v=[^']*';",
+                 f"const PAGE=48,STEP=96,TOTAL={total},PARTS={len(parts)},V='?v={version}';", app)
+    app = app.replace('loadedParts<4','loadedParts<PARTS').replace('loadedParts+failedParts>=4','loadedParts+failedParts>=PARTS')
+    app = re.sub(r"\[1,2,3,4\]\.map", "Array.from({length:PARTS},(_,i)=>i+1).map", app)
+    app = app.replace("' · ნომრები #1–#'+TOTAL", "' · ნომრები #1–#'+Math.max(...all.map(p=>p.modelNo))")
+    write_if_changed(app_path, app, changed)
+    # index.html: stats, chips, first48 data+grid, counts, app version
+    idx_path = os.path.join(ROOT,'index.html'); idx = open(idx_path).read()
+    idx = re.sub(r'<p id="stats" class="stats">[^<]*</p>',
+                 f'<p id="stats" class="stats">{total} / {total} მოდელი · {with_img} ფოტოთი · ნომრები #1–#{max_no}</p>', idx)
+    idx = re.sub(r'<p id="status">[^<]*</p>', f'<p id="status">{total} მოდელი</p>', idx)
+    cats = ''.join(f'<button data-k="{k}" class="{"active" if k=="all" else ""}">{label} ({total if k=="all" else cat_c.get(k,0)})</button>' for k,label in CATS)
+    idx = re.sub(r'<nav id="cats"[^>]*>.*?</nav>', f'<nav id="cats" class="chips" aria-label="კატეგორიები">{cats}</nav>', idx, flags=re.S)
+    cols = ''.join(f'<button data-k="{k}" class="{"active" if k=="all" else ""}"><span class="dot" style="background:{d}"></span>{label} ({total if k=="all" else col_c.get(k,0)})</button>' for k,label,d in COLOURS)
+    idx = re.sub(r'<nav id="colours"[^>]*>.*?</nav>', f'<nav id="colours" class="chips" aria-label="ფერები">{cols}</nav>', idx, flags=re.S)
+    grid = ''.join(card(p,i) for i,p in enumerate(rows[:48]))
+    idx = re.sub(r'(<section id="grid" class="grid">).*?(</section>)', lambda m: m.group(1)+grid+m.group(2), idx, flags=re.S)
+    first = json.dumps(rows[:48], ensure_ascii=False, separators=(',',':'))
+    counts = json.dumps({'cat':dict(cat_c),'col':dict(col_c)}, ensure_ascii=False, separators=(',',':'))
+    idx = re.sub(r'window\.__FIRST48=.*?;window\.__COUNTS=\{.*?\};',
+                 lambda m: f'window.__FIRST48={first};window.__COUNTS={counts};', idx, flags=re.S)
+    idx = re.sub(r'app\.js\?v=[^"]*', f'app.js?v={version}', idx)
+    write_if_changed(idx_path, idx, changed)
+    print(json.dumps({'total':total,'maxModelNo':max_no,'withImages':with_img,'parts':len(parts),
+                      'version':version,'changed':changed}, ensure_ascii=False))
+
+if __name__ == '__main__': main()

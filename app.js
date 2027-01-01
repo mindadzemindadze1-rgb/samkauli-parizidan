@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS={all:'ყველა',heels:'მაღალქუსლიანი',boots:'ჩექმა და ბოტილიონი',low:'დაბალი',sport:'სპორტული',open:'ღია',ballet:'ბალეტკა და მოკასინი',other:'სხვა'};
 const COLOURS=[['all','ყველა ფერი','#fff'],['black','შავი','#111'],['white','თეთრი','#fff'],['beige','ბეჟი / ნიუდი','#d9c3a5'],['brown','ყავისფერი','#7b4a2b'],['grey','ნაცრისფერი','#888'],['red','წითელი','#c00'],['pink','ვარდისფერი','#f2a7bb'],['orange','ნარინჯისფერი','#e67e22'],['yellow','ყვითელი','#f1c40f'],['green','მწვანე','#2e7d32'],['blue','ლურჯი','#2456a6'],['purple','იისფერი','#7d3c98'],['metallic','მეტალიკი','#c0c0c0'],['multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'],['unknown','ფერი არ წერია','#ddd']];
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=3681,V='?v=4';
+const PAGE=48,STEP=96,TOTAL=5017,PARTS=6,V='?v=fea56976';
 let all=window.__FIRST48||[],cat='all',colour='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
@@ -45,7 +45,7 @@ function card(p,i){
 function render(){
  if(!all.length)return;
  const list=filtered();
- $('status').textContent=list.length+' მოდელი'+(loadedParts<4?' · დანარჩენი იტვირთება…':'');
+ $('status').textContent=list.length+' მოდელი'+(loadedParts<PARTS?' · დანარჩენი იტვირთება…':'');
  $('grid').innerHTML=list.slice(0,shown).map(card).join('');
  $('more').hidden=shown>=list.length;
 }
@@ -58,7 +58,7 @@ function buildChips(){
  chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?TOTAL:(C?C.col[k]||0:all.filter(p=>p.colorGroup===k).length)]),colour,v=>colour=v);
 }
 function stats(){
- const done=loadedParts+failedParts>=4;
+ const done=loadedParts+failedParts>=PARTS;
  if(done)$('stats').textContent=all.length+' / '+TOTAL+' მოდელი · '+all.filter(p=>p.imageUrl||p.imageBlob).length+' ფოტოთი · ნომრები #1–#'+TOTAL;
  if(done&&failedParts){$('status').textContent='ნაწილი ვერ ჩაიტვირთა — განაახლე გვერდი.';$('retry').hidden=false;}
 }
@@ -76,7 +76,7 @@ async function fetchPart(i,tries=3){
 }
 async function load(){
  const seen=new Set(all.map(p=>p.modelNo));
- await Promise.all([1,2,3,4].map(async i=>{
+ await Promise.all(Array.from({length:PARTS},(_,i)=>i+1).map(async i=>{
   try{const rows=await fetchPart(i);for(const r of rows)if(!seen.has(r.modelNo)){seen.add(r.modelNo);all.push(r);}loadedParts++;}
   catch(e){failedParts++;}
  }));
