@@ -57,10 +57,14 @@ def save_svg(no, jpg):
         return False
     try:
         from PIL import Image
-        im = Image.open(io.BytesIO(jpg)).convert("RGB")
-        im.thumbnail((480, 480))
-        buf = io.BytesIO(); im.save(buf, "JPEG", quality=75)
-        jpg = buf.getvalue(); w, h = im.size
+        probe = Image.open(io.BytesIO(jpg))
+        if probe.format == "JPEG" and max(probe.size) <= 480 and len(jpg) <= 150_000:
+            w, h = probe.size  # already a small JPEG (weserv): no re-encode
+        else:
+            im = probe.convert("RGB")
+            im.thumbnail((480, 480))
+            buf = io.BytesIO(); im.save(buf, "JPEG", quality=75)
+            jpg = buf.getvalue(); w, h = im.size
     except Exception:
         # No PIL re-encode: only keep an already-small JPEG, never a
         # raw original (one 781 KB outlier slipped in this way).
