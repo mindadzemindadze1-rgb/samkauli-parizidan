@@ -23,7 +23,7 @@ function imgSrcs(p){
  const blob=p.imageBlob?(p.imageBlob.startsWith('http')?p.imageBlob:BLOB_BASE+p.imageBlob):'';
  const list=[];
  if(p.imageUrl)list.push(thumb(p.imageUrl),p.imageUrl);
- if(blob)list.push(thumb(blob),blob);
+ if(blob)list.push(blob,thumb(blob));
  return [...new Set(list)];
 }
 window.__imgErr=function(img){

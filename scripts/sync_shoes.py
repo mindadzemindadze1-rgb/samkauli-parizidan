@@ -60,7 +60,7 @@ def card(p, i):
     if p.get('imageUrl'): srcs += [thumb(p['imageUrl']), p['imageUrl']]
     if p.get('imageBlob'):
         b = p['imageBlob'] if p['imageBlob'].startswith('http') else BLOB_BASE + p['imageBlob']
-        srcs += [thumb(b), b]
+        srcs += [b, thumb(b)]
     srcs = list(dict.fromkeys(srcs))
     img = (f'<img src="{esc(srcs[0])}" data-srcs="{esc(chr(10).join(srcs[1:]))}" alt="{esc((p.get("brand") or "")+" "+(p.get("name") or ""))}" '
            f'loading="{"eager" if i<6 else "lazy"}" decoding="async" referrerpolicy="no-referrer" onerror="__imgErr(this)">') if srcs else '<div class="noimg">ფოტო არ არის</div>'
@@ -117,6 +117,11 @@ def main():
     write_if_changed(app_path, app, changed)
     # index.html: stats, chips, first48 data+grid, counts, app version
     idx_path = os.path.join(ROOT,'index.html'); idx = open(idx_path).read()
+    if 'window.__imgErr' not in idx.split('</head>')[0]:
+        early = ("<script>window.__imgErr=function(img){var r=(img.dataset.srcs||'').split('\\n').filter(Boolean);"
+                 "if(r.length){img.dataset.srcs=r.slice(1).join('\\n');img.src=r[0];}"
+                 "else{var d=document.createElement('div');d.className='noimg';d.textContent='ფოტო არ არის';img.replaceWith(d);}};</script>")
+        idx = idx.replace('</head>', early + '</head>', 1)
     idx = re.sub(r'<p id="stats" class="stats">[^<]*</p>',
                  f'<p id="stats" class="stats">{total} / {total} მოდელი · {with_img} ფოტოთი · ნომრები #1–#{max_no}</p>', idx)
     idx = re.sub(r'<p id="status">[^<]*</p>', f'<p id="status">{total} მოდელი</p>', idx)
