@@ -4,8 +4,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS={all:'ყველა',heels:'მაღალქუსლიანი',boots:'ჩექმა და ბოტილიონი',low:'დაბალი',sport:'სპორტული',open:'ღია',ballet:'ბალეტკა და მოკასინი',other:'სხვა'};
 const COLOURS=[['all','ყველა ფერი','#fff'],['black','შავი','#111'],['white','თეთრი','#fff'],['beige','ბეჟი / ნიუდი','#d9c3a5'],['brown','ყავისფერი','#7b4a2b'],['grey','ნაცრისფერი','#888'],['red','წითელი','#c00'],['pink','ვარდისფერი','#f2a7bb'],['orange','ნარინჯისფერი','#e67e22'],['yellow','ყვითელი','#f1c40f'],['green','მწვანე','#2e7d32'],['blue','ლურჯი','#2456a6'],['purple','იისფერი','#7d3c98'],['metallic','მეტალიკი','#c0c0c0'],['multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'],['unknown','ფერი არ წერია','#ddd']];
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=5017,PARTS=6,V='?v=fea56976';
-let all=window.__FIRST48||[],cat='all',colour='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
+const PAGE=48,STEP=96,TOTAL=5017,PARTS=6,V='?v=946cd954';
+let all=window.__FIRST48||[],cat='all',colour='all',brand='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
 const thumb=u=>'https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w=320&q=70&output=jpg';
@@ -23,13 +23,13 @@ window.__imgErr=function(img){
 };
 function filtered(){
  const q=$('q').value.trim().toLowerCase().replace(/^#/,'');
- const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
+ const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(brand==='all'||p.brand===brand)&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
  const s=$('sort').value,heel=p=>p.heelCm==null?999:p.heelCm;
  const by={'new':(a,b)=>b.modelNo-a.modelNo,'no':(a,b)=>a.modelNo-b.modelNo,
  'heel-asc':(a,b)=>heel(a)-heel(b)||a.modelNo-b.modelNo,'heel-desc':(a,b)=>(b.heelCm??-1)-(a.heelCm??-1),
  'colour':(a,b)=>COLOURS.findIndex(c=>c[0]===a.colorGroup)-COLOURS.findIndex(c=>c[0]===b.colorGroup)||a.modelNo-b.modelNo,
  'price-asc':(a,b)=>(a.priceEur??1e9)-(b.priceEur??1e9),'price-desc':(a,b)=>(b.priceEur??-1)-(a.priceEur??-1),
- 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0)}[s]||((a,b)=>b.modelNo-a.modelNo);
+ 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0),'brand':(a,b)=>(a.brand||'').localeCompare(b.brand||'')||b.modelNo-a.modelNo}[s]||((a,b)=>b.modelNo-a.modelNo);
  return list.sort(by);
 }
 function card(p,i){
@@ -45,17 +45,34 @@ function card(p,i){
 function render(){
  if(!all.length)return;
  const list=filtered();
- $('status').textContent=list.length+' მოდელი'+(loadedParts<PARTS?' · დანარჩენი იტვირთება…':'');
+ $('status').textContent=(brand==='all'?'':brand+' · ')+list.length+' მოდელი'+(loadedParts<PARTS?' · დანარჩენი იტვირთება…':'');
  $('grid').innerHTML=list.slice(0,shown).map(card).join('');
  $('more').hidden=shown>=list.length;
 }
 function chips(el,items,cur,set){
- el.innerHTML=items.map(([k,label,dot,count])=>`<button data-k="${k}" class="${k===cur?'active':''}">${dot?`<span class="dot" style="background:${dot}"></span>`:''}${label}${count!=null?' ('+count+')':''}</button>`).join('');
+ el.innerHTML=items.map(([k,label,dot,count])=>`<button data-k="${esc(k)}" class="${k===cur?'active':''}">${dot?`<span class="dot" style="background:${dot}"></span>`:''}${esc(label)}${count!=null?' ('+count+')':''}</button>`).join('');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{dirty=true;set(b.dataset.k);shown=PAGE;buildChips();render();window.scrollTo({top:0,behavior:'smooth'});});
+}
+function brandCounts(){
+ const C=window.__COUNTS;
+ if(C&&C.brands&&C.brands.length)return C.brands;
+ const m=new Map();for(const p of all)if(p.brand)m.set(p.brand,(m.get(p.brand)||0)+1);
+ return [...m].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+}
+function buildBrands(){
+ const brands=brandCounts(),sel=$('brand');
+ if(sel){
+  const alpha=[...brands].sort((a,b)=>a.name.localeCompare(b.name));
+  sel.innerHTML='<option value="all">ბრენდი: ყველა ('+TOTAL+')</option>'+alpha.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} (${b.count})</option>`).join('');
+  sel.value=brand;
+ }
+ const top=brands.slice(0,14);
+ chips($('brands'),[['all','ყველა ბრენდი',null,TOTAL],...top.map(b=>[b.name,b.name,null,b.count])],brand,v=>{brand=v;const s=$('brand');if(s)s.value=v;});
 }
 function buildChips(){
  const C=window.__COUNTS;chips($('cats'),Object.entries(CATS).map(([k,v])=>[k,v,null,k==='all'?TOTAL:(C?C.cat[k]||0:all.filter(p=>p.category===k).length)]),cat,v=>cat=v);
  chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?TOTAL:(C?C.col[k]||0:all.filter(p=>p.colorGroup===k).length)]),colour,v=>colour=v);
+ buildBrands();
 }
 function stats(){
  const done=loadedParts+failedParts>=PARTS;
@@ -89,6 +106,7 @@ if('requestIdleCallback' in window)requestIdleCallback(()=>load(),{timeout:2000}
 else setTimeout(load,800);
 $('q').oninput=()=>{dirty=true;shown=PAGE;render();};
 $('sort').onchange=()=>{dirty=true;shown=PAGE;render();};
+if($('brand'))$('brand').onchange=e=>{dirty=true;brand=e.target.value;shown=PAGE;buildBrands();render();window.scrollTo({top:0,behavior:'smooth'});};
 $('more').onclick=()=>{dirty=true;shown+=STEP;render();};
 $('retry').onclick=()=>location.reload();
 if('IntersectionObserver' in window){

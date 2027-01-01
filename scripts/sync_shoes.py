@@ -77,6 +77,8 @@ def main():
     total = len(rows); max_no = max(p['modelNo'] for p in rows)
     with_img = sum(1 for p in rows if p.get('imageUrl') or p.get('imageBlob'))
     cat_c, col_c = Counter(p['category'] for p in rows), Counter(p['colorGroup'] for p in rows)
+    brand_c = Counter(p.get('brand') for p in rows if p.get('brand'))
+    brands = [{'name':k,'count':v} for k,v in brand_c.most_common()]
     summary_in = {}
     sp = os.path.join(EXPORT,'summary.json')
     if os.path.exists(sp): summary_in = json.load(open(sp))
@@ -89,13 +91,13 @@ def main():
                'checkedStores': summary_in.get('checkedStores'), 'withImages': with_img,
                'imageless': total-with_img, 'categoryCounts': dict(cat_c),
                'colorCounts': dict(col_c),
-               'brands': [{'name':k,'count':v} for k,v in Counter(p.get('brand') for p in rows).most_common()],
+               'brands': brands,
                'parts': len(parts), 'note': 'Auto-synced from Muse shoe artifact every 30 min; only changed files are pushed.'}
     write_if_changed(os.path.join(ROOT,'shoes','catalog-summary.json'),
                      json.dumps(summary, ensure_ascii=False, indent=1), changed)
-    version = hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
     # app.js: TOTAL / PARTS / cache version / part loading bounds
     app_path = os.path.join(ROOT,'app.js'); app = open(app_path).read()
+    version = hashlib.sha256((json.dumps(rows, ensure_ascii=False, sort_keys=True)+app).encode()).hexdigest()[:8]
     app = re.sub(r"const PAGE=48,STEP=96,TOTAL=\d+(?:,PARTS=\d+)?,V='\?v=[^']*';",
                  f"const PAGE=48,STEP=96,TOTAL={total},PARTS={len(parts)},V='?v={version}';", app)
     app = app.replace('loadedParts<4','loadedParts<PARTS').replace('loadedParts+failedParts>=4','loadedParts+failedParts>=PARTS')
@@ -111,10 +113,29 @@ def main():
     idx = re.sub(r'<nav id="cats"[^>]*>.*?</nav>', f'<nav id="cats" class="chips" aria-label="კატეგორიები">{cats}</nav>', idx, flags=re.S)
     cols = ''.join(f'<button data-k="{k}" class="{"active" if k=="all" else ""}"><span class="dot" style="background:{d}"></span>{label} ({total if k=="all" else col_c.get(k,0)})</button>' for k,label,d in COLOURS)
     idx = re.sub(r'<nav id="colours"[^>]*>.*?</nav>', f'<nav id="colours" class="chips" aria-label="ფერები">{cols}</nav>', idx, flags=re.S)
+    # brand dropdown (A-Z, with counts) + top-brand chips; insert if missing
+    opts = f'<option value="all">ბრენდი: ყველა ({total})</option>' + ''.join(
+        f'<option value="{esc(b["name"])}">{esc(b["name"])} ({b["count"]})</option>'
+        for b in sorted(brands, key=lambda x: x['name'].lower()))
+    if 'id="brand"' in idx:
+        idx = re.sub(r'<select id="brand"[^>]*>.*?</select>', lambda m: f'<select id="brand" aria-label="ბრენდი">{opts}</select>', idx, flags=re.S)
+    else:
+        idx = idx.replace('<select id="sort"', f'<select id="brand" aria-label="ბრენდი">{opts}</select>\n<select id="sort"', 1)
+    if 'value="brand"' not in idx:
+        idx = idx.replace('<option value="discount">', '<option value="brand">ბრენდით: A–Z</option><option value="discount">', 1)
+    bchips = f'<button data-k="all" class="active">ყველა ბრენდი ({total})</button>' + ''.join(
+        f'<button data-k="{esc(b["name"])}">{esc(b["name"])} ({b["count"]})</button>' for b in brands[:14])
+    bnav = f'<div class="brandlabel">ბრენდი</div><nav id="brands" class="chips" aria-label="ბრენდები">{bchips}</nav>\n'
+    if 'id="brands"' in idx:
+        idx = re.sub(r'<div class="brandlabel">ბრენდი</div><nav id="brands"[^>]*>.*?</nav>\n?', lambda m: bnav, idx, flags=re.S)
+    else:
+        idx = idx.replace('<nav id="cats"', bnav + '<nav id="cats"', 1)
+    if '#brands{' not in idx:
+        idx = idx.replace('.chips button.active{', '#brands{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#brands button{flex:0 0 auto}.brandlabel{font-size:12px;font-weight:700;color:var(--dim);margin-top:10px}\n.chips button.active{', 1)
     grid = ''.join(card(p,i) for i,p in enumerate(rows[:48]))
     idx = re.sub(r'(<section id="grid" class="grid">).*?(</section>)', lambda m: m.group(1)+grid+m.group(2), idx, flags=re.S)
     first = json.dumps(rows[:48], ensure_ascii=False, separators=(',',':'))
-    counts = json.dumps({'cat':dict(cat_c),'col':dict(col_c)}, ensure_ascii=False, separators=(',',':'))
+    counts = json.dumps({'cat':dict(cat_c),'col':dict(col_c),'brands':brands}, ensure_ascii=False, separators=(',',':'))
     idx = re.sub(r'window\.__FIRST48=.*?;window\.__COUNTS=\{.*?\};',
                  lambda m: f'window.__FIRST48={first};window.__COUNTS={counts};', idx, flags=re.S)
     idx = re.sub(r'app\.js\?v=[^"]*', f'app.js?v={version}', idx)
