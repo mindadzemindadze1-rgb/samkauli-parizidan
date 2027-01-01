@@ -72,3 +72,12 @@ python3 cli.py crawl "<listing_url>" --pages 5 --items 100 --extract
 ```
 
 დამოკიდებულება: მხოლოდ Pillow (ფოტოს ფერისთვის); დანარჩენი სტანდარტული ბიბლიოთეკა.
+
+## ფოტოს fallback-ები (2027-01-01)
+
+გვერდი თუ ბლოკავს (Cloudflare 403), `get_product_photo` ცდის:
+Coach Scene7 (`style_colour_a0`, frp-დან), Shopify `.js`,
+image-sitemap (robots → product sitemap `<image:loc>`, SKU-ით).
+Clarks Scene7 placeholder-ია („IMAGE COMING SOON“, md5-ით იფილტრება).
+Bobbies/Clarks/Calvin Klein/Havaianas(ძველი PT)/Besson/Lacoste
+პირდაპირ ვერ იღება — ბრაუზერ-აგენტი სჭირდება, bypass არა.

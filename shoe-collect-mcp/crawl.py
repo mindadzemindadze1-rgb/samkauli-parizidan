@@ -188,22 +188,140 @@ def get_product_photo(url, analyse_colour=True):
     """Merged shoe-photo-mcp: best real photo (JSON-LD/meta/srcset/
     hydration), optionally with background-ignoring colour analysis."""
     res = fetch(url)
-    if res["state"] != "ok":
-        return {"url": url, "state": res["state"],
-                "http_status": res["status"],
-                "note": "blocked pages go to the browser agent; no bypass"}
-    html = decode(res["body"])
-    products = jsonld_products(html)
-    images = page_images(html, res["final_url"],
-                         products[0] if products else None, meta_tags(html))
-    out = {"url": url, "state": "ok" if images else "no_photo_found",
+    page_state, images = res["state"], []
+    if res["state"] == "ok":
+        html = decode(res["body"])
+        products = jsonld_products(html)
+        images = page_images(html, res["final_url"],
+                             products[0] if products else None, meta_tags(html))
+    if not images:
+        images = photo_fallbacks(url)
+    out = {"url": url,
+           "state": "ok" if images else page_state,
+           "page_state": page_state, "http_status": res["status"],
            "images": images, "image_url": images[0]["url"] if images else None}
+    if res.get("note"):
+        out["note"] = res["note"]
+    if not images and page_state != "ok":
+        out["note"] = (out.get("note", "") +
+                       " blocked page, no CDN/sitemap fallback; "
+                       "browser agent needed, no bypass").strip()
     if analyse_colour and images:
         img = fetch(images[0]["url"], accept="image/*", check_robots=False)
         if img["state"] == "ok" and img["body"]:
             out["colour"] = analyse_image_bytes(img["body"])
+        else:
+            out["colour_error"] = f"image fetch {img['state']} {img['status']}"
     return out
 
+
+
+# ------------------------------------------------- photo fallbacks (blocked)
+_sitemap_image_cache = {}
+
+PLACEHOLDER_MD5 = {"4cbc8962f25296e20d98cacda6fedafc"}  # Clarks coming-soon
+
+def _verify_image(u):
+    import hashlib
+    r = fetch(u, accept="image/*", check_robots=False, timeout=15)
+    return r["state"] == "ok" and len(r["body"]) > 2000 and \
+        r["content_type"].startswith("image") and \
+        hashlib.md5(r["body"]).hexdigest() not in PLACEHOLDER_MD5
+
+def _cdn_candidates(url):
+    """Deterministic public-CDN photo URLs derived from the product URL
+    itself (style/SKU codes the store puts in its own links). Verified by
+    fetching before use; no challenge bypass — these are the same CDN
+    files the product page embeds."""
+    p = urlparse(url); host = p.netloc.lower(); out = []
+    if "coach." in host:
+        m = re.search(r"/([A-Za-z0-9]{4,8})\.html", p.path)
+        q = dict(parse_qsl(p.query))
+        frp = (q.get("frp") or "").replace("+", " ").split()
+        style = (frp[0] if frp else (m.group(1) if m else "")).lower()
+        colour = frp[1].lower() if len(frp) > 1 else None
+        if style and colour:
+            out.append((f"https://coach.scene7.com/is/image/Coach/"
+                        f"{style}_{colour}_a0?$desktopProduct$", "coach-scene7"))
+    # Clarks scene7 Pangaea2Build returns an "IMAGE COMING SOON"
+    # placeholder for every SKU (verified 2027-01-01) — not a candidate.
+    return out
+
+def _shopify_photo(url):
+    p = urlparse(url)
+    if "/products/" not in p.path:
+        return []
+    js = f"{p.scheme}://{p.netloc}{p.path.rstrip('/')}.js"
+    r = fetch(js, accept="application/json")
+    if r["state"] != "ok":
+        return []
+    try:
+        import json as _json
+        data = _json.loads(decode(r["body"]))
+    except Exception:
+        return []
+    imgs = []
+    for im in data.get("images") or []:
+        src = im.get("src") if isinstance(im, dict) else im
+        if src:
+            imgs.append({"url": "https:" + src if src.startswith("//") else src,
+                         "source": "shopify-js"})
+    return imgs
+
+def _sitemap_images(url):
+    """Image-sitemap fallback: robots.txt Sitemap: lines -> product
+    sitemaps with <image:loc>, matched by SKU/slug tokens from the URL.
+    Works when the product page itself is bot-challenged but the store
+    publishes its catalogue sitemap (e.g. Havaianas SFCC)."""
+    p = urlparse(url); origin = f"{p.scheme}://{p.netloc}"
+    tokens = [t for t in re.split(r"[^A-Za-z0-9]+", p.path) if len(t) >= 6]
+    sku = [t for t in tokens if any(c.isdigit() for c in t)]
+    if origin not in _sitemap_image_cache:
+        maps, images = [], {}
+        robots = fetch(origin + "/robots.txt", check_robots=False)
+        if robots["state"] == "ok":
+            for line in decode(robots["body"]).splitlines():
+                if line.lower().startswith("sitemap:"):
+                    maps.append(line.split(":", 1)[1].strip())
+        maps.sort(key=lambda u: (0 if "/fr" in u.lower() or "fr-" in u.lower()
+                                 else 1 if "/en" in u.lower() else 2, u))
+        queue = list(dict.fromkeys(maps))[:6]
+        seen = set()
+        while queue and len(seen) < 10:
+            sm = queue.pop(0)
+            if sm in seen:
+                continue
+            seen.add(sm)
+            r = fetch(sm, accept="application/xml,text/xml,*/*")
+            if r["state"] != "ok":
+                continue
+            text = decode(r["body"])
+            if "<sitemapindex" in text:
+                subs = re.findall(r"<loc>\s*([^<\s]+product[^<\s]*)\s*</loc>", text)
+                queue.extend(subs[:3])
+                continue
+            for loc in re.findall(r"<image:loc>\s*([^<\s]+)\s*</image:loc>", text):
+                images[loc] = True
+        _sitemap_image_cache[origin] = list(images)
+    hits = []
+    for loc in _sitemap_image_cache[origin]:
+        if sku and any(t in loc for t in sku):
+            hits.append({"url": loc, "source": "image-sitemap"})
+    hits.sort(key=lambda h: (0 if "_A." in h["url"] or "_A_" in h["url"] else 1,
+                             h["url"]))
+    return hits[:8]
+
+def photo_fallbacks(url):
+    """Ordered fallbacks when the product page is blocked/empty."""
+    out = []
+    for u, source in _cdn_candidates(url):
+        if _verify_image(u):
+            out.append({"url": u, "source": source})
+    if not out:
+        out = _shopify_photo(url)
+    if not out:
+        out = _sitemap_images(url)
+    return out
 
 # --------------------------------------------------------------- monitor
 def parse_iso(s):

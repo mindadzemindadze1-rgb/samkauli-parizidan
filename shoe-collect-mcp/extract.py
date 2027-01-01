@@ -113,7 +113,7 @@ def fetch(url, timeout=25, accept="text/html,application/xhtml+xml,*/*;q=0.8",
             state = "error"
         out = {"status": e.code, "content_type": "", "body": body,
                "final_url": e.geturl() or url, "state": state}
-    except (URLError, TimeoutError, OSError) as e:
+    except Exception as e:  # URLError/timeout/IncompleteRead/etc
         out = {"status": 0, "content_type": "", "body": b"",
                "final_url": url, "state": "error",
                "note": f"{type(e).__name__}: {e}"}
@@ -266,6 +266,10 @@ def page_images(html, base, product=None, meta=None):
         if not u:
             return
         u = urljoin(base, unescape(str(u)).strip())
+        if "${" in u or "{{" in u:
+            return
+        if u.startswith("http://"):
+            u = "https://" + u[7:]
         if not u.startswith("http") or re.search(
                 r"(logo|icon|sprite|avatar|placeholder|blank\.|1x1)", u, re.I):
             return
