@@ -14,7 +14,7 @@ function genderOf(p){
  return 'women';
 }
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=49008,PARTS=50,V='?v=49e226fb';
+const PAGE=48,STEP=96,TOTAL=47505,PARTS=48,V='?v=32ebb20e';
 let all=window.__FIRST48||[],cat='all',colour='all',brand='all',gender='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
