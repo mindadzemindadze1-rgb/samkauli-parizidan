@@ -14,8 +14,14 @@ function genderOf(p){
  return 'women';
 }
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=47505,PARTS=48,V='?v=32ebb20e';
-let all=window.__FIRST48||[],cat='all',colour='all',brand='all',gender='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
+const PAGE=48,STEP=96,TOTAL=47505,PARTS=48,V='?v=b848d53f';
+let all=window.__FIRST48||[],cat='all',colour='all',brand='all',gender='all',mark='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
+/* Star marking lives in this browser only (localStorage); the shared,
+   permanent manual score is shoes/manual-overlay.json, written by Muse. */
+const marked=new Set(JSON.parse(localStorage.getItem('parisStyleMarked')||'[]'));
+const scoreOf=p=>p.totalScore??p.autoScore??-1;
+function saveMarked(){localStorage.setItem('parisStyleMarked',JSON.stringify([...marked]));}
+function paintStars(){document.querySelectorAll('.star').forEach(b=>{const on=marked.has(+b.dataset.no);b.classList.toggle('on',on);b.textContent=on?'★':'☆';});}
 /* Small resized copy first (fast on phone), then original, then the
    internal-site photo, then its resized copy. Any step may fail safely. */
 const thumb=u=>'https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w=320&q=70&output=jpg';
@@ -34,19 +40,22 @@ window.__imgErr=function(img){
 };
 function filtered(){
  const q=$('q').value.trim().toLowerCase().replace(/^#/,'');
- const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(brand==='all'||p.brand===brand)&&(gender==='all'||genderOf(p)===gender)&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
+ const list=all.filter(p=>(cat==='all'||p.category===cat)&&(colour==='all'||p.colorGroup===colour)&&(brand==='all'||p.brand===brand)&&(gender==='all'||genderOf(p)===gender)&&(mark==='all'||(mark==='marked'&&(marked.has(p.modelNo)||p.marked))||(mark==='top'&&(p.autoScore||0)>=40))&&(!q||String(p.modelNo)===q||((p.brand||'')+' '+(p.name||'')+' '+(p.store||'')+' '+(p.color||'')).toLowerCase().includes(q)));
  const s=$('sort').value,heel=p=>p.heelCm==null?999:p.heelCm;
  const by={'new':(a,b)=>b.modelNo-a.modelNo,'no':(a,b)=>a.modelNo-b.modelNo,
  'heel-asc':(a,b)=>heel(a)-heel(b)||a.modelNo-b.modelNo,'heel-desc':(a,b)=>(b.heelCm??-1)-(a.heelCm??-1),
  'colour':(a,b)=>COLOURS.findIndex(c=>c[0]===a.colorGroup)-COLOURS.findIndex(c=>c[0]===b.colorGroup)||a.modelNo-b.modelNo,
  'price-asc':(a,b)=>(a.priceEur??1e9)-(b.priceEur??1e9),'price-desc':(a,b)=>(b.priceEur??-1)-(a.priceEur??-1),
- 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0),'brand':(a,b)=>(a.brand||'').localeCompare(b.brand||'')||b.modelNo-a.modelNo,'gender':(a,b)=>GENDERS.findIndex(g=>g[0]===genderOf(a))-GENDERS.findIndex(g=>g[0]===genderOf(b))||b.modelNo-a.modelNo}[s]||((a,b)=>b.modelNo-a.modelNo);
+ 'discount':(a,b)=>(b.discountPct||0)-(a.discountPct||0),'score':(a,b)=>scoreOf(b)-scoreOf(a)||b.modelNo-a.modelNo,'brand':(a,b)=>(a.brand||'').localeCompare(b.brand||'')||b.modelNo-a.modelNo,'gender':(a,b)=>GENDERS.findIndex(g=>g[0]===genderOf(a))-GENDERS.findIndex(g=>g[0]===genderOf(b))||b.modelNo-a.modelNo}[s]||((a,b)=>b.modelNo-a.modelNo);
  return list.sort(by);
 }
 function card(p,i){
  const srcs=imgSrcs(p);
  const img=srcs.length?`<img src="${esc(srcs[0])}" data-srcs="${esc(srcs.slice(1).join('\n'))}" alt="${esc((p.brand||'')+' '+(p.name||''))}" loading="${i<6?'eager':'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="__imgErr(this)">`:'<div class="noimg">ფოტო არ არის</div>';
- return `<article class="card"><div class="ph"><span class="no">#${p.modelNo}</span>${p.discountPct?`<span class="disc">-${p.discountPct}%</span>`:''}${img}</div>
+ const badge=p.totalScore!=null?`<span class="score">★ ${p.totalScore}/100</span>`:p.autoScore!=null?`<span class="score">★ ${p.autoScore}/50</span>`:'';
+ const geo=p.rarity===0?'<span class="geo">საქართველოშია</span>':'';
+ const star=`<button class="star${marked.has(p.modelNo)?' on':''}" data-no="${p.modelNo}" aria-label="მონიშვნა" title="მონიშვნა">${marked.has(p.modelNo)?'★':'☆'}</button>`;
+ return `<article class="card"><div class="ph"><span class="no">#${p.modelNo}</span>${p.discountPct?`<span class="disc">-${p.discountPct}%</span>`:''}${badge}${geo}${star}${img}</div>
  <div class="pad"><div class="brand">${esc(p.brand)}</div><div class="name">${esc(p.name)}</div>
  <div class="meta">${esc(CATS[p.category]||p.category||'')} · ${esc(p.colorLabel||p.color||'')}${p.heelCm!=null?' · ქუსლი '+p.heelCm+' სმ':''}</div>
  ${p.sizes?`<div class="meta">ზომები: ${esc(p.sizes)}</div>`:''}
@@ -84,6 +93,7 @@ function buildChips(){
  const C=window.__COUNTS;chips($('cats'),Object.entries(CATS).map(([k,v])=>[k,v,null,k==='all'?TOTAL:(C?C.cat[k]||0:all.filter(p=>p.category===k).length)]),cat,v=>cat=v);
  chips($('colours'),COLOURS.map(([k,v,d])=>[k,v,d,k==='all'?TOTAL:(C?C.col[k]||0:all.filter(p=>p.colorGroup===k).length)]),colour,v=>colour=v);
  const gc=(C&&C.gender)||{};chips($('genders'),GENDERS.map(([k,v])=>[k,v,null,k==='all'?TOTAL:(gc[k]!=null?gc[k]:all.filter(p=>genderOf(p)===k).length)]),gender,v=>gender=v);
+ if($('marks'))chips($('marks'),[['all','ყველა'],['marked','★ მონიშნული'],['top','ტოპი 40+',null,all.filter(p=>(p.autoScore||0)>=40).length||null]],mark,v=>mark=v);
  buildBrands();
 }
 function stats(){
@@ -111,7 +121,14 @@ async function load(){
  }));
  stats();buildChips();if(dirty)render();
 }
-buildChips();
+buildChips();paintStars();
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('.star');if(!b)return;
+ const no=+b.dataset.no;
+ if(marked.has(no))marked.delete(no);else marked.add(no);
+ saveMarked();paintStars();
+ if(mark==='marked')render();
+});
 /* First 48 are already painted from inline HTML; fetch the rest only
    after first paint / idle so it never blocks the first screen. */
 if('requestIdleCallback' in window)requestIdleCallback(()=>load(),{timeout:2000});

@@ -15,7 +15,9 @@ EXPORT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/workspace/g
 BLOB_BASE = 'https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/'
 CATS = [('all','ყველა'),('heels','მაღალქუსლიანი'),('boots','ჩექმა და ბოტილიონი'),('low','დაბალი'),('sport','სპორტული'),('open','ღია'),('ballet','ბალეტკა და მოკასინი'),('other','სხვა')]
 COLOURS = [('all','ყველა ფერი','#fff'),('black','შავი','#111'),('white','თეთრი','#fff'),('beige','ბეჟი / ნიუდი','#d9c3a5'),('brown','ყავისფერი','#7b4a2b'),('grey','ნაცრისფერი','#888'),('red','წითელი','#c00'),('pink','ვარდისფერი','#f2a7bb'),('orange','ნარინჯისფერი','#e67e22'),('yellow','ყვითელი','#f1c40f'),('green','მწვანე','#2e7d32'),('blue','ლურჯი','#2456a6'),('purple','იისფერი','#7d3c98'),('metallic','მეტალიკი','#c0c0c0'),('multicolor','მრავალფერიანი','linear-gradient(90deg,red,orange,yellow,green,blue)'),('unknown','ფერი არ წერია','#ddd')]
-FIELDS = ['modelNo','brand','name','category','color','colorGroup','colorLabel','sizes','priceEur','oldPriceEur','discountPct','heelCm','store','url','imageUrl','imageBlob','gender']
+FIELDS = ['modelNo','brand','name','category','color','colorGroup','colorLabel','sizes','priceEur','oldPriceEur','discountPct','heelCm','store','url','imageUrl','imageBlob','gender','autoScore','totalScore','manualScore','rarity','marked','postedAt']
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+from shoe_score import load_overlay, apply_scores
 
 GENDERS = [('all','ყველა'),('women','ქალი'),('men','კაცი'),('girl','გოგო'),('boy','ბიჭი')]
 def classify_gender(p):
@@ -69,7 +71,15 @@ def card(p, i):
     sizes = f'<div class="meta">ზომები: {esc(p["sizes"])}</div>' if p.get('sizes') else ''
     old = f'<span class="old">{p["oldPriceEur"]} €</span>' if p.get('oldPriceEur') else ''
     disc = f'<span class="disc">-{p["discountPct"]}%</span>' if p.get('discountPct') else ''
-    return (f'<article class="card"><div class="ph"><span class="no">#{p["modelNo"]}</span>{disc}{img}</div>'
+    if p.get('totalScore') is not None:
+        score = f'<span class="score">★ {p["totalScore"]}/100</span>'
+    elif p.get('autoScore') is not None:
+        score = f'<span class="score">★ {p["autoScore"]}/50</span>'
+    else:
+        score = ''
+    geo = '<span class="geo">საქართველოშია</span>' if p.get('rarity') == 0 else ''
+    star = f'<button class="star" data-no="{p["modelNo"]}" aria-label="მონიშვნა" title="მონიშვნა">☆</button>'
+    return (f'<article class="card"><div class="ph"><span class="no">#{p["modelNo"]}</span>{disc}{score}{geo}{star}{img}</div>'
             f'<div class="pad"><div class="brand">{esc(p.get("brand"))}</div><div class="name">{esc(p.get("name"))}</div>'
             f'<div class="meta">{esc(cat)} · {esc(p.get("colorLabel") or p.get("color") or "")}{heel}</div>{sizes}'
             f'<div class="price">{p.get("priceEur","")} €{old}</div>'
@@ -84,6 +94,15 @@ def main():
                 products[p['modelNo']] = norm(p, by_url, by_no)
     rows = sorted(products.values(), key=lambda p: -p['modelNo'])
     if len(rows) < 1000: raise SystemExit(f'refusing: only {len(rows)} products exported')
+    # Paris Style score (stage 1 auto 0-50 + manual overlay 0-50).
+    # Overlay is read-only here: sync never writes shoes/manual-overlay.json.
+    overlay = load_overlay(os.path.join(ROOT, 'shoes', 'manual-overlay.json'))
+    for p in rows:
+        for k in ('autoScore','totalScore','manualScore','rarity','marked','postedAt'):
+            p.pop(k, None)
+        apply_scores(p, overlay)
+    scored = sum(1 for p in rows if p.get('autoScore') is not None)
+    top = sum(1 for p in rows if (p.get('autoScore') or 0) >= 40)
     total = len(rows); max_no = max(p['modelNo'] for p in rows)
     with_img = sum(1 for p in rows if p.get('imageUrl') or p.get('imageBlob'))
     cat_c, col_c = Counter(p['category'] for p in rows), Counter(p['colorGroup'] for p in rows)
@@ -100,7 +119,8 @@ def main():
                          json.dumps(part, ensure_ascii=False, separators=(',',':')), changed)
     summary = {'totalProducts': total, 'maxModelNo': max_no, 'totalStores': 149,
                'checkedStores': summary_in.get('checkedStores'), 'withImages': with_img,
-               'imageless': total-with_img, 'categoryCounts': dict(cat_c),
+               'imageless': total-with_img, 'scored': scored, 'topScored': top,
+               'categoryCounts': dict(cat_c),
                'colorCounts': dict(col_c), 'genderCounts': dict(gender_c),
                'brands': brands,
                'parts': len(parts), 'note': 'Auto-synced from Muse shoe artifact every 30 min; only changed files are pushed.'}
@@ -157,6 +177,23 @@ def main():
         idx = idx.replace('<nav id="cats"', bnav + '<nav id="cats"', 1)
     if '#brands{' not in idx:
         idx = idx.replace('.chips button.active{', '#brands{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#brands button{flex:0 0 auto}.brandlabel{font-size:12px;font-weight:700;color:var(--dim);margin-top:10px}\n.chips button.active{', 1)
+    # score sort option + marking filter chips + score/star styles
+    if 'value="score"' not in idx:
+        idx = idx.replace('<option value="discount">', '<option value="score">ქულით: საუკეთესო პირველი</option><option value="discount">', 1)
+    mnav = (f'<div class="brandlabel">შერჩევა</div><nav id="marks" class="chips" aria-label="შერჩევა">'
+            f'<button data-k="all" class="active">ყველა</button>'
+            f'<button data-k="marked">★ მონიშნული</button>'
+            f'<button data-k="top">ტოპი 40+ ({top})</button></nav>\n')
+    if 'id="marks"' in idx:
+        idx = re.sub(r'<div class="brandlabel">შერჩევა</div><nav id="marks"[^>]*>.*?</nav>\n?', lambda m: mnav, idx, flags=re.S)
+    else:
+        idx = idx.replace('<div class="brandlabel">სქესი</div>', mnav + '<div class="brandlabel">სქესი</div>', 1)
+    if '.score{' not in idx:
+        idx = idx.replace('.chips button.active{',
+            '.score{position:absolute;left:4px;bottom:4px;z-index:2;border-radius:99px;background:#b8860bd9;color:#fff;padding:1px 7px;font-size:11px;font-weight:800}'
+            '.geo{position:absolute;left:4px;bottom:26px;z-index:2;border-radius:99px;background:#c0392bd9;color:#fff;padding:1px 7px;font-size:11px;font-weight:800}'
+            '.star{position:absolute;right:4px;bottom:4px;z-index:2;width:30px;height:30px;border:0;border-radius:99px;background:#00000080;color:#fff;font-size:17px;line-height:1;cursor:pointer}'
+            '.star.on{background:#b8860b;color:#fff}\n.chips button.active{', 1)
     grid = ''.join(card(p,i) for i,p in enumerate(rows[:48]))
     idx = re.sub(r'(<section id="grid" class="grid">).*?(</section>)', lambda m: m.group(1)+grid+m.group(2), idx, flags=re.S)
     first = json.dumps(rows[:48], ensure_ascii=False, separators=(',',':'))
