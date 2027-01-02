@@ -14,7 +14,7 @@ function genderOf(p){
  return 'women';
 }
 const BLOB_BASE='https://muse.ai/s/p-exsac-melebis-shida-saiti-parizidan-ul7bhxkxsaxpvm/5ewp7q2J_W5dVuRDJMA1d3hGVUKOcywCmQzPnQ0I7QE/blobs/';
-const PAGE=48,STEP=96,TOTAL=54958,PARTS=55,V='?v=d018ac70';
+const PAGE=48,STEP=96,TOTAL=56642,PARTS=57,V='?v=1252b4d9';
 let all=window.__FIRST48||[],cat='all',colour='all',brand='all',gender='all',mark='all',shown=PAGE,loadedParts=0,failedParts=0,dirty=false;
 /* Star marking lives in this browser only (localStorage); the shared,
    permanent manual score is shoes/manual-overlay.json, written by Muse. */
