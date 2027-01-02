@@ -1,52 +1,52 @@
 {
- "totalProducts": 51151,
- "maxModelNo": 57790,
+ "totalProducts": 52224,
+ "maxModelNo": 57793,
  "totalStores": 149,
  "checkedStores": 149,
- "withImages": 46978,
- "imageless": 4173,
- "scored": 18573,
- "topScored": 950,
+ "withImages": 47972,
+ "imageless": 4252,
+ "scored": 19353,
+ "topScored": 1069,
  "categoryCounts": {
-  "sport": 25977,
-  "ballet": 5551,
-  "boots": 6364,
-  "low": 1991,
-  "open": 5763,
-  "other": 254,
-  "heels": 5251
+  "sport": 26250,
+  "ballet": 5645,
+  "open": 6029,
+  "boots": 6649,
+  "low": 2023,
+  "heels": 5408,
+  "other": 220
  },
  "colorCounts": {
-  "unknown": 8428,
-  "black": 12689,
-  "blue": 2499,
-  "grey": 1989,
-  "pink": 997,
-  "brown": 6523,
-  "red": 2363,
-  "multicolor": 5162,
-  "metallic": 2310,
-  "beige": 4301,
-  "white": 1935,
-  "orange": 367,
-  "purple": 275,
-  "yellow": 462,
-  "green": 851
+  "unknown": 8471,
+  "orange": 392,
+  "brown": 6623,
+  "red": 2444,
+  "beige": 4383,
+  "white": 1965,
+  "blue": 2563,
+  "black": 13089,
+  "grey": 2021,
+  "metallic": 2382,
+  "multicolor": 5201,
+  "purple": 295,
+  "green": 886,
+  "pink": 1026,
+  "yellow": 483
  },
  "genderCounts": {
-  "women": 32116,
-  "girl": 2618,
-  "men": 15519,
-  "boy": 898
+  "girl": 2720,
+  "women": 32973,
+  "boy": 907,
+  "men": 15624
  },
  "brands": [
   {
    "name": "Nike",
-   "count": 3499
+   "count": 3552
   },
   {
    "name": "adidas",
-   "count": 2378
+   "count": 2418
   },
   {
    "name": "Jonak",
@@ -57,16 +57,20 @@
    "count": 1544
   },
   {
-   "name": "Birkenstock",
-   "count": 1524
+   "name": "New Balance",
+   "count": 1527
   },
   {
-   "name": "New Balance",
-   "count": 1511
+   "name": "Birkenstock",
+   "count": 1522
   },
   {
    "name": "Golden Goose",
    "count": 1324
+  },
+  {
+   "name": "Adidas",
+   "count": 1301
   },
   {
    "name": "Louis Vuitton",
@@ -74,11 +78,7 @@
   },
   {
    "name": "Adidas Originals",
-   "count": 1214
-  },
-  {
-   "name": "Adidas",
-   "count": 1202
+   "count": 1218
   },
   {
    "name": "San Marina",
@@ -89,12 +89,16 @@
    "count": 1045
   },
   {
+   "name": "GARRICE LAB",
+   "count": 970
+  },
+  {
    "name": "J.M. Weston",
    "count": 891
   },
   {
    "name": "Vans",
-   "count": 868
+   "count": 887
   },
   {
    "name": "Calvin Klein",
@@ -102,15 +106,11 @@
   },
   {
    "name": "Jordan",
-   "count": 782
+   "count": 790
   },
   {
    "name": "Axel Arigato",
    "count": 721
-  },
-  {
-   "name": "GARRICE LAB",
-   "count": 686
   },
   {
    "name": "Autry",
@@ -154,11 +154,11 @@
   },
   {
    "name": "Puma",
-   "count": 447
+   "count": 450
   },
   {
    "name": "Converse",
-   "count": 437
+   "count": 441
   },
   {
    "name": "Geox",
@@ -209,16 +209,16 @@
    "count": 330
   },
   {
+   "name": "Salomon",
+   "count": 321
+  },
+  {
    "name": "Saint Laurent",
    "count": 321
   },
   {
-   "name": "Salomon",
-   "count": 316
-  },
-  {
    "name": "Saucony",
-   "count": 312
+   "count": 313
   },
   {
    "name": "Roger Vivier",
@@ -238,7 +238,11 @@
   },
   {
    "name": "UGG",
-   "count": 271
+   "count": 275
+  },
+  {
+   "name": "ASICS",
+   "count": 266
   },
   {
    "name": "Maison Margiela",
@@ -249,20 +253,16 @@
    "count": 266
   },
   {
-   "name": "ASICS",
-   "count": 261
-  },
-  {
    "name": "Mellow Yellow",
    "count": 255
   },
   {
-   "name": "Brunello Cucinelli",
+   "name": "adidas Originals",
    "count": 253
   },
   {
-   "name": "adidas Originals",
-   "count": 252
+   "name": "Brunello Cucinelli",
+   "count": 253
   },
   {
    "name": "Fendi",
@@ -281,6 +281,10 @@
    "count": 223
   },
   {
+   "name": "CHIE MIHARA",
+   "count": 222
+  },
+  {
    "name": "Texto",
    "count": 220
   },
@@ -293,12 +297,20 @@
    "count": 217
   },
   {
+   "name": "MIISTA",
+   "count": 211
+  },
+  {
    "name": "Loewe",
    "count": 198
   },
   {
    "name": "Reebok",
-   "count": 195
+   "count": 196
+  },
+  {
+   "name": "PREMIATA",
+   "count": 191
   },
   {
    "name": "ASICS SportStyle",
@@ -307,10 +319,6 @@
   {
    "name": "Carel",
    "count": 189
-  },
-  {
-   "name": "CHIE MIHARA",
-   "count": 182
   },
   {
    "name": "Givenchy",
@@ -327,10 +335,6 @@
   {
    "name": "Adidas Sportswear",
    "count": 176
-  },
-  {
-   "name": "MIISTA",
-   "count": 173
   },
   {
    "name": "Hoka",
@@ -354,7 +358,15 @@
   },
   {
    "name": "PUMA",
-   "count": 157
+   "count": 158
+  },
+  {
+   "name": "OFFICINE CREATIVE",
+   "count": 149
+  },
+  {
+   "name": "ELENA IACHI",
+   "count": 142
   },
   {
    "name": "Gucci",
@@ -365,8 +377,8 @@
    "count": 140
   },
   {
-   "name": "PREMIATA",
-   "count": 140
+   "name": "HALMANERA",
+   "count": 139
   },
   {
    "name": "DKNY",
@@ -374,15 +386,15 @@
   },
   {
    "name": "Ugg",
-   "count": 131
-  },
-  {
-   "name": "MM6 Maison Margiela",
-   "count": 129
+   "count": 132
   },
   {
    "name": "Jacquemus",
    "count": 129
+  },
+  {
+   "name": "MM6 Maison Margiela",
+   "count": 126
   },
   {
    "name": "Tod's",
@@ -390,15 +402,7 @@
   },
   {
    "name": "NEW BALANCE",
-   "count": 118
-  },
-  {
-   "name": "ELENA IACHI",
-   "count": 116
-  },
-  {
-   "name": "HALMANERA",
-   "count": 116
+   "count": 117
   },
   {
    "name": "Ganni",
@@ -407,10 +411,6 @@
   {
    "name": "Air Jordan",
    "count": 113
-  },
-  {
-   "name": "OFFICINE CREATIVE",
-   "count": 112
   },
   {
    "name": "Polo Sport",
@@ -429,16 +429,24 @@
    "count": 96
   },
   {
+   "name": "VIC MATIE",
+   "count": 95
+  },
+  {
    "name": "Mizuno",
-   "count": 90
+   "count": 91
   },
   {
    "name": "Chatelles",
    "count": 90
   },
   {
-   "name": "Garrice",
+   "name": "POEVE",
    "count": 89
+  },
+  {
+   "name": "Garrice",
+   "count": 88
   },
   {
    "name": "Stella Luna",
@@ -446,6 +454,10 @@
   },
   {
    "name": "Clarks Originals",
+   "count": 85
+  },
+  {
+   "name": "MARA BINI",
    "count": 83
   },
   {
@@ -453,12 +465,16 @@
    "count": 83
   },
   {
-   "name": "POEVE",
+   "name": "BOSABO",
    "count": 80
   },
   {
    "name": "Adidas Performance",
    "count": 79
+  },
+  {
+   "name": "A.S.98",
+   "count": 78
   },
   {
    "name": "Keen",
@@ -477,7 +493,15 @@
    "count": 72
   },
   {
+   "name": "E8 BY MIISTA",
+   "count": 70
+  },
+  {
    "name": "HOKA",
+   "count": 69
+  },
+  {
+   "name": "ROTTA",
    "count": 68
   },
   {
@@ -485,19 +509,7 @@
    "count": 67
   },
   {
-   "name": "MARA BINI",
-   "count": 66
-  },
-  {
-   "name": "A.S.98",
-   "count": 63
-  },
-  {
-   "name": "VIC MATIE",
-   "count": 63
-  },
-  {
-   "name": "Garrice Lab",
+   "name": "3juin",
    "count": 63
   },
   {
@@ -509,24 +521,20 @@
    "count": 61
   },
   {
+   "name": "SHOTO",
+   "count": 60
+  },
+  {
    "name": "Valentino",
    "count": 60
   },
   {
-   "name": "BOSABO",
-   "count": 57
+   "name": "LOFINA",
+   "count": 59
   },
   {
    "name": "Amina Muaddi",
    "count": 56
-  },
-  {
-   "name": "ROTTA",
-   "count": 54
-  },
-  {
-   "name": "SHOTO",
-   "count": 53
   },
   {
    "name": "Sandro",
@@ -545,32 +553,44 @@
    "count": 50
   },
   {
+   "name": "ALBERTO FASCIANI",
+   "count": 49
+  },
+  {
+   "name": "TO&CO",
+   "count": 48
+  },
+  {
    "name": "Jordan Brand",
    "count": 47
   },
   {
-   "name": "ALBERTO FASCIANI",
-   "count": 42
+   "name": "DEL CARLO",
+   "count": 44
+  },
+  {
+   "name": "MALLONI",
+   "count": 44
+  },
+  {
+   "name": "BIRKENSTOCK",
+   "count": 44
+  },
+  {
+   "name": "MOMA",
+   "count": 43
   },
   {
    "name": "Dr. Martens",
    "count": 42
   },
   {
-   "name": "LOFINA",
-   "count": 41
-  },
-  {
-   "name": "TO&CO",
-   "count": 41
-  },
-  {
-   "name": "E8 BY MIISTA",
-   "count": 41
-  },
-  {
    "name": "SALOMON",
    "count": 41
+  },
+  {
+   "name": "AGL",
+   "count": 40
   },
   {
    "name": "Maje",
@@ -581,6 +601,10 @@
    "count": 40
   },
   {
+   "name": "OA NON FASHION",
+   "count": 39
+  },
+  {
    "name": "ANTHOLOGY PARIS",
    "count": 39
   },
@@ -589,16 +613,16 @@
    "count": 38
   },
   {
-   "name": "MALLONI",
-   "count": 37
-  },
-  {
-   "name": "3juin",
+   "name": "LEMARGO",
    "count": 37
   },
   {
    "name": "The North Face",
    "count": 37
+  },
+  {
+   "name": "AUDLEY",
+   "count": 36
   },
   {
    "name": "BOCAGE",
@@ -613,7 +637,7 @@
    "count": 34
   },
   {
-   "name": "AGL",
+   "name": "FIORENTINI+BAKER",
    "count": 33
   },
   {
@@ -621,39 +645,23 @@
    "count": 33
   },
   {
-   "name": "AUDLEY",
-   "count": 32
-  },
-  {
    "name": "ADIDAS ORIGINALS",
-   "count": 32
-  },
-  {
-   "name": "DEL CARLO",
    "count": 31
-  },
-  {
-   "name": "MOMA",
-   "count": 30
-  },
-  {
-   "name": "FIORENTINI+BAKER",
-   "count": 30
-  },
-  {
-   "name": "LEMARGO",
-   "count": 29
   },
   {
    "name": "Clarks",
    "count": 29
   },
   {
+   "name": "HOTTO",
+   "count": 28
+  },
+  {
    "name": "Odaje",
    "count": 28
   },
   {
-   "name": "BIRKENSTOCK",
+   "name": "ERNESTO DOLANI",
    "count": 27
   },
   {
@@ -663,6 +671,10 @@
   {
    "name": "JOIA by A",
    "count": 27
+  },
+  {
+   "name": "STRATEGIA",
+   "count": 26
   },
   {
    "name": "Papillio",
@@ -677,7 +689,7 @@
    "count": 26
   },
   {
-   "name": "HOTTO",
+   "name": "FAUZIAN JEUNESSE",
    "count": 25
   },
   {
@@ -693,6 +705,10 @@
    "count": 25
   },
   {
+   "name": "TABI FOOTWEAR",
+   "count": 24
+  },
+  {
    "name": "MM6 MAISON MARTIN MARGIELA",
    "count": 24
   },
@@ -705,6 +721,10 @@
    "count": 24
   },
   {
+   "name": "THEA MIKA",
+   "count": 23
+  },
+  {
    "name": "GALERIES LAFAYETTE",
    "count": 23
   },
@@ -713,11 +733,7 @@
    "count": 23
   },
   {
-   "name": "THEA MIKA",
-   "count": 22
-  },
-  {
-   "name": "ERNESTO DOLANI",
+   "name": "GREYMER",
    "count": 22
   },
   {
@@ -725,11 +741,15 @@
    "count": 22
   },
   {
-   "name": "FAUZIAN JEUNESSE",
+   "name": "LA BOTTEGA DI LISA",
    "count": 21
   },
   {
-   "name": "TABI FOOTWEAR",
+   "name": "ANTONIO BARBATO",
+   "count": 21
+  },
+  {
+   "name": "ABOUT ARIANNE",
    "count": 21
   },
   {
@@ -741,32 +761,28 @@
    "count": 21
   },
   {
-   "name": "Alohas",
+   "name": "Nike SB",
    "count": 21
   },
   {
-   "name": "Nike SB",
-   "count": 21
+   "name": "APICE",
+   "count": 20
   },
   {
    "name": "Aigle",
    "count": 20
   },
   {
-   "name": "STRATEGIA",
-   "count": 19
-  },
-  {
-   "name": "APICE",
-   "count": 19
-  },
-  {
-   "name": "ANTONIO BARBATO",
-   "count": 19
-  },
-  {
    "name": "Under Armour",
-   "count": 19
+   "count": 20
+  },
+  {
+   "name": "Garrice Lab",
+   "count": 20
+  },
+  {
+   "name": "Alohas",
+   "count": 20
   },
   {
    "name": "STEPHAN PARIS by A",
@@ -777,16 +793,24 @@
    "count": 18
   },
   {
+   "name": "BRADOR",
+   "count": 18
+  },
+  {
+   "name": "MM6 MAISON MARGIELA",
+   "count": 18
+  },
+  {
    "name": "Diesel Kids",
+   "count": 18
+  },
+  {
+   "name": "ALOHAS",
    "count": 18
   },
   {
    "name": "ODAJE",
    "count": 18
-  },
-  {
-   "name": "ABOUT ARIANNE",
-   "count": 17
   },
   {
    "name": "SOLAIA by A",
@@ -807,14 +831,6 @@
   {
    "name": "Hoka One One",
    "count": 16
-  },
-  {
-   "name": "LA BOTTEGA DI LISA",
-   "count": 15
-  },
-  {
-   "name": "OA NON FASHION",
-   "count": 15
   },
   {
    "name": "Skechers",
@@ -841,11 +857,11 @@
    "count": 15
   },
   {
-   "name": "GREYMER",
+   "name": "SORT AARHUS",
    "count": 14
   },
   {
-   "name": "ALOHAS",
+   "name": "KING TARTUFOLI",
    "count": 14
   },
   {
@@ -861,11 +877,7 @@
    "count": 14
   },
   {
-   "name": "BRADOR",
-   "count": 13
-  },
-  {
-   "name": "Premiata",
+   "name": "PHILIPPE MODEL",
    "count": 13
   },
   {
@@ -893,7 +905,23 @@
    "count": 13
   },
   {
+   "name": "PANTANETTI",
+   "count": 12
+  },
+  {
+   "name": "KOTRIS",
+   "count": 12
+  },
+  {
    "name": "Billieblush",
+   "count": 12
+  },
+  {
+   "name": "L'Autre Chose",
+   "count": 12
+  },
+  {
+   "name": "PELLICO",
    "count": 12
   },
   {
@@ -913,15 +941,15 @@
    "count": 12
   },
   {
+   "name": "BLUNDSTONE",
+   "count": 11
+  },
+  {
+   "name": "JO GHOST",
+   "count": 11
+  },
+  {
    "name": "Faguo",
-   "count": 11
-  },
-  {
-   "name": "MM6 MAISON MARGIELA",
-   "count": 11
-  },
-  {
-   "name": "Chie Mihara",
    "count": 11
   },
   {
@@ -953,11 +981,15 @@
    "count": 10
   },
   {
-   "name": "L'Autre Chose",
+   "name": "AVRIL GAU",
    "count": 10
   },
   {
-   "name": "Oa Non Fashion",
+   "name": "AQUAZZURA",
+   "count": 10
+  },
+  {
+   "name": "LES PETITS JOUEURS",
    "count": 10
   },
   {
@@ -993,7 +1025,7 @@
    "count": 10
   },
   {
-   "name": "BLUNDSTONE",
+   "name": "BUFFALO LONDON",
    "count": 9
   },
   {
@@ -1001,19 +1033,7 @@
    "count": 9
   },
   {
-   "name": "PANTANETTI",
-   "count": 9
-  },
-  {
-   "name": "AQUAZZURA",
-   "count": 9
-  },
-  {
    "name": "REIKE NEN",
-   "count": 9
-  },
-  {
-   "name": "PELLICO",
    "count": 9
   },
   {
@@ -1041,7 +1061,7 @@
    "count": 9
   },
   {
-   "name": "SORT AARHUS",
+   "name": "ROCCO P",
    "count": 8
   },
   {
@@ -1049,7 +1069,15 @@
    "count": 8
   },
   {
-   "name": "LES PETITS JOUEURS",
+   "name": "CLERGERIE",
+   "count": 8
+  },
+  {
+   "name": "NAGUISA",
+   "count": 8
+  },
+  {
+   "name": "KALDA",
    "count": 8
   },
   {
@@ -1069,10 +1097,6 @@
    "count": 8
   },
   {
-   "name": "JO GHOST",
-   "count": 7
-  },
-  {
    "name": "Kost Paris",
    "count": 7
   },
@@ -1082,14 +1106,6 @@
   },
   {
    "name": "Camperlab",
-   "count": 7
-  },
-  {
-   "name": "AVRIL GAU",
-   "count": 7
-  },
-  {
-   "name": "PHILIPPE MODEL",
    "count": 7
   },
   {
@@ -1145,11 +1161,11 @@
    "count": 6
   },
   {
-   "name": "CLERGERIE",
+   "name": "SDM",
    "count": 6
   },
   {
-   "name": "KALDA",
+   "name": "SIMON MILLER",
    "count": 6
   },
   {
@@ -1161,7 +1177,7 @@
    "count": 6
   },
   {
-   "name": "KING TARTUFOLI",
+   "name": "LUCIANO PADOVAN",
    "count": 6
   },
   {
@@ -1177,23 +1193,11 @@
    "count": 6
   },
   {
-   "name": "KOTRIS",
-   "count": 6
-  },
-  {
-   "name": "Malloni",
-   "count": 6
-  },
-  {
    "name": "Aster",
    "count": 6
   },
   {
    "name": "BOWEN",
-   "count": 6
-  },
-  {
-   "name": "Elena Iachi",
    "count": 6
   },
   {
@@ -1229,15 +1233,11 @@
    "count": 5
   },
   {
-   "name": "NAGUISA",
+   "name": "SARTORE",
    "count": 5
   },
   {
-   "name": "SIMON MILLER",
-   "count": 5
-  },
-  {
-   "name": "LUCIANO PADOVAN",
+   "name": "BEYOND",
    "count": 5
   },
   {
@@ -1253,19 +1253,11 @@
    "count": 5
   },
   {
-   "name": "Vic Matie",
-   "count": 5
-  },
-  {
    "name": "LELLA BALDI",
    "count": 5
   },
   {
    "name": "CROCS",
-   "count": 5
-  },
-  {
-   "name": "BUFFALO LONDON",
    "count": 5
   },
   {
@@ -1289,7 +1281,7 @@
    "count": 5
   },
   {
-   "name": "Philippe Model",
+   "name": "GIA BORGHINI",
    "count": 5
   },
   {
@@ -1333,11 +1325,11 @@
    "count": 5
   },
   {
-   "name": "Munich",
+   "name": "NEBULONI",
    "count": 4
   },
   {
-   "name": "ROCCO P",
+   "name": "Munich",
    "count": 4
   },
   {
@@ -1361,19 +1353,15 @@
    "count": 4
   },
   {
-   "name": "SARTORE",
-   "count": 4
-  },
-  {
-   "name": "SDM",
-   "count": 4
-  },
-  {
    "name": "ANONYMOUS COPENHAGEN",
    "count": 4
   },
   {
-   "name": "Lofina",
+   "name": "GIULIA TADDEUCCI",
+   "count": 4
+  },
+  {
+   "name": "SERGIO ROSSI",
    "count": 4
   },
   {
@@ -1382,10 +1370,6 @@
   },
   {
    "name": "HUGO KIDS",
-   "count": 4
-  },
-  {
-   "name": "Bosabo",
    "count": 4
   },
   {
@@ -1401,10 +1385,6 @@
    "count": 4
   },
   {
-   "name": "Officine Creative",
-   "count": 4
-  },
-  {
    "name": "adidas Consortium",
    "count": 4
   },
@@ -1413,11 +1393,11 @@
    "count": 4
   },
   {
-   "name": "Mara Bini",
+   "name": "ZORZETTO",
    "count": 4
   },
   {
-   "name": "Moma",
+   "name": "Malloni",
    "count": 4
   },
   {
@@ -1465,6 +1445,10 @@
    "count": 4
   },
   {
+   "name": "Chie Mihara",
+   "count": 4
+  },
+  {
    "name": "Tara Jarmon",
    "count": 3
   },
@@ -1477,23 +1461,7 @@
    "count": 3
   },
   {
-   "name": "GIULIA TADDEUCCI",
-   "count": 3
-  },
-  {
-   "name": "BEYOND",
-   "count": 3
-  },
-  {
-   "name": "SERGIO ROSSI",
-   "count": 3
-  },
-  {
    "name": "DEIMILLE",
-   "count": 3
-  },
-  {
-   "name": "E8 by Miista",
    "count": 3
   },
   {
@@ -1513,19 +1481,11 @@
    "count": 3
   },
   {
-   "name": "Sergio Rossi",
-   "count": 3
-  },
-  {
    "name": "SOLDINI",
    "count": 3
   },
   {
    "name": "POM D'API",
-   "count": 3
-  },
-  {
-   "name": "Miista",
    "count": 3
   },
   {
@@ -1538,6 +1498,10 @@
   },
   {
    "name": "Zellerfeld",
+   "count": 3
+  },
+  {
+   "name": "JUSTINE CLENQUET",
    "count": 3
   },
   {
@@ -1577,7 +1541,7 @@
    "count": 3
   },
   {
-   "name": "Lemargo",
+   "name": "FRENCH THEO",
    "count": 3
   },
   {
@@ -1586,10 +1550,6 @@
   },
   {
    "name": "COLISEE PARIS",
-   "count": 3
-  },
-  {
-   "name": "Under",
    "count": 3
   },
   {
@@ -1673,15 +1633,11 @@
    "count": 2
   },
   {
-   "name": "Buffalo London",
-   "count": 2
-  },
-  {
    "name": "HENDERSON BARACCO",
    "count": 2
   },
   {
-   "name": "NEBULONI",
+   "name": "PRIMABASE",
    "count": 2
   },
   {
@@ -1701,7 +1657,7 @@
    "count": 2
   },
   {
-   "name": "Antonio Barbato",
+   "name": "CRIME LONDON",
    "count": 2
   },
   {
@@ -1717,23 +1673,11 @@
    "count": 2
   },
   {
-   "name": "ZORZETTO",
-   "count": 2
-  },
-  {
-   "name": "Agl",
-   "count": 2
-  },
-  {
    "name": "MARIA LUCA",
    "count": 2
   },
   {
    "name": "Manfield",
-   "count": 2
-  },
-  {
-   "name": "JUSTINE CLENQUET",
    "count": 2
   },
   {
@@ -1781,6 +1725,10 @@
    "count": 2
   },
   {
+   "name": "Philippe Model",
+   "count": 2
+  },
+  {
    "name": "A.P.C. Women",
    "count": 2
   },
@@ -1809,11 +1757,11 @@
    "count": 2
   },
   {
-   "name": "Sdm",
+   "name": "COSMOPARIS",
    "count": 2
   },
   {
-   "name": "COSMOPARIS",
+   "name": "Sergio Rossi",
    "count": 2
   },
   {
@@ -1826,6 +1774,10 @@
   },
   {
    "name": "Atmos",
+   "count": 2
+  },
+  {
+   "name": "Under",
    "count": 2
   },
   {
@@ -1869,6 +1821,10 @@
    "count": 2
   },
   {
+   "name": "Premiata",
+   "count": 2
+  },
+  {
    "name": "ERAM FLEX",
    "count": 2
   },
@@ -1905,15 +1861,7 @@
    "count": 1
   },
   {
-   "name": "Del Carlo",
-   "count": 1
-  },
-  {
    "name": "garrice-shop",
-   "count": 1
-  },
-  {
-   "name": "PRIMABASE",
    "count": 1
   },
   {
@@ -1937,7 +1885,7 @@
    "count": 1
   },
   {
-   "name": "Avril Gau",
+   "name": "Antonio Barbato",
    "count": 1
   },
   {
@@ -1946,10 +1894,6 @@
   },
   {
    "name": "Alberto Fasciani",
-   "count": 1
-  },
-  {
-   "name": "Sartore",
    "count": 1
   },
   {
@@ -1986,10 +1930,6 @@
   },
   {
    "name": "TARA JARMON",
-   "count": 1
-  },
-  {
-   "name": "King Tartufoli",
    "count": 1
   },
   {
@@ -2033,11 +1973,11 @@
    "count": 1
   },
   {
-   "name": "Ernesto Dolani",
+   "name": "Castaner",
    "count": 1
   },
   {
-   "name": "Castaner",
+   "name": "Moma",
    "count": 1
   },
   {
@@ -2073,11 +2013,7 @@
    "count": 1
   },
   {
-   "name": "Rotta",
-   "count": 1
-  },
-  {
-   "name": "To&Co",
+   "name": "Elena Iachi",
    "count": 1
   },
   {
@@ -2086,10 +2022,6 @@
   },
   {
    "name": "Arc'Teryx",
-   "count": 1
-  },
-  {
-   "name": "Gia Borghini",
    "count": 1
   },
   {
@@ -2105,27 +2037,15 @@
    "count": 1
   },
   {
+   "name": "Lemargo",
+   "count": 1
+  },
+  {
    "name": "Patta",
    "count": 1
   },
   {
    "name": "Athletics",
-   "count": 1
-  },
-  {
-   "name": "Fiorentini+Baker",
-   "count": 1
-  },
-  {
-   "name": "FRENCH THEO",
-   "count": 1
-  },
-  {
-   "name": "Zorzetto",
-   "count": 1
-  },
-  {
-   "name": "French Theo",
    "count": 1
   },
   {
@@ -2174,10 +2094,6 @@
   },
   {
    "name": "Rigorer",
-   "count": 1
-  },
-  {
-   "name": "Giannis",
    "count": 1
   },
   {
@@ -2305,6 +2221,10 @@
    "count": 1
   },
   {
+   "name": "Miista",
+   "count": 1
+  },
+  {
    "name": "The Attico",
    "count": 1
   },
@@ -2409,15 +2329,15 @@
    "count": 1
   },
   {
+   "name": "Mara Bini",
+   "count": 1
+  },
+  {
    "name": "La Bottega di Lisa",
    "count": 1
   },
   {
    "name": "Yoshi",
-   "count": 1
-  },
-  {
-   "name": "CRIME LONDON",
    "count": 1
   },
   {
@@ -2437,6 +2357,10 @@
    "count": 1
   },
   {
+   "name": "Vic Matie",
+   "count": 1
+  },
+  {
    "name": "LA BOTTINE SOURIANTE by A",
    "count": 1
   },
@@ -2453,6 +2377,6 @@
    "count": 1
   }
  ],
- "parts": 52,
+ "parts": 53,
  "note": "Auto-synced from Muse shoe artifact every 30 min; only changed files are pushed."
 }
